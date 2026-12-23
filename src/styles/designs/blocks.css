@@ -466,11 +466,46 @@
     }
   }
 
+  /* The one big moment: weight leaves the file, square by square. Each square
+     shrinks as it goes and settles as a pale mark of what was there. */
   @media (prefers-reduced-motion: no-preference) {
     .size-blocks-grid i {
-      transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      --leave: blocks-leave 420ms var(--motion-ease) backwards;
+      --work: blocks-work 1.6s ease-in-out infinite;
+
+      transition: background-color 260ms var(--motion-ease);
       transition-delay: calc(var(--step) * 7ms);
+
+      &[data-state='gone'] {
+        animation: var(--leave);
+        animation-delay: calc(var(--blocks-wait, 0ms) + var(--step) * 7ms);
+      }
+
+      &[data-state='added'] {
+        animation: blocks-arrive 420ms var(--motion-ease) backwards;
+        animation-delay: calc(var(--step) * 7ms);
+      }
     }
+
+    /* A slow pass over the squares while a result is being made. It waits as long
+       as "Updating…" does, so quick changes do not flash it. */
+    .size-blocks-grid[data-busy='true'] i:not([data-state='empty']) {
+      animation: var(--work);
+      animation-delay: calc(350ms + var(--index) * 20ms);
+
+      /* Listed first and unchanged, so squares that left do not leave again. */
+      &[data-state='gone'] {
+        animation: var(--leave), var(--work);
+        animation-delay:
+          calc(var(--blocks-wait, 0ms) + var(--step) * 7ms),
+          calc(350ms + var(--index) * 20ms);
+      }
+    }
+  }
+
+  /* The home page example starts once the page has been seen whole. */
+  figure .size-blocks {
+    --blocks-wait: 600ms;
   }
 
   .saving-panel {
@@ -995,6 +1030,27 @@
         clip-path: inset(50%);
       }
     }
+  }
+}
+
+@keyframes blocks-leave {
+  from {
+    background: var(--blocks-kept);
+  }
+  45% {
+    scale: 0.4;
+  }
+}
+
+@keyframes blocks-arrive {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes blocks-work {
+  50% {
+    opacity: 0.5;
   }
 }
 

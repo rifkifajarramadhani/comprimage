@@ -1,4 +1,5 @@
 import { compressionStats } from '#/lib/compress.ts'
+import { CountUp } from '#/components/statistics/CountUp.tsx'
 import { percentLabel } from '#/lib/size-blocks.ts'
 
 /** The combined saving of every finished image in a batch. */
@@ -31,7 +32,9 @@ export function BatchSaving({
   return (
     <div className="saving-panel" data-tone={grew ? 'grew' : 'saved'}>
       <p>
-        <strong className="saving-figure">{percentLabel(savedPercent)}</strong>
+        <strong className="saving-figure">
+          <CountUp value={savedPercent} from={0} format={percentLabel} />
+        </strong>
         <span className="block text-lg leading-snug font-medium">
           {grew ? 'bigger' : 'smaller'},{' '}
           {done < total

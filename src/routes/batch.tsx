@@ -300,6 +300,7 @@ function BatchPage() {
                       : items.reduce((sum, item) => sum + item.source.size, 0)
                   }
                   output={doneCount > 0 ? totals.output : null}
+                  busy={isProcessing}
                 />
               )}
               <BatchList items={items} onRemove={removeImage} />

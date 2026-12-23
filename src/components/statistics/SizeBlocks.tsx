@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { useState } from 'react'
 import { MAX_BLOCKS, shortBytes, sizeBlocks } from '#/lib/size-blocks.ts'
 import { cn } from '#/lib/utils.ts'
 
@@ -10,14 +11,21 @@ import { cn } from '#/lib/utils.ts'
 export function SizeBlocks({
   original,
   output,
+  busy = false,
   className,
 }: {
   original: number
   output: number | null
+  /** A new output is on its way. */
+  busy?: boolean
   className?: string
 }) {
   const { unit, kept, changed, grew } = sizeBlocks(original, output ?? original)
   const total = kept + changed
+  // Squares change outward from where the edge was, so a small change on a slider
+  // answers at once instead of waiting for its turn in the whole grid.
+  const [edge, setEdge] = useState({ kept, from: total })
+  if (edge.kept !== kept) setEdge({ kept, from: edge.kept })
   const difference = Math.abs(original - (output ?? original))
 
   return (
@@ -42,7 +50,7 @@ export function SizeBlocks({
           One square is {shortBytes(unit)}
         </span>
       </p>
-      <div className="size-blocks-grid" aria-hidden>
+      <div className="size-blocks-grid" data-busy={busy} aria-hidden>
         {Array.from({ length: MAX_BLOCKS }, (_, index) => (
           <i
             key={index}
@@ -55,8 +63,12 @@ export function SizeBlocks({
                     ? 'added'
                     : 'gone'
             }
-            // The grid empties from its far end toward what stays.
-            style={{ '--step': Math.max(0, total - index) } as CSSProperties}
+            style={
+              {
+                '--index': index,
+                '--step': Math.abs(edge.from - index),
+              } as CSSProperties
+            }
           />
         ))}
       </div>

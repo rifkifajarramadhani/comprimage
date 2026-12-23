@@ -81,6 +81,7 @@ export function BlocksWorkspace({
           className="ws-blocks"
           original={source.size}
           output={result?.size ?? null}
+          busy={isProcessing}
         />
 
         <div className="ws-controls">{controls}</div>

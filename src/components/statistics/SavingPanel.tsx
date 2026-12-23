@@ -1,6 +1,7 @@
 import type { ProcessResult, SourceImage } from '#/types/image.ts'
 import { compressionStats, qualityPercent } from '#/lib/compress.ts'
 import { formatMeta } from '#/lib/convert.ts'
+import { CountUp } from '#/components/statistics/CountUp.tsx'
 import { percentLabel, shortBytes } from '#/lib/size-blocks.ts'
 
 export function SavingPanel({
@@ -37,7 +38,9 @@ export function SavingPanel({
         </span>
       )}
       <p>
-        <strong className="saving-figure">{percentLabel(savedPercent)}</strong>
+        <strong className="saving-figure">
+          <CountUp value={savedPercent} from={0} format={percentLabel} />
+        </strong>
         <span className="block text-lg leading-snug font-medium">
           {grew ? 'bigger' : 'smaller'},{' '}
           {sameSize ? `same ${dimensions} size` : `now ${dimensions}`}
