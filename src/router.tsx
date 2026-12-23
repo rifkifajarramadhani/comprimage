@@ -7,6 +7,11 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+    // Styled in styles/motion.css. The first load has nothing to move from.
+    defaultViewTransition: {
+      types: ({ fromLocation, pathChanged }) =>
+        fromLocation && pathChanged ? ['page'] : false,
+    },
   })
 }
 

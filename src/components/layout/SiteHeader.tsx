@@ -1,10 +1,11 @@
-import { Link } from '@tanstack/react-router'
-import { lazy, Suspense, useState } from 'react'
+import { Link, useLocation } from '@tanstack/react-router'
+import { lazy, Suspense, useRef, useState } from 'react'
 import Menu from 'lucide-react/icons/menu'
 import { Container } from './Container.tsx'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
 import { PRIMARY_NAV, SECONDARY_NAV } from './navigation.ts'
 import { Button } from '#/components/ui/button.tsx'
+import { useNavMarker } from '#/hooks/use-nav-marker.ts'
 
 // Keep the menu and its positioning code out of the initial page assets.
 const MobileNavigation = lazy(() => import('./MobileNavigation.tsx'))
@@ -18,12 +19,13 @@ function NavLink({
     <Link
       to={item.to}
       data-slot="nav-link"
-      className="text-muted-foreground hover:text-foreground relative flex h-14 items-center px-3 text-sm font-medium outline-none transition-colors after:absolute after:right-3 after:bottom-0 after:left-3 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
+      className="text-muted-foreground hover:text-foreground relative flex h-14 items-center px-3 text-sm font-medium outline-none transition-colors isolate focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
       activeProps={{
         className:
-          'text-brand relative flex h-14 items-center px-3 text-sm font-semibold outline-none after:absolute after:right-3 after:bottom-0 after:left-3 after:h-[2px] after:scale-x-100 after:bg-primary',
+          'text-brand relative flex h-14 items-center px-3 text-sm font-semibold outline-none',
       }}
     >
+      <span data-slot="nav-marker" aria-hidden />
       {item.label}
     </Link>
   )
@@ -32,6 +34,11 @@ function NavLink({
 export function SiteHeader() {
   const [menuRequest, setMenuRequest] = useState<'pointer' | 'keyboard' | null>(
     null,
+  )
+  const headerRef = useRef<HTMLElement>(null)
+  useNavMarker(
+    headerRef,
+    useLocation({ select: (location) => location.pathname }),
   )
   const menuTrigger = (
     <Button
@@ -57,6 +64,7 @@ export function SiteHeader() {
 
   return (
     <header
+      ref={headerRef}
       data-slot="site-header"
       className="border-border bg-[var(--header-bg)] sticky top-0 z-20 h-14 border-b backdrop-blur-sm"
     >

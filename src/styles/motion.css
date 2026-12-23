@@ -1,0 +1,76 @@
+/* Shared motion: tokens and the transitions between views. Motion that belongs
+   to one design lives in that design's stylesheet. See "Motion" in DESIGN.md. */
+
+:root {
+  --motion-fast: 150ms;
+  --motion-standard: 180ms;
+  --motion-deliberate: 220ms;
+  /* A large element changing place or size. */
+  --motion-layout: 380ms;
+  /* Arriving, or answering a press. */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Leaving. */
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* Moving from one place on screen to another. */
+  --motion-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* --- Navigation ---------------------------------------------------------- */
+
+[data-slot='nav-marker'] {
+  position: absolute;
+  inset: auto 0.75rem 0;
+  z-index: -1;
+  height: 2px;
+  background: var(--primary);
+  transform-origin: left;
+  visibility: hidden;
+
+  [aria-current='page'] > & {
+    visibility: visible;
+  }
+}
+
+/* --- View transitions ---------------------------------------------------- */
+
+/* The header is a separate layer, so it stays still while the page changes. */
+[data-slot='site-header'] {
+  view-transition-name: site-header;
+}
+
+/* Shown live rather than as a crossfade, so the nav marker keeps sliding. */
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition {
+  background: var(--canvas);
+  /* A transition must never swallow a click. */
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--motion-layout);
+  animation-timing-function: var(--motion-ease);
+}
+
+::view-transition-old(*) {
+  animation-duration: 120ms;
+  animation-timing-function: var(--motion-ease-in);
+}
+
+::view-transition-new(*) {
+  animation-duration: var(--motion-deliberate);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* Without movement, a short crossfade still shows that the view changed. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}
