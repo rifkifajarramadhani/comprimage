@@ -1,10 +1,12 @@
 import RotateCcw from 'lucide-react/icons/rotate-ccw'
 import TriangleAlert from 'lucide-react/icons/triangle-alert'
+import type { SourceImage } from '#/types/image.ts'
 import type { ProcessOptions } from '#/lib/process.ts'
 import { useDesign } from '#/hooks/use-design.ts'
 import { useImageProcessor } from '#/hooks/use-image-processor.ts'
 import { useImageStore } from '#/stores/image-store.ts'
 import { formatBytes } from '#/lib/format.ts'
+import { transitionView } from '#/lib/view-transition.ts'
 import { BlocksWorkspace } from '#/components/BlocksWorkspace.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
@@ -40,6 +42,11 @@ export function ToolWorkspace({
   const { result, isProcessing, error } = useImageProcessor(source, options)
   const design = useDesign()
 
+  // The drop area turns into the result, and back.
+  const openImage = (image: SourceImage) =>
+    transitionView(() => setSource(image))
+  const closeImage = () => transitionView(clearSource)
+
   if (source && design === 'blocks') {
     return (
       <BlocksWorkspace
@@ -49,7 +56,7 @@ export function ToolWorkspace({
         isProcessing={isProcessing}
         error={error}
         controls={controls}
-        onReplace={clearSource}
+        onReplace={closeImage}
         guide={guide}
       />
     )
@@ -78,7 +85,7 @@ export function ToolWorkspace({
 
       {!source ? (
         <div className="mx-auto max-w-4xl blocks:max-w-none">
-          <Dropzone onImage={setSource} />
+          <Dropzone onImage={openImage} />
         </div>
       ) : (
         <div className="grid items-start lg:grid-cols-[320px_minmax(0,1fr)]">
@@ -104,11 +111,7 @@ export function ToolWorkspace({
             </div>
 
             <div className="flex flex-col gap-5 p-4">
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={clearSource}
-              >
+              <Button variant="outline" className="w-full" onClick={closeImage}>
                 <RotateCcw data-icon="inline-start" />
                 New image
               </Button>

@@ -3,13 +3,14 @@ import { useMemo, useState } from 'react'
 import Images from 'lucide-react/icons/images'
 import Loader2 from 'lucide-react/icons/loader-circle'
 import Package from 'lucide-react/icons/package'
-import type { EncodeOptions } from '#/types/image.ts'
+import type { EncodeOptions, SourceImage } from '#/types/image.ts'
 import type { ProcessOptions } from '#/lib/process.ts'
 import { compressionStats } from '#/lib/compress.ts'
 import { withExtension } from '#/lib/convert.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { downloadBlob } from '#/lib/download.ts'
 import { formatBytes } from '#/lib/format.ts'
+import { transitionView } from '#/lib/view-transition.ts'
 import { zipBlobs } from '#/lib/zip.ts'
 import type { ZipEntry } from '#/lib/zip.ts'
 import { useImageQueue } from '#/hooks/use-image-queue.ts'
@@ -137,6 +138,14 @@ function BatchPage() {
     return { original, output, ...compressionStats(original, output) }
   }, [items])
 
+  // Only the first images in and the last one out change the layout.
+  const openImages = (images: Array<SourceImage>) =>
+    items.length === 0
+      ? transitionView(() => addSources(images))
+      : addSources(images)
+  const removeImage = (id: string) =>
+    items.length === 1 ? transitionView(() => remove(id)) : remove(id)
+
   const downloadAll = async () => {
     const entries: Array<ZipEntry> = items
       .filter((it) => it.status === 'done' && it.result)
@@ -184,7 +193,7 @@ function BatchPage() {
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  clear()
+                  transitionView(clear)
                   setImportResetKey((key) => key + 1)
                 }}
               >
@@ -259,7 +268,7 @@ function BatchPage() {
             <Dropzone
               multiple
               compact={items.length > 0}
-              onImages={addSources}
+              onImages={openImages}
               getExistingUsage={getUsage}
               resetKey={importResetKey}
             />
@@ -293,7 +302,7 @@ function BatchPage() {
                   output={doneCount > 0 ? totals.output : null}
                 />
               )}
-              <BatchList items={items} onRemove={remove} />
+              <BatchList items={items} onRemove={removeImage} />
               <div
                 role="status"
                 data-slot="batch-status"

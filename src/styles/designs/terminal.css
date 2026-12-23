@@ -75,3 +75,11 @@
   --overlay-shadow: 0 14px 36px rgb(0 0 0 / 35%);
   --control-shadow: none;
 }
+
+[data-design='terminal'] {
+  /* The image opens where it was dropped. */
+  [data-slot='dropzone'][data-compact='false'],
+  [data-slot='compare-view'] {
+    view-transition-name: photo;
+  }
+}

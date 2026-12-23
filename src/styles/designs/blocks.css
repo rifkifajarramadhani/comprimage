@@ -378,6 +378,16 @@
     line-height: 1.2;
   }
 
+  /* Yellow is the answer before and after, so one becomes the other. */
+  [data-slot='dropzone'][data-compact='false'],
+  .saving-panel {
+    view-transition-name: answer;
+  }
+
+  [data-slot='compare-view'] {
+    view-transition-name: photo;
+  }
+
   /* --- Page sections ----------------------------------------------------- */
 
   [data-slot='tool-intro'] {

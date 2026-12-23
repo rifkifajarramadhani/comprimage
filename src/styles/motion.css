@@ -68,6 +68,54 @@
   animation-timing-function: var(--motion-ease);
 }
 
+/* The drop area becomes what answers it. Both sides are opaque, so the old one
+   holds still underneath while the new one appears over it. */
+::view-transition-old(answer),
+::view-transition-new(answer),
+::view-transition-old(photo),
+::view-transition-new(photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(answer),
+::view-transition-old(photo) {
+  animation: none;
+}
+
+::view-transition-new(answer) {
+  animation-delay: 160ms;
+  animation-fill-mode: both;
+}
+
+/* Nothing on the other side to become: leave and arrive like the page does. */
+::view-transition-old(answer):only-child,
+::view-transition-old(photo):only-child {
+  animation: view-leave 120ms var(--motion-ease-in) both;
+}
+
+::view-transition-new(answer):only-child {
+  animation-delay: 0s;
+}
+
+/* Groups new to the page are stacked last, which would put the photo on top. */
+::view-transition-group(answer) {
+  z-index: 1;
+}
+
+::view-transition-group(site-header) {
+  z-index: 2;
+}
+
+@keyframes view-leave {
+  to {
+    opacity: 0;
+  }
+}
+
 /* Without movement, a short crossfade still shows that the view changed. */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) {
