@@ -1,7 +1,11 @@
 /** Shared types for the image-processing pipeline. */
 
 export type OutputFormat =
-  'image/jpeg' | 'image/png' | 'image/webp' | 'image/avif' | 'image/jxl'
+  | 'image/jpeg'
+  | 'image/png'
+  | 'image/webp'
+  | 'image/avif'
+  | 'image/jxl'
 
 /** Chroma subsampling for lossy formats: '444' = full color, '420' = half. */
 export type ChromaSubsampling = '444' | '420'

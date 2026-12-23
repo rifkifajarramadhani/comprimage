@@ -80,7 +80,7 @@ export function isLossy(format: OutputFormat): boolean {
 // Strip ASCII control chars and Unicode bidi/isolate controls (Trojan Source /
 // filename spoofing), plus path separators and Windows-reserved characters.
 const CONTROL_AND_BIDI =
-  // eslint-disable-next-line no-control-regex
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: stripping control characters is the point
   /[\u0000-\u001F\u007F\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g
 const UNSAFE_FILENAME_CHARS = /[<>:"/\\|?*]+/g
 const WINDOWS_RESERVED_BASENAME = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i

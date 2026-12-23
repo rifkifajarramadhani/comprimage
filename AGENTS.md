@@ -16,14 +16,14 @@ Use Bun for dependency management and project scripts:
 - `bun run preview` — serve the production build locally.
 - `bun run test` — run all Vitest tests once.
 - `bunx vitest run src/lib/resize.test.ts` — run one test file.
-- `bun run lint` — check ESLint rules.
-- `bun run format` / `bun run check` — apply or verify `bun fmt` formatting.
+- `bun run lint` — check Biome lint rules (`biome.json`).
+- `bun run format` / `bun run check` — apply or verify Biome formatting and lint rules.
 - `bun run typecheck` — type check the project with `bun check`.
 - `bun run generate-routes` — rebuild the generated TanStack route tree.
 
 ## Coding Style & Naming Conventions
 
-TypeScript is strict; prefer explicit shared types and the `#/*` alias for `src/*` imports. `bun fmt` (configured in `prettier.config.js`) enforces two-space indentation, single quotes, trailing commas, and no semicolons. React component files use PascalCase (`ToolWorkspace.tsx`); non-component modules use kebab-case (`image-pool.ts`); shadcn UI files remain lowercase. Keep components grouped by feature and preserve the client-side privacy model: image data must not leave the browser.
+TypeScript is strict; prefer explicit shared types and the `#/*` alias for `src/*` imports. Biome (configured in `biome.json`) enforces two-space indentation, single quotes, trailing commas, and no semicolons, plus the file-naming rules below. React component files use PascalCase (`ToolWorkspace.tsx`); non-component modules use kebab-case (`image-pool.ts`); shadcn UI files remain lowercase. Keep components grouped by feature and preserve the client-side privacy model: image data must not leave the browser.
 
 ## Testing Guidelines
 
@@ -66,9 +66,9 @@ For each checkpoint, in order:
 
 1. Implement one logical change with its required tests and documentation.
 2. Run the focused checks and fix failures caused by the change. For code,
-   run affected Vitest tests, ESLint on touched code, `bun run typecheck`, and
-   `bun fmt --check` on touched files. For documentation only, run
-   `bun fmt --check <changed-doc-paths>` and review the diff. Check the
+   run affected Vitest tests, `bun run typecheck`, and
+   `bunx biome check <touched-paths>`. For documentation only, review the diff
+   (Biome does not format Markdown here). Check the
    rendered UI when behavior or layout changes. Run the full `bun run test`,
    `bun run lint`, `bun run check`, and `bun run typecheck` before submitting;
    do not delay each checkpoint for these broader checks. Commit any resulting

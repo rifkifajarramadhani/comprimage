@@ -18,7 +18,7 @@ Live at **https://comprimage.my.id**
 - Tailwind CSS 4, [shadcn/ui](https://ui.shadcn.com/) (Radix)
 - Zustand for image and settings state
 - Web Workers + Canvas API for image processing
-- Vitest, ESLint, `bun fmt`, `bun check`
+- Vitest, [Biome](https://biomejs.dev/) (lint + format), `bun check`
 - Bun for install/build; Docker + nginx for production
 
 ## Project structure
@@ -82,7 +82,7 @@ bun run preview
 bun run test
 bun run lint
 bun run format
-bun run check      # formatting (bun fmt)
+bun run check      # lint + formatting (biome)
 bun run typecheck  # types (bun check)
 ```
 

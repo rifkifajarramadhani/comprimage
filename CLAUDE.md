@@ -11,9 +11,9 @@ bun install
 bun run dev              # dev server on http://localhost:3000
 bun run build            # vite build + verify-seo.mjs
 bun run test             # vitest run (all tests, once)
-bun run lint             # eslint
-bun run format           # bun fmt && eslint --fix
-bun run check            # bun fmt --check (CI format gate)
+bun run lint             # biome lint
+bun run format           # biome check --write (format + safe fixes)
+bun run check            # biome check (CI lint + format gate)
 bun run typecheck        # bun check (CI type gate)
 bun run generate-routes  # tsr generate — regenerate routeTree.gen.ts
 ```
@@ -42,9 +42,9 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
   checkpoint. Preserve unrelated user changes. Never batch checkpoints into a
   final commit, amend earlier checkpoints to include later work, or bypass hooks
   with `--no-verify`.
-- For code checkpoints, run affected Vitest tests, ESLint on touched code,
-  `bun run typecheck`, and `bun fmt --check` on touched files. For documentation
-  only, run `bun fmt --check` on the changed docs and review the diff. Check the
+- For code checkpoints, run affected Vitest tests, `bun run typecheck`, and
+  `bunx biome check` on touched files. For documentation only, review the diff
+  (Biome does not format Markdown here). Check the
   rendered UI for behavior or layout changes. Run the full `bun run test`,
   `bun run lint`, `bun run check`, and `bun run typecheck` before submitting, and
   commit any resulting fixes separately.

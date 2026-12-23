@@ -10,7 +10,8 @@ export async function decode(source: Blob): Promise<ImageBitmap> {
 
 export type AnyCanvas = OffscreenCanvas | HTMLCanvasElement
 type AnyCanvasContext =
-  CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
+  | CanvasRenderingContext2D
+  | OffscreenCanvasRenderingContext2D
 
 function createCanvas(width: number, height: number): AnyCanvas {
   if (typeof OffscreenCanvas !== 'undefined') {
