@@ -5,6 +5,8 @@ import Sun from 'lucide-react/icons/sun'
 import type { ThemePreference } from '#/lib/settings.ts'
 import { DEFAULT_SETTINGS } from '#/lib/settings.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
+import { resolveTheme } from '#/lib/theme.ts'
+import { transitionView } from '#/lib/view-transition.ts'
 import { cn } from '#/lib/utils.ts'
 
 const OPTIONS: Array<{
@@ -40,6 +42,21 @@ export function ThemeSwitch({ className }: { className?: string }) {
   useEffect(() => setHydrated(true), [])
   const selected = hydrated ? theme : DEFAULT_SETTINGS.theme
 
+  function select(value: ThemePreference, button: HTMLElement | null) {
+    // `system` can resolve to what is already showing; then nothing repaints.
+    if (!button || resolveTheme(value) === resolveTheme(theme)) {
+      setTheme(value)
+      return
+    }
+    const { top, right, bottom, left } = button.getBoundingClientRect()
+    const { clientWidth, style } = document.documentElement
+    style.setProperty(
+      '--theme-origin',
+      `${top}px ${clientWidth - right}px ${window.innerHeight - bottom}px ${left}px`,
+    )
+    transitionView(() => setTheme(value), 'theme')
+  }
+
   // Roving focus: arrows move between segments and select, per the radiogroup
   // pattern; only the selected segment is in the tab order.
   function onKeyDown(event: React.KeyboardEvent, index: number) {
@@ -52,7 +69,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
     if (step === 0) return
     event.preventDefault()
     const next = (index + step + OPTIONS.length) % OPTIONS.length
-    setTheme(OPTIONS[next].value)
+    select(OPTIONS[next].value, refs.current[next])
     refs.current[next]?.focus()
   }
 
@@ -73,7 +90,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
           data-pref={value}
           aria-checked={selected === value}
           tabIndex={selected === value ? 0 : -1}
-          onClick={() => setTheme(value)}
+          onClick={(event) => select(value, event.currentTarget)}
           onKeyDown={(event) => onKeyDown(event, index)}
         >
           <Icon className="size-4" aria-hidden />

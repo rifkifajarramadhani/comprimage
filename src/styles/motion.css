@@ -116,9 +116,43 @@
   }
 }
 
+/* Changing theme repaints everything, so the new one opens out from the switch
+   that was pressed. No other element moves. */
+:root[data-transition='theme'] * {
+  view-transition-name: none !important;
+}
+
+:root[data-transition='theme']::view-transition-old(root) {
+  animation: none;
+}
+
+:root[data-transition='theme']::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-open 450ms var(--motion-ease-move);
+}
+
+@keyframes theme-open {
+  from {
+    clip-path: inset(var(--theme-origin, 0 0 100% 0));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* Without movement, a short crossfade still shows that the view changed. */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) {
     animation: none;
+  }
+
+  :root[data-transition='theme']::view-transition-new(root) {
+    animation: view-arrive var(--motion-deliberate) linear;
+  }
+}
+
+@keyframes view-arrive {
+  from {
+    opacity: 0;
   }
 }
