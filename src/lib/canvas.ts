@@ -38,7 +38,8 @@ function get2dContext(canvas: AnyCanvas): AnyCanvasContext {
  * Large downscales are done **progressively** (see {@link resizeSteps}): each
  * intermediate never shrinks past 50%, which keeps the browser's high-quality
  * smoothing effective and avoids the aliasing/moiré a single big `drawImage`
- * produces. Upscales and small downscales fall through to a single direct draw.
+ * produces. Small downscales are a single direct draw. So are upscales, which
+ * only come here when the resampler in upscale.ts is unavailable.
  */
 export function drawToCanvas(
   bitmap: ImageBitmap,
@@ -60,6 +61,13 @@ export function drawToCanvas(
     get2dContext(canvas).drawImage(src, 0, 0, width, height)
     src = canvas
   }
+  return canvas
+}
+
+/** Put raw pixels on a canvas of the same size. */
+export function imageDataToCanvas(data: ImageData): AnyCanvas {
+  const canvas = createCanvas(data.width, data.height)
+  get2dContext(canvas).putImageData(data, 0, 0)
   return canvas
 }
 

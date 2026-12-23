@@ -41,6 +41,9 @@ export interface ProcessResult {
 /** How the resize target is expressed. */
 export type ResizeMode = 'width' | 'height' | 'percentage' | 'longest-edge'
 
+/** What is being enlarged, which decides the upscaling algorithm. */
+export type UpscaleStyle = 'photo' | 'pixel-art'
+
 export interface ResizeOptions {
   mode: ResizeMode
   /** Target value: px for width/height/longest-edge, percent (1–100+) for percentage. */
@@ -51,6 +54,8 @@ export interface ResizeOptions {
   secondaryValue?: number
   /** Never scale above the source's intrinsic size. */
   preventUpscaling: boolean
+  /** How to enlarge when the target exceeds the source. Defaults to 'photo'. */
+  upscaleStyle?: UpscaleStyle
 }
 
 export interface EncodeOptions {

@@ -8,6 +8,7 @@ import type {
 import { decode, drawToCanvas } from './canvas.ts'
 import { encodeCanvas } from './encode.ts'
 import { computeDimensions } from './resize.ts'
+import { isUpscale, upscaleToCanvas } from './upscale.ts'
 import { assertImageDimensions } from './image-limits.ts'
 
 export interface ProcessOptions {
@@ -54,7 +55,9 @@ export async function processToBlob(
         )
       : { width: input.width, height: input.height }
 
-    const canvas = drawToCanvas(bitmap, target)
+    const canvas = isUpscale(bitmap, target)
+      ? await upscaleToCanvas(bitmap, target, options.resize?.upscaleStyle)
+      : drawToCanvas(bitmap, target)
     const { blob, quality } = await encodeCanvas(canvas, options.encode)
 
     return {

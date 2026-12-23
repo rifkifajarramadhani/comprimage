@@ -30,6 +30,7 @@ const config = defineConfig(({ command, isPreview }) => ({
       '@jsquash/webp',
       '@jsquash/avif',
       '@jsquash/jxl',
+      '@jsquash/resize',
     ],
   },
   plugins: [
