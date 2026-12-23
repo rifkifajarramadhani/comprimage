@@ -122,7 +122,9 @@ Validate a local production container with `docker exec <container> nginx -t` an
 requests and pushes to `main` using Bun 1.4.5, frozen installation, tests, lint,
 formatting, production build, `bun audit`, and a `container-scan` job running
 Trivy (`CRITICAL`/`HIGH` fixed OS and library CVEs) against the built
-production image. Both audits block publishing on failure.
+production image. Both audits block publishing on failure. The production stage
+runs `apk upgrade` and is rebuilt without cache, so Alpine fixes released after
+the nginx base image are included.
 
 Pushes and pull requests never publish or deploy. To release, open **Actions →
 deploy → Run workflow** and select `main`, or run `gh workflow run deploy.yml

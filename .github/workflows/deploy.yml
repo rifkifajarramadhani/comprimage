@@ -48,6 +48,8 @@ jobs:
         with:
           context: .
           target: production
+          # Re-run `apk upgrade` every time instead of reusing a stale layer.
+          no-cache-filters: production
           load: true
           tags: comprimage:scan
           cache-from: type=gha
@@ -87,6 +89,8 @@ jobs:
         with:
           context: .
           target: production
+          # Re-run `apk upgrade` every time instead of reusing a stale layer.
+          no-cache-filters: production
           push: true
           sbom: true
           provenance: mode=max

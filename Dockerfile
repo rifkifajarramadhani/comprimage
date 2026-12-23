@@ -22,6 +22,11 @@ RUN bun run build
 
 # --- production: serve the static output with unprivileged nginx (UID 101) ---
 FROM nginx/nginx-unprivileged:1.30.9-alpine AS production
+# Pick up Alpine security fixes released after the base image was published. CI
+# rebuilds this stage without cache so the upgrade never goes stale.
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY --from=build /app/dist/client /usr/share/nginx/html
 COPY --from=build /app/dist/nginx/security-headers.conf /etc/nginx/security-headers.conf
 COPY docker/nginx/comprimage.conf /etc/nginx/conf.d/default.conf
