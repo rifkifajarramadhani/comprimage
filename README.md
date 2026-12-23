@@ -86,7 +86,7 @@ bun run check      # lint + formatting (biome)
 bun run typecheck  # types (tsc)
 ```
 
-`build` prerenders every route through Nitro into `.output/public` and verifies the generated SEO metadata, sitemap, social image, and initial bundle size. The Docker image uses Bun because the `oven/bun` image has no `node` binary.
+`build` prerenders every route through Nitro into `.output/public` and verifies the generated SEO metadata, sitemap, social image, and initial bundle size. Node.js and npm are not needed: `bunfig.toml` runs package binaries with Bun even when Node is installed, so local, CI, and Docker builds use the same runtime.
 
 ## Deployment (Docker)
 

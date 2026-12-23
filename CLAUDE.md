@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Uses **Bun** (not npm/pnpm). Add shadcn components with `bunx --bun shadcn@latest add <component>`.
+Uses **Bun** only; Node and npm are not needed. `bunfig.toml` makes `bun run` execute package binaries with Bun despite their `node` shebangs. `bunx` ignores that setting, so prefer `bun run <bin>` or pass `bunx --bun`. Add shadcn components with `bunx --bun shadcn@latest add <component>`.
 
 ```bash
 bun install
@@ -18,7 +18,7 @@ bun run typecheck        # tsc --noEmit (CI type gate)
 bun run generate-routes  # tsr generate — regenerate routeTree.gen.ts
 ```
 
-Run a single test: `bunx vitest run src/lib/resize.test.ts` (or `bunx vitest -t "name"`). Tests are `*.test.ts` colocated in `src/lib`, run under jsdom.
+Run a single test: `bun run vitest run src/lib/resize.test.ts` (or `bun run vitest -t "name"`). Tests are `*.test.ts` colocated in `src/lib`, run under jsdom.
 
 ## Commit workflow
 
@@ -43,7 +43,7 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
   final commit, amend earlier checkpoints to include later work, or bypass hooks
   with `--no-verify`.
 - For code checkpoints, run affected Vitest tests, `bun run typecheck`, and
-  `bunx biome check` on touched files. For documentation only, review the diff
+  `bun run biome check` on touched files. For documentation only, review the diff
   (Biome does not format Markdown here). Check the
   rendered UI for behavior or layout changes. Run the full `bun run test`,
   `bun run lint`, `bun run check`, and `bun run typecheck` before submitting, and
@@ -79,4 +79,4 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
 ## Build & deploy specifics
 
 - `vite.config.ts` builds through Nitro's `static` preset, which prerenders the explicit `routes` list into `.output/public` and emits no server bundle. TanStack Start's own prerenderer stays disabled (it needs a server bundle Nitro does not write); Start only generates the sitemap from the same list. Add new routes to that list. `scripts/verify-seo.mjs` validates the emitted route metadata and initial bundle budget. `INITIAL_GZIP_BUDGET` there is a ceiling, not a ratchet — the same commit measures ~1.5KB larger under Docker's Bun than locally, so it carries deliberate headroom. Lower it when an optimization actually shrinks the bundle; raise it only as a conscious decision.
-- Two-stage Docker: `oven/bun` build → `nginx` serving `.output/public`. The image uses Bun because `oven/bun` has no `node` binary. Served behind a shared Traefik edge proxy (no host ports). CI (`.github/workflows/deploy.yml`) validates pull requests and pushes to `main`; publishing to GHCR and the SSH deploy run only from a manual `workflow_dispatch` on `main`.
+- Two-stage Docker: `oven/bun` build → `nginx` serving `.output/public`. Served behind a shared Traefik edge proxy (no host ports). CI (`.github/workflows/deploy.yml`) validates pull requests and pushes to `main`; publishing to GHCR and the SSH deploy run only from a manual `workflow_dispatch` on `main`.

@@ -1,0 +1,4 @@
+[run]
+# Package binaries have `node` shebangs. Run them with Bun even when Node is
+# installed, so local and CI runs match the Node-free Docker build.
+bun = true

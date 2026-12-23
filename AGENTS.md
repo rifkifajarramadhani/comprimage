@@ -15,7 +15,7 @@ Use Bun for dependency management and project scripts:
 - `bun run build` — create the static production bundle and verify SEO output.
 - `bun run preview` — serve the production build locally.
 - `bun run test` — run all Vitest tests once.
-- `bunx vitest run src/lib/resize.test.ts` — run one test file.
+- `bun run vitest run src/lib/resize.test.ts` — run one test file.
 - `bun run lint` — check Biome lint rules (`biome.json`).
 - `bun run format` / `bun run check` — apply or verify Biome formatting and lint rules.
 - `bun run typecheck` — type check the project with `tsc`.
@@ -67,7 +67,7 @@ For each checkpoint, in order:
 1. Implement one logical change with its required tests and documentation.
 2. Run the focused checks and fix failures caused by the change. For code,
    run affected Vitest tests, `bun run typecheck`, and
-   `bunx biome check <touched-paths>`. For documentation only, review the diff
+   `bun run biome check <touched-paths>`. For documentation only, review the diff
    (Biome does not format Markdown here). Check the
    rendered UI when behavior or layout changes. Run the full `bun run test`,
    `bun run lint`, `bun run check`, and `bun run typecheck` before submitting;
