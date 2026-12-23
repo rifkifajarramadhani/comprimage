@@ -100,6 +100,9 @@ fades up on scroll, and no page makes a visitor wait for an entrance.
   answering; `--motion-ease-in` for leaving; `--motion-ease-move` for crossing the
   screen. No bounce. Leaving is quicker than arriving.
 - Animate opacity, transform, clip-path, background, border, and shadow only.
+- The old view fades out (100ms) before the new one fades in (220ms, after 60ms).
+  Always name an animation on `::view-transition-old/new`: the browser's default
+  adds both layers together and flashes too bright.
 - Pages crossfade; the header stays live and the active tab slides. The drop area
   becomes the result, and clearing plays that back. A new theme opens out from the
   pressed switch. State changes that swap a layout go through `transitionView`.
@@ -109,12 +112,12 @@ fades up on scroll, and no page makes a visitor wait for an entrance.
 - Loops only while something is working or waiting for a drop.
 - `prefers-reduced-motion: reduce` removes movement. Views still crossfade, and
   every end state shows at once. Script checks `canMove()` first.
-- Terminal types its command out once, at 28ms a character.
-- Z-index: sticky 20, dropdown 40, update/toast 60, tooltip 70.
-
 - A batch row's bar shrinks from the source size to the output size. When the queue
   is finished, "All done" appears and the package on Download all lifts once.
 - Going back by a swipe the browser animates itself is not animated again.
+- Terminal types its command out once, at 28ms a character.
+- Z-index: sticky 20, dropdown 40, update/toast 60, tooltip 70.
+
 ## Responsive behavior
 
 - Below 1024px: workspaces stack; controls are no longer sticky.
@@ -206,7 +209,8 @@ size steps run larger than in `terminal`: 15, 17, and 18px. Titles are 600 at
 
 ### Motion
 
-One moment, in order: the yellow drop area becomes the yellow saving panel; the
+One moment, in order: the yellow drop area becomes the yellow saving panel, whose
+text wipes in from the left (240ms) and never scales; the
 squares that leave shrink and turn pale (420ms each, 7ms apart) while the saving
 counts up (700ms); the divider sweeps the result in over the original (800ms).
 Squares change outward from the previous edge, so a small change answers at once,

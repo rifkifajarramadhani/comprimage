@@ -398,6 +398,25 @@
     view-transition-name: photo;
   }
 
+  /* Their text keeps its size while the yellow around it changes shape. */
+  &::view-transition-old(answer),
+  &::view-transition-new(answer) {
+    object-fit: none;
+    background: var(--blocks-signal);
+  }
+
+  /* Yellow over yellow: a fade would show both texts at once, a wipe does not. */
+  @media (prefers-reduced-motion: no-preference) {
+    &::view-transition-new(answer) {
+      animation: answer-wipe 240ms 100ms var(--motion-ease-move) both;
+    }
+
+    &::view-transition-new(answer):only-child {
+      animation: view-arrive var(--motion-deliberate) 60ms var(--motion-ease)
+        both;
+    }
+  }
+
   /* --- Page sections ----------------------------------------------------- */
 
   [data-slot='tool-intro'] {
@@ -1036,6 +1055,7 @@
 
   [data-slot='batch-status'] {
     border-top: 1px solid var(--line);
+    padding-inline: 1.25rem;
   }
 
   [data-slot='batch-columns'],
@@ -1055,7 +1075,6 @@
   /* Phones: name and actions on one line, sizes and status under it. */
   @media (max-width: 767px) {
     [data-slot='batch-row'] {
-    padding-inline: 1.25rem;
       grid-template-columns: auto auto 1fr auto;
       gap: 0.5rem;
 
@@ -1082,6 +1101,12 @@
         clip-path: inset(50%);
       }
     }
+  }
+}
+
+@keyframes answer-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
 }
 

@@ -254,14 +254,17 @@
   animation-timing-function: var(--motion-ease);
 }
 
+/* The old view is nearly gone before the new one shows, so text never overlaps.
+   The browser's own crossfade adds both layers up, from its keyframes, and turns
+   too bright unless they mirror each other. Always name an animation here. */
 ::view-transition-old(*) {
-  animation-duration: 120ms;
-  animation-timing-function: var(--motion-ease-in);
+  mix-blend-mode: normal;
+  animation: view-leave 100ms var(--motion-ease-in) both;
 }
 
 ::view-transition-new(*) {
-  animation-duration: var(--motion-deliberate);
-  animation-timing-function: var(--motion-ease);
+  mix-blend-mode: normal;
+  animation: view-arrive var(--motion-deliberate) 60ms var(--motion-ease) both;
 }
 
 /* The drop area becomes what answers it. Both sides are opaque, so the old one
@@ -274,7 +277,6 @@
   height: 100%;
   object-fit: cover;
   overflow: clip;
-  mix-blend-mode: normal;
 }
 
 ::view-transition-old(answer),
@@ -283,18 +285,17 @@
 }
 
 ::view-transition-new(answer) {
-  animation-delay: 160ms;
-  animation-fill-mode: both;
+  animation-delay: 120ms;
 }
 
 /* Nothing on the other side to become: leave and arrive like the page does. */
 ::view-transition-old(answer):only-child,
 ::view-transition-old(photo):only-child {
-  animation: view-leave 120ms var(--motion-ease-in) both;
+  animation: view-leave 100ms var(--motion-ease-in) both;
 }
 
 ::view-transition-new(answer):only-child {
-  animation-delay: 0s;
+  animation-delay: 60ms;
 }
 
 /* Groups new to the page are stacked last, which would put the photo on top. */
@@ -323,7 +324,6 @@
 }
 
 :root[data-transition='theme']::view-transition-new(root) {
-  mix-blend-mode: normal;
   animation: theme-open 450ms var(--motion-ease-move);
 }
 
@@ -340,6 +340,12 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) {
     animation: none;
+  }
+
+  /* Nothing changes shape, so nothing has to hold still underneath. */
+  ::view-transition-old(answer),
+  ::view-transition-old(photo) {
+    animation: view-leave 100ms linear both;
   }
 
   :root[data-transition='theme']::view-transition-new(root) {
