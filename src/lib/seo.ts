@@ -25,7 +25,7 @@ function canonicalFor(path: string) {
   return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`
 }
 
-function jsonLdScript(data: unknown) {
+export function jsonLdScript(data: unknown) {
   // Escape '<' so a string containing '</script>' can never break out of the
   // JSON-LD script element (defense-in-depth against CWE-79).
   return {

@@ -56,6 +56,7 @@ export async function generateSecurityHeaders(
     "worker-src 'self'",
     "connect-src 'self'",
     "img-src 'self' blob:",
+    "manifest-src 'self'",
     // Vite inlines the smallest self-hosted WOFF2 subset as a data URL.
     "font-src 'self' data:",
     // React and Radix set inline styles for positioning and preview geometry.
@@ -83,6 +84,7 @@ export async function generateSecurityHeaders(
       'add_header X-Content-Type-Options "nosniff" always;',
       'add_header Referrer-Policy "strict-origin-when-cross-origin" always;',
       'add_header Cross-Origin-Opener-Policy "same-origin" always;',
+      'add_header Cross-Origin-Resource-Policy "same-origin" always;',
       'add_header Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()" always;',
       'add_header X-Permitted-Cross-Domain-Policies "none" always;',
       '',

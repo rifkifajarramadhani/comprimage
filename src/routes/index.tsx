@@ -17,7 +17,7 @@ import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
 import { useDesign } from '#/hooks/use-design.ts'
 import { useImageStore } from '#/stores/image-store.ts'
-import { createSeoHead, SITE_JSON_LD } from '#/lib/seo.ts'
+import { createSeoHead, jsonLdScript, SITE_JSON_LD } from '#/lib/seo.ts'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -31,12 +31,7 @@ export const Route = createFileRoute('/')({
 
     return {
       ...seo,
-      scripts: [
-        {
-          type: 'application/ld+json',
-          children: JSON.stringify(SITE_JSON_LD),
-        },
-      ],
+      scripts: [jsonLdScript(SITE_JSON_LD)],
     }
   },
 })
