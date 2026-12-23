@@ -32,7 +32,11 @@ export function FormatSelect({
     <div className="grid gap-2">
       {!hideLabel && <Label htmlFor={id}>{label}</Label>}
       <Select value={value} onValueChange={(v) => onChange(v as OutputFormat)}>
-        <SelectTrigger id={id} className="w-full">
+        <SelectTrigger
+          id={id}
+          className="w-full"
+          aria-label={hideLabel ? label : undefined}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

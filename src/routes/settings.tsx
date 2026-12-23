@@ -121,6 +121,7 @@ function SettingsPage() {
               value={defaultFormat}
               onChange={setDefaultFormat}
               hideLabel
+              label="Default output format"
               id="default-format"
             />
           </SettingRow>
