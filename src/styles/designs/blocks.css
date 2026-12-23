@@ -235,7 +235,7 @@
   /* Many become few: the white squares step back and the yellow one stays. */
   @media (prefers-reduced-motion: no-preference) {
     [data-slot='wordmark']:is(:hover, :focus-visible)
-      .grid
+      > [aria-hidden]
       > span:not(:last-child) {
       animation: mark-step 480ms var(--motion-ease);
       animation-delay: calc(sibling-index() * 35ms);
