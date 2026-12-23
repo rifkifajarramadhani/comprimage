@@ -71,4 +71,11 @@ describe('ssim', () => {
     const b = makeImage(16, 32, () => [0, 0, 0])
     expect(() => ssim(a, b)).toThrow()
   })
+
+  it('compares images smaller than one 8x8 block globally instead of returning 1', () => {
+    const black = makeImage(4, 4, () => [0, 0, 0])
+    const white = makeImage(4, 4, () => [255, 255, 255])
+    expect(ssim(black, black)).toBeCloseTo(1, 6)
+    expect(ssim(black, white)).toBeLessThan(0.1)
+  })
 })
