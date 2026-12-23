@@ -6,7 +6,11 @@ export const MAX_BATCH_PIXELS = 100_000_000
 export const IMPORT_CONCURRENCY = 2
 export const WORKER_TIMEOUT_MS = 5 * 60 * 1000
 
-export function assertImageDimensions(width: number, height: number): void {
+export function assertImageDimensions(
+  width: number,
+  height: number,
+  subject = 'Image',
+): void {
   if (
     !Number.isSafeInteger(width) ||
     !Number.isSafeInteger(height) ||
@@ -16,6 +20,6 @@ export function assertImageDimensions(width: number, height: number): void {
     throw new Error('Image dimensions are invalid.')
   }
   if (width * height > MAX_IMAGE_PIXELS) {
-    throw new Error('Image exceeds the 25 MP pixel limit.')
+    throw new Error(`${subject} exceeds the 25 MP pixel limit.`)
   }
 }

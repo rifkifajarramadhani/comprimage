@@ -54,6 +54,8 @@ export async function processToBlob(
           options.resize,
         )
       : { width: input.width, height: input.height }
+    // Name the result: the source itself may be well within the limit.
+    assertImageDimensions(target.width, target.height, 'Resized image')
 
     const canvas = isUpscale(bitmap, target)
       ? await upscaleToCanvas(bitmap, target, options.resize?.upscaleStyle)
