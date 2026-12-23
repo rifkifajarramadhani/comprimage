@@ -6,7 +6,7 @@ Live at **https://comprimage.my.id**
 
 ## Features
 
-- **Resize** — scale by width, height, longest edge, or percentage; aspect ratio locked, upscaling blocked
+- **Resize** — scale by width, height, longest edge, or percentage; aspect ratio locked, upscaling blocked until you ask for it; enlarge 2×, 3×, or 4× without AI (Lanczos3 for photos, hqx for pixel art)
 - **Compress** — quality slider with live savings preview at full resolution
 - **Convert** — move between JPG, PNG, WebP, and AVIF
 - **Batch** — queue multiple images and download results as a ZIP
@@ -57,7 +57,7 @@ comprimage/
 
 Users drop or select images via a shared dropzone. Imports inspect metadata before decoding and accept at most 50 MiB and 25 megapixels per image. Batch mode holds up to 50 loaded images and 100 megapixels across repeated additions, reads at most two images at once, preserves selection order, and reports skipped files individually. Imports can be cancelled; unclaimed previews are released. Resized output is also limited to 25 megapixels before allocating a canvas. The source image is held in a Zustand store so it carries across the resize, compress, and convert tools. Each tool builds `ProcessOptions` from its controls and hands them to a shared `ToolWorkspace`, which drives processing through an `ImagePool` of Web Workers.
 
-The pipeline is **decode → (optional resize) → encode → Blob**, implemented in `src/lib/process.ts`. Object URLs are minted on the main thread (blob URLs created inside a worker are not reliably usable from the document). When Web Workers or OffscreenCanvas are unavailable, processing falls back to the main thread, one task at a time. Worker errors, unreadable messages, dispatch failures, and five-minute timeouts settle the affected task and replace its worker. Timeouts start at dispatch; failed tasks are not retried automatically. Option changes, removal, clearing, and unmounting cancel obsolete tasks. Browser decoding and main-thread codecs may finish after cancellation, but their stale output is discarded.
+The pipeline is **decode → (optional resize) → encode → Blob**, implemented in `src/lib/process.ts`. Downscales use stepped canvas draws. Upscales go through `src/lib/upscale.ts`, which loads `@jsquash/resize` on demand and falls back to a canvas draw if it fails. Object URLs are minted on the main thread (blob URLs created inside a worker are not reliably usable from the document). When Web Workers or OffscreenCanvas are unavailable, processing falls back to the main thread, one task at a time. Worker errors, unreadable messages, dispatch failures, and five-minute timeouts settle the affected task and replace its worker. Timeouts start at dispatch; failed tasks are not retried automatically. Option changes, removal, clearing, and unmounting cancel obsolete tasks. Browser decoding and main-thread codecs may finish after cancellation, but their stale output is discarded.
 
 ```mermaid
 flowchart LR

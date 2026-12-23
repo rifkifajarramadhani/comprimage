@@ -20,7 +20,7 @@ const STEPS = [
   },
   {
     title: 'Choose how the new size is measured',
-    body: 'Set a target width, a target height, a longest-edge limit, or a percentage of the original. With aspect ratio locked, the other dimension follows automatically so nothing is stretched.',
+    body: 'Set a target width, a target height, a longest-edge limit, or a percentage of the original, or enlarge 2×, 3×, or 4×. With aspect ratio locked, the other dimension follows automatically so nothing is stretched.',
   },
   {
     title: 'Compare, then download',
@@ -34,8 +34,8 @@ const NOTES = [
     body: 'Shrinking an image by a large factor in a single pass makes the browser sample too few source pixels per output pixel, which produces aliasing and moiré on fine detail. Comprimage halves the image repeatedly until it is within range of the target, so edges and textures survive a big reduction.',
   },
   {
-    title: 'Upscaling is blocked by default',
-    body: 'Enlarging an image cannot invent detail that was never captured — it only produces a bigger, softer file. The prevent-upscaling switch clamps the output to the source dimensions. Turn it off in Settings if you deliberately need a larger canvas.',
+    title: 'Upscaling is a deliberate choice',
+    body: 'The prevent-upscaling switch keeps the output within the source dimensions until you turn it off or pick 2×, 3×, or 4×. Photos are enlarged with a Lanczos filter that keeps edges crisp. Pixel art uses hqx, which smooths the staircase edges of sprites and icons. Neither uses AI, so no detail is invented.',
   },
   {
     title: 'Picking a target width',
@@ -56,7 +56,12 @@ const FAQ: Array<FaqEntry> = [
   {
     question: 'Will resizing an image reduce its quality?',
     answer:
-      'Making an image smaller discards pixels, but progressive downscaling keeps that loss invisible at normal viewing sizes by halving the image in stages instead of one destructive jump. Making an image larger genuinely does reduce apparent quality, which is why upscaling is blocked by default.',
+      'Making an image smaller discards pixels, but progressive downscaling keeps that loss invisible at normal viewing sizes by halving the image in stages instead of one destructive jump. Making an image larger cannot add detail that was never captured, so a big enlargement looks softer than a real high-resolution photo. That is why upscaling is off until you ask for it.',
+  },
+  {
+    question: 'Can I upscale an image without AI?',
+    answer:
+      'Yes. Pick 2×, 3×, or 4×, then choose Photo or Pixel art. Both use fixed resampling algorithms that run in your browser, so the result stays faithful to the original and nothing is made up. The enlarged image can be up to 25 megapixels.',
   },
   {
     question: 'How do I resize an image without stretching it?',

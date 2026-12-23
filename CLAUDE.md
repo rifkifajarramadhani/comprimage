@@ -58,6 +58,8 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
 
 **Processing pipeline** (`src/lib/process.ts`): `decode → (optional resize) → encode → Blob`. The key constraint driving the design: **object URLs are always minted on the main thread**, never inside a worker (blob URLs created in a worker are not reliably usable from the document). So `processToBlob` returns a raw `Blob` and the caller (`imagePool` or the main-thread fallback) creates the URL.
 
+**Resampling**: downscales use progressive canvas draws (`canvas.ts`). Upscales use `src/lib/upscale.ts` (`@jsquash/resize`, loaded on demand): Lanczos3 for photos, hqx for pixel art. Keep `linearRGB: false` there (linear light darkens halos and is slower), and keep the alpha premultiply around hqx (it otherwise leaves dark fringes on transparent sprites). `hqxFactor` limits the intermediate buffer to 25 MP.
+
 **Worker pool** (`src/workers/image-pool.ts`): a single lazily-created `ImagePool` singleton runs the pipeline off the main thread, shared by both the single-image hook and the batch queue. Requests are correlated by incrementing id and queued when workers are busy. `setSize` supports live resizing (from settings) — it terminates idle workers immediately and retires busy ones on task completion. Falls back to main-thread `processImage` when `Worker`/`OffscreenCanvas` are unavailable.
 
 **Data flow**: `Dropzone → imageStore (Zustand) → ToolWorkspace → useImageProcessor → imagePool → Worker → BeforeAfter/Stats → Download`.
