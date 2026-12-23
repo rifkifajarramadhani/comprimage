@@ -446,6 +446,10 @@ assert(
 const notFound = new JSDOM(readFileSync(resolve(output, '404.html'), 'utf8'))
   .window.document
 assertBrandLinks(notFound, '/404.html')
+assert(
+  existsSync(resolve(output, 'fonts/jost-latin.woff2')),
+  '/404.html: its font is missing',
+)
 
 assert(
   !existsSync(resolve(output, '_shell.html')),

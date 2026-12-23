@@ -6,12 +6,12 @@
     <meta name="robots" content="noindex, follow" />
     <meta
       name="theme-color"
-      content="#fdfcfc"
+      content="#dbe7ec"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#171514"
+      content="#0d1c27"
       media="(prefers-color-scheme: dark)"
     />
     <title>Page not found | Comprimage</title>
@@ -38,87 +38,128 @@
       sizes="180x180"
     />
     <link rel="manifest" href="/site.webmanifest" />
+    <!-- Standalone page: colours repeat src/styles/designs/blocks.css. -->
     <style>
+      @font-face {
+        font-family: 'Jost Variable';
+        src: url('/fonts/jost-latin.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
       :root {
+        --canvas: #dbe7ec;
+        --ink: #102330;
+        --muted-ink: #3e5564;
+        --brand: #146a46;
+        --brand-hover: #0f5638;
+        --on-brand: #ffffff;
+        --focus: #0b3c5d;
         color-scheme: light dark;
         font-family:
-          'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
-          Consolas, monospace;
-        background: #fdfcfc;
-        color: #201d1d;
-      }
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        box-sizing: border-box;
-      }
-      main {
-        width: min(100%, 560px);
-        text-align: center;
-      }
-      img {
-        width: 64px;
-        height: 64px;
-      }
-      h1 {
-        margin: 24px 0 0;
-        font-size: clamp(2rem, 6vw, 2.5rem);
-        line-height: 1.1;
-      }
-      p {
-        margin: 16px auto 0;
-        max-width: 48ch;
-        color: #646262;
-        line-height: 1.65;
-      }
-      a {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        margin-top: 32px;
-        border: 1px solid #3f9465;
-        border-radius: 4px;
-        padding: 0 20px;
-        background: #3f9465;
-        color: #fdfcfc;
-        font-weight: 650;
-        text-decoration: none;
-      }
-      a:focus-visible {
-        outline: 3px solid #3f9465;
-        outline-offset: 3px;
+          'Jost Variable', Jost, 'Century Gothic', 'Avenir Next', sans-serif;
+        background: var(--canvas);
+        color: var(--ink);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          background: #171514;
-          color: #fdfcfc;
+          --canvas: #0d1c27;
+          --ink: #eef5f8;
+          --muted-ink: #a9bfcb;
+          --brand: #74d3a6;
+          --brand-hover: #93e2bc;
+          --on-brand: #08251a;
+          --focus: #f2b632;
         }
-        p {
-          color: #9a9898;
-        }
-        a {
-          border-color: #72d49a;
-          background: #72d49a;
-          color: #171514;
-        }
-        a:focus-visible {
-          outline-color: #72d49a;
-        }
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+      }
+      header {
+        background: #0b3c5d;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        height: 64px;
+        margin-left: clamp(20px, 4vw, 40px);
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+      main {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px 104px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+      }
+      p {
+        max-width: 44ch;
+        margin: 16px 0 0;
+        color: var(--muted-ink);
+        font-size: 1.125rem;
+        line-height: 1.55;
+      }
+      .home {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        margin-top: 32px;
+        padding: 0 24px;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-size: 1.125rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .home:hover {
+        background: var(--brand-hover);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .wordmark:focus-visible {
+        outline-color: #f2b632;
       }
     </style>
   </head>
   <body>
+    <header>
+      <a class="wordmark" href="/">
+        <!-- Same squares as comprimage-mark.svg, without its margin. -->
+        <svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true">
+          <path
+            fill="#ffffff"
+            d="M0 0h4v4H0zM5 0h4v4H5zM10 0h4v4h-4zM0 5h4v4H0zM5 5h4v4H5zM0 10h4v4H0z"
+          />
+          <path fill="#f2b632" d="M10 10h4v4h-4z" />
+        </svg>
+        Comprimage
+      </a>
+    </header>
     <main>
-      <img src="/comprimage-mark.svg" alt="" width="64" height="64" />
       <h1>Page not found</h1>
       <p>
         That URL doesn’t match anything here. Check the address or head back to
         the image toolkit.
       </p>
-      <a href="/">Back to Comprimage</a>
+      <a class="home" href="/">Back to Comprimage</a>
     </main>
   </body>
 </html>
