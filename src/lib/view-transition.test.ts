@@ -1,6 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest'
-import { TRANSITION_ATTR, transitionView } from './view-transition.ts'
+import {
+  TRANSITION_ATTR,
+  takeBrowserTransition,
+  transitionView,
+  watchBrowserTransitions,
+} from './view-transition.ts'
 
 const root = document.documentElement
 
@@ -45,4 +50,21 @@ it('keeps the marker until the newest transition ends', async () => {
   finish[1]()
   await new Promise((resolve) => setTimeout(resolve))
   expect(root.hasAttribute(TRANSITION_ATTR)).toBe(false)
+})
+
+it('reports a navigation the browser animated, once', () => {
+  watchBrowserTransitions()
+  const goBack = (animated: boolean) =>
+    window.dispatchEvent(
+      Object.assign(new PopStateEvent('popstate'), {
+        hasUAVisualTransition: animated,
+      }),
+    )
+
+  goBack(true)
+  expect(takeBrowserTransition()).toBe(true)
+  expect(takeBrowserTransition()).toBe(false)
+
+  goBack(false)
+  expect(takeBrowserTransition()).toBe(false)
 })

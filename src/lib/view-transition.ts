@@ -39,3 +39,28 @@ export function transitionView(update: () => void, kind?: 'theme'): void {
       if (id === latest) root.removeAttribute(TRANSITION_ATTR)
     })
 }
+
+let browserAnimated = false
+
+/**
+ * Notice when the browser has already animated going back or forward itself, as
+ * Safari does for a swipe. Call once, before anything navigates.
+ */
+export function watchBrowserTransitions(): void {
+  if (typeof window === 'undefined') return
+  // Capture, so this is known before the router reacts to the same event.
+  window.addEventListener(
+    'popstate',
+    (event) => {
+      browserAnimated = event.hasUAVisualTransition === true
+    },
+    { capture: true },
+  )
+}
+
+/** Whether the browser animated the current navigation. Answers once for each. */
+export function takeBrowserTransition(): boolean {
+  const animated = browserAnimated
+  browserAnimated = false
+  return animated
+}
