@@ -136,8 +136,7 @@ tokens default to `contents: read`; publishing receives `packages: write`, and
 deployment drops token permissions (`permissions: {}`) and runs under a
 non-cancelling `deploy-production` concurrency lock. Every action uses a
 reviewed full commit SHA with a release comment.
-[Dependabot](.github/dependabot.yml) proposes weekly GitHub Actions and Docker
-updates; review changes to those pins before merging. Local changes do not
+GitHub Actions and Docker image pins are updated by hand. Local changes do not
 configure secrets, push images, or run production deployments.
 
 The build generates `dist/nginx/security-headers.conf` outside `dist/client` by
