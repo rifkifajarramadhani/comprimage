@@ -10,7 +10,7 @@ Live at **https://comprimage.my.id**
 - **Compress** — quality slider with live savings preview at full resolution
 - **Convert** — move between JPG, PNG, WebP, and AVIF
 - **Batch** — queue multiple images and download results as a ZIP
-- **Settings** — theme preference, default output format/quality, worker concurrency
+- **Settings** — theme and design preference, default output format/quality, worker concurrency
 
 ## Tech stack
 
@@ -112,6 +112,24 @@ docker compose --profile prod up -d --build
 ```
 
 TLS and routing are handled by the shared **Traefik** edge proxy (Let's Encrypt). The router uses a per-source-IP token bucket with `average=100`, `period=1s`, and `burst=200`. This permits a sustained 100 requests per second with burst capacity of 200 across documents and assets. It does not limit local image processing. The `web-prod` container joins the `edge` Docker network and publishes **no** host ports; routing is configured via Traefik labels on the `web-prod` service in `docker-compose.yml`.
+
+### Changing the site design
+
+The site can carry several visual designs and switch between them without a code
+change, build, or deploy. A visitor's own choice in **Settings → Design** wins;
+everyone else gets the site-wide default. To change that default, write this to
+`site-config/site-config.js` beside `docker-compose.yml` on the server (or in the
+directory set by `SITE_CONFIG_DIR`):
+
+```js
+window.__COMPRIMAGE_SITE__ = { design: 'terminal' }
+```
+
+nginx reads the file per request, so the next page load uses it: no restart or
+reload. Delete the file to return to the default in the image. Design ids are
+listed in `src/lib/design.ts`; an unknown id falls back to the build's default.
+The container must have been started once with the `runtime` volume from
+`docker-compose.yml`.
 
 Validate a local production container with `docker exec <container> nginx -t` and `NGINX_ORIGIN=http://127.0.0.1:8088 bun scripts/verify-nginx.mjs`. The verifier expects the matching build assets under `.output/public/assets`; set `NGINX_ASSETS_DIR` when testing assets copied from a container. It checks health, routes, redirects, missing files, cache revalidation, and codec MIME types.
 

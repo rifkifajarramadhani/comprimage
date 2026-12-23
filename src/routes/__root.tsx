@@ -109,7 +109,7 @@ const DEFAULT_THEME_COLOR = (
 // `data-theme-pref`, which is what marks the active segment of the header theme
 // switch in CSS — so that segment is right on the first frame too, without
 // waiting for hydration. Kept dependency-free — it can't import modules.
-const NO_FOUC_SCRIPT = `(function(){try{var r=document.documentElement;var C=${JSON.stringify(DESIGN_COLORS)};var g=localStorage.getItem('${DESIGN_STORAGE_KEY}');if(!Object.hasOwn(C,g))g='${DEFAULT_DESIGN}';r.setAttribute('data-design',g);var p=localStorage.getItem('comprimage-theme');if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=r.classList;c.remove('light','dark');c.add(d?'dark':'light');r.setAttribute('data-theme-pref',p);var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].setAttribute('content',C[g][d?1:0]);}}catch(e){}})();`
+const NO_FOUC_SCRIPT = `(function(){try{var r=document.documentElement;var C=${JSON.stringify(DESIGN_COLORS)};var g=localStorage.getItem('${DESIGN_STORAGE_KEY}');if(!Object.hasOwn(C,g))g=(window.__COMPRIMAGE_SITE__||{}).design;if(!Object.hasOwn(C,g))g='${DEFAULT_DESIGN}';r.setAttribute('data-design',g);var p=localStorage.getItem('comprimage-theme');if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=r.classList;c.remove('light','dark');c.add(d?'dark':'light');r.setAttribute('data-theme-pref',p);var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].setAttribute('content',C[g][d?1:0]);}}catch(e){}})();`
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
@@ -129,6 +129,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           content={DEFAULT_THEME_COLOR.dark}
           media="(prefers-color-scheme: dark)"
         />
+        {/* Site-wide defaults, editable on the server without a deploy. It
+            must block, so the script below can read it before first paint. */}
+        <script src="/site-config.js" />
         <script dangerouslySetInnerHTML={{ __html: NO_FOUC_SCRIPT }} />
       </head>
       <body>

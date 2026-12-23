@@ -24,6 +24,10 @@ services:
     expose:
       - '8080'
     read_only: true
+    volumes:
+      # Optional site-config.js override. Mount the directory, not the file, so
+      # editors that replace the file on save are picked up.
+      - ${SITE_CONFIG_DIR:-./site-config}:/usr/share/nginx/html/runtime:ro
     tmpfs:
       - /var/cache/nginx
       - /tmp

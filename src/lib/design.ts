@@ -20,7 +20,7 @@ export type DesignId = (typeof DESIGNS)[number]['id']
 /** A visitor's saved choice. `auto` follows the site-wide default. */
 export type DesignPreference = 'auto' | DesignId
 
-/** Design baked into the prerendered HTML. */
+/** Design baked into the prerendered HTML; /site-config.js can override it. */
 export const DEFAULT_DESIGN: DesignId = 'terminal'
 
 /** localStorage key read by the no-FOUC inline script in __root.tsx. */
@@ -37,9 +37,25 @@ export function isDesignPreference(value: unknown): value is DesignPreference {
   return value === 'auto' || isDesignId(value)
 }
 
-/** Resolve a preference to a registered design. */
+declare global {
+  interface Window {
+    /** Set by /site-config.js, which operators edit on the running server. */
+    __COMPRIMAGE_SITE__?: { design?: unknown }
+  }
+}
+
+/** The site-wide design, or the build's own when none is configured. */
+export function siteDesign(): DesignId {
+  const configured =
+    typeof window === 'undefined'
+      ? undefined
+      : window.__COMPRIMAGE_SITE__?.design
+  return isDesignId(configured) ? configured : DEFAULT_DESIGN
+}
+
+/** Resolve a preference: the visitor's own choice, then the site default. */
 export function resolveDesign(pref: DesignPreference): DesignId {
-  return isDesignId(pref) ? pref : DEFAULT_DESIGN
+  return isDesignId(pref) ? pref : siteDesign()
 }
 
 /** Mirror the preference into the key the pre-paint script reads. */

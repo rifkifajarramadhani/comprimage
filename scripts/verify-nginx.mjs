@@ -12,6 +12,7 @@ const cases = [
   ),
   ['/resize/', 308, 'text/html'],
   ['/favicon.ico', 200, 'image/x-icon'],
+  ['/site-config.js', 200, 'application/javascript'],
   ['/site.webmanifest', 200, 'application/manifest+json'],
   ['/missing-page', 404, 'text/html'],
   ['/missing.js', 404, 'text/plain'],
@@ -60,7 +61,7 @@ for (const [path, status, type] of cases) {
     if (process.env.CSP_HEADER)
       assert.ok(conditional.headers.has(process.env.CSP_HEADER))
   }
-  if (path === '/' || path === '/favicon.ico') {
+  if (['/', '/favicon.ico', '/site-config.js'].includes(path)) {
     assert.match(response.headers.get('cache-control'), /no-cache/)
   }
   await response.arrayBuffer()
