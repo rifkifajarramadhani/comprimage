@@ -62,6 +62,7 @@ describe('clampQuality and sanitizeSettings', () => {
     )
     expect(clean).toEqual({
       theme: DEFAULT_SETTINGS.theme,
+      design: DEFAULT_SETTINGS.design,
       concurrency: 4,
       defaultFormat: DEFAULT_SETTINGS.defaultFormat,
       defaultQuality: MIN_QUALITY,

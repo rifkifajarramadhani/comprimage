@@ -1,39 +1,12 @@
-@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @import 'tw-animate-css';
+@import './styles/designs/terminal.css';
 
 @custom-variant dark (&:is(.dark *));
 
+/* Component-facing names for the palette the active design provides. */
 :root {
-  color-scheme: light;
-
-  --canvas: #fdfcfc;
-  --surface: #f8f7f7;
-  --surface-raised: #f1eeee;
-  --surface-subtle: #fdfcfc;
-  --ink: #201d1d;
-  --body: #424245;
-  --muted-ink: #646262;
-  --quiet-ink: #858181;
-  --line: rgb(15 0 0 / 12%);
-  --line-strong: #777272;
-  --brand: #3f9465;
-  --brand-hover: #2f7550;
-  --brand-soft: #e9f4ed;
-  --brand-ink: #24603f;
-  --success: #31875a;
-  --success-soft: #e9f4ed;
-  --warning: #a56b13;
-  --warning-soft: #faf1df;
-  --danger: #c83b32;
-  --danger-soft: #fbecea;
-  --info: #3f746f;
-  --focus: #3f9465;
-  --header-bg: rgb(253 252 252 / 94%);
-  --overlay-shadow: 0 12px 32px rgb(32 29 29 / 10%);
-  --control-shadow: none;
-
   --background: var(--canvas);
   --foreground: var(--ink);
   --card: var(--surface);
@@ -41,7 +14,6 @@
   --popover: var(--canvas);
   --popover-foreground: var(--ink);
   --primary: var(--brand);
-  --primary-foreground: oklch(1 0 0);
   --secondary: var(--surface-raised);
   --secondary-foreground: var(--ink);
   --muted: var(--surface);
@@ -49,49 +21,14 @@
   --accent: var(--brand-soft);
   --accent-foreground: var(--brand-ink);
   --destructive: var(--danger);
-  --destructive-foreground: oklch(1 0 0);
   --border: var(--line);
   --input: var(--line-strong);
   --ring: var(--focus);
-  --radius: 0.25rem;
-}
-
-.dark {
-  color-scheme: dark;
-  --canvas: #171514;
-  --surface: #201d1d;
-  --surface-raised: #2a2626;
-  --surface-subtle: #171514;
-  --ink: #fdfcfc;
-  --body: #cfccca;
-  --muted-ink: #9a9898;
-  --quiet-ink: #777373;
-  --line: rgb(253 252 252 / 14%);
-  --line-strong: #777373;
-  --brand: #72d49a;
-  --brand-hover: #91e2b0;
-  --brand-soft: #20392b;
-  --brand-ink: #b1edc8;
-  --success: #72d49a;
-  --success-soft: #20392b;
-  --warning: #e3b45f;
-  --warning-soft: #3a3020;
-  --danger: #ff746c;
-  --danger-soft: #3e2524;
-  --info: #78b8ae;
-  --focus: #72d49a;
-  --header-bg: rgb(23 21 20 / 94%);
-  --overlay-shadow: 0 14px 36px rgb(0 0 0 / 35%);
-  --control-shadow: none;
 }
 
 @theme inline {
-  --font-sans:
-    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular,
-    Menlo, Monaco, Consolas, monospace;
-  --font-mono:
-    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular,
-    Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--design-font-sans);
+  --font-mono: var(--design-font-mono);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -130,10 +67,10 @@
   --color-danger-soft: var(--danger-soft);
   --color-info: var(--info);
 
-  --radius-sm: 0.125rem;
-  --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.375rem;
+  --radius-sm: var(--design-radius-sm);
+  --radius-md: var(--design-radius-md);
+  --radius-lg: var(--design-radius-lg);
+  --radius-xl: var(--design-radius-xl);
 }
 
 html,
@@ -232,13 +169,13 @@ select {
 
 .surface {
   border: 1px solid var(--line);
-  border-radius: 0.25rem;
+  border-radius: var(--design-radius-md);
   background: var(--surface);
 }
 
 .surface-subtle {
   border: 1px solid var(--line);
-  border-radius: 0.25rem;
+  border-radius: var(--design-radius-md);
   background: var(--surface-subtle);
 }
 
@@ -260,7 +197,7 @@ select {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--line);
-  border-radius: 0.25rem;
+  border-radius: var(--design-radius-md);
 }
 
 .theme-switch [data-pref] {
@@ -270,7 +207,7 @@ select {
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 0.25rem;
+  border-radius: var(--design-radius-md);
   background: transparent;
   color: var(--muted-ink);
   cursor: pointer;

@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import RotateCcw from 'lucide-react/icons/rotate-ccw'
 import { maxConcurrency } from '#/lib/settings.ts'
+import { DESIGNS } from '#/lib/design.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { Container } from '#/components/layout/Container.tsx'
 import { PageIntro } from '#/components/layout/PageIntro.tsx'
+import { DesignSelect } from '#/components/controls/DesignSelect.tsx'
 import { FormatSelect } from '#/components/controls/FormatSelect.tsx'
 import { Button } from '#/components/ui/button.tsx'
 import { Slider } from '#/components/ui/slider.tsx'
@@ -55,6 +57,8 @@ function SettingRow({
 }
 
 function SettingsPage() {
+  const design = useSettingsStore((s) => s.design)
+  const setDesign = useSettingsStore((s) => s.setDesign)
   const concurrency = useSettingsStore((s) => s.concurrency)
   const setConcurrency = useSettingsStore((s) => s.setConcurrency)
   const defaultFormat = useSettingsStore((s) => s.defaultFormat)
@@ -77,6 +81,15 @@ function SettingsPage() {
       />
 
       <div className="border-border overflow-hidden border">
+        {/* One design is not a choice; the picker appears with the second. */}
+        {DESIGNS.length > 1 && (
+          <SettingSection title="appearance">
+            <SettingRow label="Design">
+              <DesignSelect value={design} onChange={setDesign} />
+            </SettingRow>
+          </SettingSection>
+        )}
+
         <SettingSection title="performance">
           <SettingRow label="Parallel workers">
             <div className="flex items-center gap-4">

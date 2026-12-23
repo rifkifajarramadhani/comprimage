@@ -1,4 +1,5 @@
 import type { ThemePreference } from '#/lib/settings.ts'
+import { activeThemeColor } from '#/lib/design.ts'
 
 /** localStorage key mirrored by the no-FOUC inline script in __root.tsx. */
 export const THEME_STORAGE_KEY = 'comprimage-theme'
@@ -12,12 +13,6 @@ export const THEME_STORAGE_KEY = 'comprimage-theme'
 export const THEME_PREF_ATTR = 'data-theme-pref'
 
 export type ResolvedTheme = 'light' | 'dark'
-
-/** theme-color meta content per register (matches styles.css canvas). */
-const THEME_COLOR: Record<ResolvedTheme, string> = {
-  dark: '#171514',
-  light: '#fdfcfc',
-}
 
 /**
  * Mirror the theme preference into a standalone localStorage key that the
@@ -50,8 +45,8 @@ export function resolveTheme(pref: ThemePreference): ResolvedTheme {
 /**
  * Apply a theme preference to the document: sets the `light`/`dark` class on
  * <html> (shadcn's `dark:` variants key off `.dark`), records the preference
- * itself in `data-theme-pref`, and syncs the theme-color meta tag. Safe to call
- * on the server (no-ops without `document`).
+ * itself in `data-theme-pref`, and syncs the theme-color meta tag to the active
+ * design (so apply the design first). Safe to call on the server (no-ops without `document`).
  */
 export function applyTheme(pref: ThemePreference): ResolvedTheme {
   const safePref: ThemePreference =
@@ -67,9 +62,10 @@ export function applyTheme(pref: ThemePreference): ResolvedTheme {
   // The document ships two media-scoped theme-color tags so the static HTML is
   // correct before any script runs. Once we know the resolved register, collapse
   // them: drop `media` so the explicit value applies regardless of OS setting.
+  const themeColor = activeThemeColor()[resolved]
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
     meta.removeAttribute('media')
-    meta.setAttribute('content', THEME_COLOR[resolved])
+    meta.setAttribute('content', themeColor)
   }
 
   return resolved

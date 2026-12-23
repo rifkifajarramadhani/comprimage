@@ -1,4 +1,6 @@
 import type { OutputFormat } from '#/types/image.ts'
+import type { DesignPreference } from '#/lib/design.ts'
+import { isDesignPreference } from '#/lib/design.ts'
 import { DEFAULT_QUALITY } from '#/lib/compress.ts'
 import { FORMATS } from '#/lib/convert.ts'
 
@@ -18,6 +20,8 @@ export const MAX_QUALITY = 1
 /** Persisted application preferences (see stores/settings-store.ts). */
 export interface AppSettings {
   theme: ThemePreference
+  /** Visual design; `auto` follows the site-wide default. */
+  design: DesignPreference
   /** Number of Web Workers in the processing pool. */
   concurrency: number
   /** Default output format seeded into the tool controls. */
@@ -82,6 +86,9 @@ export function sanitizeSettings(
     theme: isThemePreference(candidate.theme)
       ? candidate.theme
       : DEFAULT_SETTINGS.theme,
+    design: isDesignPreference(candidate.design)
+      ? candidate.design
+      : DEFAULT_SETTINGS.design,
     concurrency:
       typeof candidate.concurrency === 'number' &&
       Number.isFinite(candidate.concurrency)
@@ -103,6 +110,7 @@ export function sanitizeSettings(
 
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
+  design: 'auto',
   concurrency: maxConcurrency(),
   defaultFormat: 'image/webp',
   defaultQuality: DEFAULT_QUALITY,

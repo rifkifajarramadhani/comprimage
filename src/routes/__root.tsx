@@ -14,6 +14,8 @@ import { SiteHeader } from '../components/layout/SiteHeader.tsx'
 import { SiteFooter } from '../components/layout/SiteFooter.tsx'
 import { AppInit } from '../components/AppInit.tsx'
 
+import { DEFAULT_DESIGN, DESIGN_STORAGE_KEY, DESIGNS } from '../lib/design.ts'
+
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -89,17 +91,29 @@ function NotFoundPage() {
   )
 }
 
-// Runs before first paint: resolve the persisted theme (mirrored to a standalone
-// key by the settings store) and set the register class on <html> so there is no
-// dark→light flash on reload. It also records the raw preference in
+/** `{ id: [light, dark] }` theme colours, inlined into the script below. */
+const DESIGN_COLORS = Object.fromEntries(
+  DESIGNS.map(({ id, themeColor }) => [
+    id,
+    [themeColor.light, themeColor.dark],
+  ]),
+)
+
+const DEFAULT_THEME_COLOR = (
+  DESIGNS.find((design) => design.id === DEFAULT_DESIGN) ?? DESIGNS[0]
+).themeColor
+
+// Runs before first paint: resolve the persisted design and theme (mirrored to
+// standalone keys by the settings store) and set them on <html> so neither
+// flashes on reload. It also records the raw theme preference in
 // `data-theme-pref`, which is what marks the active segment of the header theme
 // switch in CSS — so that segment is right on the first frame too, without
 // waiting for hydration. Kept dependency-free — it can't import modules.
-const NO_FOUC_SCRIPT = `(function(){try{var p=localStorage.getItem('comprimage-theme');if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;var c=r.classList;c.remove('light','dark');c.add(d?'dark':'light');r.setAttribute('data-theme-pref',p);var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].setAttribute('content',d?'#171514':'#fdfcfc');}}catch(e){}})();`
+const NO_FOUC_SCRIPT = `(function(){try{var r=document.documentElement;var C=${JSON.stringify(DESIGN_COLORS)};var g=localStorage.getItem('${DESIGN_STORAGE_KEY}');if(!Object.hasOwn(C,g))g='${DEFAULT_DESIGN}';r.setAttribute('data-design',g);var p=localStorage.getItem('comprimage-theme');if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=r.classList;c.remove('light','dark');c.add(d?'dark':'light');r.setAttribute('data-theme-pref',p);var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){m[i].removeAttribute('media');m[i].setAttribute('content',C[g][d?1:0]);}}catch(e){}})();`
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-design={DEFAULT_DESIGN} suppressHydrationWarning>
       <head>
         <HeadContent />
         {/* Both registers are declared so the static HTML is already correct
@@ -107,12 +121,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             user's explicit preference before first paint. */}
         <meta
           name="theme-color"
-          content="#fdfcfc"
+          content={DEFAULT_THEME_COLOR.light}
           media="(prefers-color-scheme: light)"
         />
         <meta
           name="theme-color"
-          content="#171514"
+          content={DEFAULT_THEME_COLOR.dark}
           media="(prefers-color-scheme: dark)"
         />
         <script dangerouslySetInnerHTML={{ __html: NO_FOUC_SCRIPT }} />

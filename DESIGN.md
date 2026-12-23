@@ -14,9 +14,23 @@ turning into terminal parody or a professional editor.
 - Depth: surface contrast and quiet borders. Shadows are reserved for overlays.
 - Imagery: user images are the primary visual material.
 
+## Switchable designs
+
+This document describes the `terminal` design. A design is a complete look and
+is independent of the light/dark theme; the active one is the `data-design`
+attribute on `<html>`. Each design owns one file in `src/styles/designs/`, scoped
+to that attribute, holding its palette for both registers, fonts, and radii.
+`src/styles.css` maps those values to component-facing tokens and must stay
+design-neutral.
+
+To add a design, register it in `src/lib/design.ts`, add its stylesheet, and
+import that stylesheet in `src/styles.css`. Leave the existing design's file
+alone so switching back restores it exactly. The Settings picker appears once two
+designs are registered.
+
 ## Tokens
 
-Semantic color tokens live in `src/styles.css`.
+Semantic color tokens live in `src/styles/designs/terminal.css`.
 
 ### Color roles
 
