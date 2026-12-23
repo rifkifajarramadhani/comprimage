@@ -91,10 +91,25 @@ Tracked uppercase is reserved for compact bracketed terminal labels.
 
 ## Motion and layering
 
-- Fast: 150ms; standard: 180ms; deliberate: 220ms.
-- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`.
-- Animate opacity, transform, background, border, and shadow only.
-- `prefers-reduced-motion: reduce` disables nonessential animation.
+Motion shows what changed, where it went, or that something was heard. Nothing
+fades up on scroll, and no page makes a visitor wait for an entrance.
+
+- Tokens live in `src/styles/motion.css`. Fast: 150ms; standard: 180ms;
+  deliberate: 220ms; layout (a large element changing place or size): 380ms.
+- Easing: `--motion-ease`, `cubic-bezier(0.22, 1, 0.36, 1)`, for arriving and
+  answering; `--motion-ease-in` for leaving; `--motion-ease-move` for crossing the
+  screen. No bounce. Leaving is quicker than arriving.
+- Animate opacity, transform, clip-path, background, border, and shadow only.
+- Pages crossfade; the header stays live and the active tab slides. The drop area
+  becomes the result, and clearing plays that back. A new theme opens out from the
+  pressed switch. State changes that swap a layout go through `transitionView`.
+- List rows arrive in turn, leave before they are removed, and the rest close the
+  gap (`useListMotion`). Moves must survive being interrupted.
+- Hover moves a child, never the element under the pointer.
+- Loops only while something is working or waiting for a drop.
+- `prefers-reduced-motion: reduce` removes movement. Views still crossfade, and
+  every end state shows at once. Script checks `canMove()` first.
+- Terminal types its command out once, at 28ms a character.
 - Z-index: sticky 20, dropdown 40, update/toast 60, tooltip 70.
 
 ## Responsive behavior
@@ -188,9 +203,15 @@ size steps run larger than in `terminal`: 15, 17, and 18px. Titles are 600 at
 
 ### Motion
 
-One moment: when a result arrives, squares change colour from the far end toward
-what stays (260ms each, 7ms apart). Reduced motion shows the end state at once.
-"Updating…" waits 350ms so quick changes do not flash it.
+One moment, in order: the yellow drop area becomes the yellow saving panel; the
+squares that leave shrink and turn pale (420ms each, 7ms apart) while the saving
+counts up (700ms); the divider sweeps the result in over the original (800ms).
+Squares change outward from the previous edge, so a small change answers at once,
+and squares that already left do not leave again. Reduced motion shows the end
+state at once.
+
+"Updating…" and the slow pass over the squares wait 350ms, so quick changes do not
+flash them.
 
 ### Building for both designs
 
