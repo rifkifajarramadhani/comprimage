@@ -105,6 +105,8 @@ Local development (hot-reloading Vite dev server on `http://localhost:3000`, sou
 docker compose --profile dev up --build
 ```
 
+The container installs from `bun.lock` each time it starts. After adding or pulling a dependency, restart it with `docker compose --profile dev restart web-dev`.
+
 Production:
 
 ```bash

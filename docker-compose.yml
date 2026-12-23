@@ -5,7 +5,9 @@ services:
     build:
       context: .
       target: development
-    command: bun run dev --host 0.0.0.0
+    # The node_modules volume outlives image rebuilds, so sync it with the lockfile
+    # on every start. `exec` lets the dev server receive stop signals directly.
+    command: sh -c "bun install --frozen-lockfile && exec bun run dev --host 0.0.0.0"
     ports:
       - '${FRONTEND_DEV_PORT:-3000}:3000'
     volumes:
