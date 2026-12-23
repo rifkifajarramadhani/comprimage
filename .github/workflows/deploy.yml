@@ -27,6 +27,7 @@ jobs:
       - run: bun run test
       - run: bun run lint
       - run: bun run check
+      - run: bun run typecheck
       - run: bun run build
       # All severities, including development dependencies. No exceptions.
       - run: bun audit

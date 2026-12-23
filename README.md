@@ -18,7 +18,7 @@ Live at **https://comprimage.my.id**
 - Tailwind CSS 4, [shadcn/ui](https://ui.shadcn.com/) (Radix)
 - Zustand for image and settings state
 - Web Workers + Canvas API for image processing
-- Vitest, ESLint, Prettier
+- Vitest, ESLint, `bun fmt`, `bun check`
 - Bun for install/build; Docker + nginx for production
 
 ## Project structure
@@ -82,7 +82,8 @@ bun run preview
 bun run test
 bun run lint
 bun run format
-bun run check
+bun run check      # formatting (bun fmt)
+bun run typecheck  # types (bun check)
 ```
 
 `build` prerenders every route and verifies the generated SEO metadata, sitemap, social image, and initial bundle size. The Docker image uses Bun because the `oven/bun` image has no `node` binary.
@@ -120,7 +121,7 @@ Validate a local production container with `docker exec <container> nginx -t` an
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) validates pull
 requests and pushes to `main` using Bun 1.5.0, frozen installation, tests, lint,
-formatting, production build, `bun audit`, and a `container-scan` job running
+formatting, type checking, production build, `bun audit`, and a `container-scan` job running
 Trivy (`CRITICAL`/`HIGH` fixed OS and library CVEs) against the built
 production image. Both audits block publishing on failure. The production stage
 runs `apk upgrade` and is rebuilt without cache, so Alpine fixes released after

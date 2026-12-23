@@ -12,8 +12,9 @@ bun run dev              # dev server on http://localhost:3000
 bun run build            # vite build + verify-seo.mjs
 bun run test             # vitest run (all tests, once)
 bun run lint             # eslint
-bun run format           # prettier --write . && eslint --fix
-bun run check            # prettier --check (CI format gate)
+bun run format           # bun fmt && eslint --fix
+bun run check            # bun fmt --check (CI format gate)
+bun run typecheck        # bun check (CI type gate)
 bun run generate-routes  # tsr generate — regenerate routeTree.gen.ts
 ```
 
@@ -38,11 +39,12 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
   checkpoint. Preserve unrelated user changes. Never batch checkpoints into a
   final commit, amend earlier checkpoints to include later work, or bypass hooks
   with `--no-verify`.
-- For code checkpoints, run affected Vitest tests, ESLint on touched code, and
-  Prettier on touched files. For documentation only, run Prettier on the changed
-  docs and review the diff. Check the rendered UI for behavior or layout changes.
-  Run the full `bun run test`, `bun run lint`, and `bun run check` before
-  submitting, and commit any resulting fixes separately.
+- For code checkpoints, run affected Vitest tests, ESLint on touched code,
+  `bun run typecheck`, and `bun fmt --check` on touched files. For documentation
+  only, run `bun fmt --check` on the changed docs and review the diff. Check the
+  rendered UI for behavior or layout changes. Run the full `bun run test`,
+  `bun run lint`, `bun run check`, and `bun run typecheck` before submitting, and
+  commit any resulting fixes separately.
 - A checkpoint is complete only after it is committed. Update any matching task
   checkbox or status in that commit. Before the final reply, confirm your
   changes are committed with `git status` and list the commits you created.
