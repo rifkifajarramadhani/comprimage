@@ -3,18 +3,29 @@ import Download from 'lucide-react/icons/download'
 import Loader2 from 'lucide-react/icons/loader-circle'
 import TriangleAlert from 'lucide-react/icons/triangle-alert'
 import X from 'lucide-react/icons/x'
+import type { CSSProperties } from 'react'
 import type { QueueItem } from '#/hooks/use-image-queue.ts'
 import { useListMotion } from '#/hooks/use-list-motion.ts'
 import { withExtension } from '#/lib/convert.ts'
 import { downloadBlob } from '#/lib/download.ts'
 import { formatBytes } from '#/lib/format.ts'
+import { changeLabel } from '#/lib/size-blocks.ts'
+import { cn } from '#/lib/utils.ts'
 import { Button } from '#/components/ui/button.tsx'
 
 function Status({ item }: { item: QueueItem }) {
-  if (item.status === 'done') {
+  if (item.status === 'done' && item.result) {
+    const grew = item.result.size > item.source.size
     return (
-      <span className="text-success inline-flex items-center gap-2 text-xs font-medium">
-        <CheckCircle2 className="motion-pop size-4" aria-hidden /> Done
+      <span
+        className={cn(
+          'inline-flex items-center gap-2 text-xs font-medium whitespace-nowrap',
+          grew ? 'text-danger' : 'text-success',
+        )}
+      >
+        <CheckCircle2 className="motion-pop size-4 shrink-0" aria-hidden />
+        <span className="sr-only">Done, </span>
+        {changeLabel(item.source.size, item.result.size)}
       </span>
     )
   }
@@ -33,6 +44,19 @@ function Status({ item }: { item: QueueItem }) {
       <Loader2 className="size-4 animate-spin" aria-hidden />
       {item.status === 'processing' ? 'Processing…' : 'Queued'}
     </span>
+  )
+}
+
+/** The source size as a bar, which shrinks to what is left of it. */
+function SizeBar({ item }: { item: QueueItem }) {
+  const share = item.result ? item.result.size / item.source.size : 1
+  return (
+    <span
+      className="size-bar"
+      data-state={!item.result ? 'waiting' : share > 1 ? 'grew' : 'kept'}
+      style={{ '--share': Math.min(1, share) } as CSSProperties}
+      aria-hidden
+    />
   )
 }
 
@@ -93,9 +117,10 @@ export function BatchList({
               <span className="md:hidden">Source: </span>
               {formatBytes(item.source.size)}
             </span>
-            <span className="text-muted-foreground mono text-xs">
+            <span className="text-muted-foreground mono relative min-w-16 text-xs">
               <span className="md:hidden">Output: </span>
               {item.result ? formatBytes(item.result.size) : '—'}
+              <SizeBar item={item} />
             </span>
             <Status item={item} />
             <div className="flex items-center justify-end gap-1">

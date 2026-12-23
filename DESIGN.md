@@ -112,6 +112,9 @@ fades up on scroll, and no page makes a visitor wait for an entrance.
 - Terminal types its command out once, at 28ms a character.
 - Z-index: sticky 20, dropdown 40, update/toast 60, tooltip 70.
 
+- A batch row's bar shrinks from the source size to the output size. When the queue
+  is finished, "All done" appears and the package on Download all lifts once.
+- Going back by a swipe the browser animates itself is not animated again.
 ## Responsive behavior
 
 - Below 1024px: workspaces stack; controls are no longer sticky.

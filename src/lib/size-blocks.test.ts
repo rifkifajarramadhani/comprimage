@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  changeLabel,
   MAX_BLOCKS,
   percentLabel,
   shortBytes,
@@ -58,5 +59,14 @@ describe('percentLabel', () => {
     expect(percentLabel(0.2)).toBe('<1%')
     expect(percentLabel(99.7)).toBe('>99%')
     expect(percentLabel(-224.4)).toBe('224%')
+  })
+})
+
+describe('changeLabel', () => {
+  it('says which way the size went', () => {
+    expect(changeLabel(1000, 140)).toBe('86% smaller')
+    expect(changeLabel(1000, 1120)).toBe('12% bigger')
+    expect(changeLabel(1000, 999)).toBe('<1% smaller')
+    expect(changeLabel(1000, 1000)).toBe('Same size')
   })
 })

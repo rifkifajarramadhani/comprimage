@@ -1,3 +1,4 @@
+import { compressionStats } from '#/lib/compress.ts'
 import { formatBytes } from '#/lib/format.ts'
 
 /** Two rows of 33 on wide screens, four rows of 17 on phones. */
@@ -47,4 +48,11 @@ export function percentLabel(value: number): string {
   if (size > 0 && size < 1) return '<1%'
   if (size > 99 && size < 100) return '>99%'
   return `${size.toFixed(0)}%`
+}
+
+/** What happened to a file's size, in words: "86% smaller". */
+export function changeLabel(original: number, output: number): string {
+  if (original === output) return 'Same size'
+  const { savedPercent } = compressionStats(original, output)
+  return `${percentLabel(savedPercent)} ${savedPercent < 0 ? 'bigger' : 'smaller'}`
 }

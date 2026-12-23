@@ -1055,6 +1055,7 @@
   /* Phones: name and actions on one line, sizes and status under it. */
   @media (max-width: 767px) {
     [data-slot='batch-row'] {
+    padding-inline: 1.25rem;
       grid-template-columns: auto auto 1fr auto;
       gap: 0.5rem;
 
@@ -1076,7 +1077,7 @@
       }
 
       /* The arrow replaces the visible "Source:" and "Output:". */
-      .mono > span {
+      .mono > span:not(.size-bar) {
         position: absolute;
         clip-path: inset(50%);
       }

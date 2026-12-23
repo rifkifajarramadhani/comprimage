@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
+import CheckCircle2 from 'lucide-react/icons/circle-check'
 import Images from 'lucide-react/icons/images'
 import Loader2 from 'lucide-react/icons/loader-circle'
 import Package from 'lucide-react/icons/package'
@@ -235,7 +236,14 @@ function BatchPage() {
                 {zipping ? (
                   <Loader2 className="animate-spin" data-icon="inline-start" />
                 ) : (
-                  <Package data-icon="inline-start" />
+                  <Package
+                    className={
+                      doneCount > 0 && !isProcessing
+                        ? 'motion-ready'
+                        : undefined
+                    }
+                    data-icon="inline-start"
+                  />
                 )}
                 {zipping ? 'Zipping…' : `Download all (${doneCount})`}
               </Button>
@@ -333,6 +341,14 @@ function BatchPage() {
                   <span className="text-muted-foreground inline-flex items-center gap-2">
                     <Loader2 className="size-3.5 animate-spin" aria-hidden />
                     {doneCount} of {items.length} done
+                  </span>
+                )}
+                {!isProcessing && doneCount > 0 && (
+                  <span className="text-success inline-flex items-center gap-2 font-medium">
+                    <CheckCircle2 className="motion-pop size-3.5" aria-hidden />
+                    {errorCount > 0
+                      ? `${doneCount} of ${items.length} done`
+                      : 'All done'}
                   </span>
                 )}
                 {errorCount > 0 && (

@@ -150,12 +150,62 @@
   .motion-pop {
     animation: motion-pop var(--motion-deliberate) var(--motion-ease);
   }
+
+  /* The queue is finished: once its line is full, the package lifts. */
+  .motion-ready {
+    animation: motion-ready 420ms var(--motion-layout) var(--motion-ease);
+  }
+
+  .size-bar::before {
+    transition:
+      transform var(--motion-layout) var(--motion-ease),
+      background-color var(--motion-deliberate);
+  }
+
+  /* Filling up again waits, so a quick re-encode does not make it bounce. */
+  .size-bar[data-state='waiting']::before {
+    transition-delay: 350ms;
+  }
+}
+
+@keyframes motion-ready {
+  35% {
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes motion-pop {
   from {
     opacity: 0;
     scale: 0.4;
+  }
+}
+
+/* One file's size: the track is the source, the bar is what is left of it. */
+.size-bar {
+  /* Out of the flow, so the sizes in a row stay on one line. */
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  width: 4rem;
+  height: 3px;
+  background: var(--line);
+
+  &::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--line-strong);
+    transform: scaleX(var(--share));
+    transform-origin: left;
+  }
+
+  &[data-state='kept']::before {
+    background: var(--success);
+  }
+
+  &[data-state='grew']::before {
+    background: var(--danger);
   }
 }
 
