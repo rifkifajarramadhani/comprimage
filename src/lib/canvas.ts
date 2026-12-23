@@ -1,5 +1,6 @@
 import type { OutputFormat } from '#/types/image.ts'
 import type { Dimensions } from './resize.ts'
+import { formatMeta } from './convert.ts'
 import { resizeSteps } from './resize.ts'
 import { assertImageDimensions } from './image-limits.ts'
 
@@ -67,7 +68,11 @@ export function getImageData(canvas: AnyCanvas): ImageData {
   return get2dContext(canvas).getImageData(0, 0, canvas.width, canvas.height)
 }
 
-/** Encode a canvas to a Blob of the requested format/quality. */
+/**
+ * Encode a canvas to a Blob of the requested format/quality. Browsers return a
+ * PNG for formats they cannot encode, so a mismatched type is an error here:
+ * otherwise that PNG would be saved under the wrong extension.
+ */
 export async function canvasToBlob(
   canvas: AnyCanvas,
   format: OutputFormat,
@@ -76,17 +81,18 @@ export async function canvasToBlob(
   // PNG is lossless; quality is ignored by the platform for it.
   const q = format === 'image/png' ? undefined : quality
 
-  if ('convertToBlob' in canvas) {
-    return canvas.convertToBlob({ type: format, quality: q })
-  }
-  return new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (blob) =>
-        blob
-          ? resolve(blob)
-          : reject(new Error(`Failed to encode image as ${format}.`)),
-      format,
-      q,
+  const blob =
+    'convertToBlob' in canvas
+      ? await canvas.convertToBlob({ type: format, quality: q })
+      : await new Promise<Blob | null>((resolve) => {
+          canvas.toBlob(resolve, format, q)
+        })
+  const { label } = formatMeta(format)
+  if (!blob) throw new Error(`Failed to encode image as ${label}.`)
+  if (blob.type !== format) {
+    throw new Error(
+      `The ${label} encoder could not load. Reload the page or choose another format.`,
     )
-  })
+  }
+  return blob
 }
