@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useCallback, useRef, useState } from 'react'
 import Info from 'lucide-react/icons/info'
 import Loader2 from 'lucide-react/icons/loader-circle'
@@ -30,6 +31,8 @@ export function BeforeAfter({
 }) {
   const [split, setSplit] = useState(50)
   const [zoom, setZoom] = useState(1)
+  // The divider sweeps in with the first result, until someone takes hold of it.
+  const [touched, setTouched] = useState(false)
   const viewportRef = useRef<HTMLDivElement>(null)
 
   const updateSplit = useCallback((clientX: number) => {
@@ -85,6 +88,8 @@ export function BeforeAfter({
         ref={viewportRef}
         data-testid="comparison-viewport"
         data-slot="compare-view"
+        data-reveal={result !== null && !touched}
+        style={{ '--split': `${split}%` } as CSSProperties}
         className="bg-surface relative min-h-[360px] touch-none overflow-hidden sm:min-h-[520px]"
         onWheel={(event) => {
           event.preventDefault()
@@ -103,7 +108,7 @@ export function BeforeAfter({
         {result ? (
           <div
             className="absolute inset-0 overflow-hidden"
-            style={{ clipPath: `inset(0 0 0 ${split}%)` }}
+            style={{ clipPath: 'inset(0 0 0 var(--split))' }}
           >
             <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-3">
               <img
@@ -136,9 +141,10 @@ export function BeforeAfter({
             data-testid="comparison-divider"
             data-slot="compare-divider"
             className="group absolute inset-y-0 z-10 w-9 -translate-x-1/2 cursor-col-resize touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-            style={{ left: `${split}%` }}
+            style={{ left: 'var(--split)' }}
             onPointerDown={(event) => {
               event.currentTarget.setPointerCapture(event.pointerId)
+              setTouched(true)
               updateSplit(event.clientX)
             }}
             onPointerMove={(event) => {
@@ -150,6 +156,7 @@ export function BeforeAfter({
               event.currentTarget.releasePointerCapture(event.pointerId)
             }}
             onKeyDown={(event) => {
+              setTouched(true)
               if (event.key === 'ArrowLeft') {
                 setSplit((value) => clamp(value - 2, 0, 100))
                 event.preventDefault()

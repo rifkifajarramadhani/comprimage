@@ -85,4 +85,17 @@ describe('BeforeAfter', () => {
     expect(processingStatus).toBeTruthy()
     expect(screen.queryByRole('slider')).toBeNull()
   })
+
+  it('reveals the first result until the divider is used', () => {
+    const { rerender } = render(<BeforeAfter source={source} result={null} />)
+    const viewport = screen.getByTestId('comparison-viewport')
+    expect(viewport.dataset.reveal).toBe('false')
+    rerender(<BeforeAfter source={source} result={result} />)
+    expect(viewport.dataset.reveal).toBe('true')
+    fireEvent.pointerDown(screen.getByTestId('comparison-divider'), {
+      pointerId: 1,
+      clientX: 0,
+    })
+    expect(viewport.dataset.reveal).toBe('false')
+  })
 })

@@ -31,6 +31,28 @@
   }
 }
 
+/* --- Comparison ---------------------------------------------------------- */
+
+/* Registered so it can be animated. Dragging sets it directly, with no easing. */
+@property --split {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+/* The result is drawn over the original, which also shows what the handle does. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='compare-view'][data-reveal='true'] {
+    animation: compare-reveal 800ms 120ms var(--motion-ease-move) backwards;
+  }
+}
+
+@keyframes compare-reveal {
+  from {
+    --split: 100%;
+  }
+}
+
 /* --- View transitions ---------------------------------------------------- */
 
 /* The header is a separate layer, so it stays still while the page changes. */
