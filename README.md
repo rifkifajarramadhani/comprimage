@@ -72,7 +72,7 @@ flowchart LR
 
 ## Getting started
 
-Requires [Bun](https://bun.sh/) 1.4 or newer. `bun.lock` is the authoritative lockfile. Its version 3 format supports scoped dependency overrides and cannot be read by older Bun versions.
+Requires [Bun](https://bun.sh/) 1.5 or newer. `bun.lock` is the authoritative lockfile. Its version 3 format supports scoped dependency overrides and cannot be read by older Bun versions.
 
 ```bash
 bun install
@@ -93,7 +93,7 @@ Comprimage is a **100% client-side application with prerendered static HTML** (n
 
 Files:
 
-- `Dockerfile` — shared `dependencies` stage (`oven/bun:1.4.5`, `bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx/nginx-unprivileged:1.30.9-alpine` serving `dist/client` as UID 101 on port `8080`)
+- `Dockerfile` — shared `dependencies` stage (`oven/bun:1.5.0`, `bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx/nginx-unprivileged:1.30.9-alpine` serving `dist/client` as UID 101 on port `8080`)
 - `docker/nginx/comprimage.conf` — clean prerendered route serving on port `8080`, real document/asset 404s, `server_tokens off`, GET/HEAD method restriction, request size/timeout bounds, dotfile denial, `no-cache` headers for branding assets, and long-lived caching for hashed `/assets`
 - `docker-compose.yml` — two Compose profiles: `web-dev` (`--profile dev`) and `web-prod` (`--profile prod`, hardened with unprivileged port `8080`, read-only rootfs, `cap_drop: [ALL]` with zero Linux capabilities, `no-new-privileges`, `pids_limit`, and Traefik rate-limit + HSTS middlewares on the external `edge` network)
 - `.env.example` — copy to `.env` to override `FRONTEND_DEV_PORT` (dev host port) and `IMAGE_TAG` (prod image)
@@ -119,7 +119,7 @@ Validate a local production container with `docker exec <container> nginx -t` an
 ### CI
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) validates pull
-requests and pushes to `main` using Bun 1.4.5, frozen installation, tests, lint,
+requests and pushes to `main` using Bun 1.5.0, frozen installation, tests, lint,
 formatting, production build, `bun audit`, and a `container-scan` job running
 Trivy (`CRITICAL`/`HIGH` fixed OS and library CVEs) against the built
 production image. Both audits block publishing on failure. The production stage
