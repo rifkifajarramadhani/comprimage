@@ -94,8 +94,8 @@ export async function generateSecurityHeaders(
 if (import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   console.log(
     await generateSecurityHeaders(
-      'dist/client',
-      'dist/nginx/security-headers.conf',
+      '.output/public',
+      '.output/nginx/security-headers.conf',
       process.argv.includes('--report-only'),
     ),
   )

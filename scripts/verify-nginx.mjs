@@ -3,7 +3,7 @@ import { readdir } from 'node:fs/promises'
 
 const origin = process.env.NGINX_ORIGIN ?? 'http://127.0.0.1:8088'
 const assets = await readdir(
-  process.env.NGINX_ASSETS_DIR ?? 'dist/client/assets',
+  process.env.NGINX_ASSETS_DIR ?? '.output/public/assets',
 )
 const cases = [
   ['/healthz', 200, 'text/plain'],

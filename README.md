@@ -14,7 +14,7 @@ Live at **https://comprimage.my.id**
 
 ## Tech stack
 
-- [TanStack Start](https://tanstack.com/start) (static prerendering), [TanStack Router](https://tanstack.com/router), React 19
+- [TanStack Start](https://tanstack.com/start) (with [Nitro](https://nitro.build/)'s static preset for prerendering), [TanStack Router](https://tanstack.com/router), React 19
 - Tailwind CSS 4, [shadcn/ui](https://ui.shadcn.com/) (Radix)
 - Zustand for image and settings state
 - Web Workers + Canvas API for image processing
@@ -86,15 +86,15 @@ bun run check      # lint + formatting (biome)
 bun run typecheck  # types (tsc)
 ```
 
-`build` prerenders every route and verifies the generated SEO metadata, sitemap, social image, and initial bundle size. The Docker image uses Bun because the `oven/bun` image has no `node` binary.
+`build` prerenders every route through Nitro into `.output/public` and verifies the generated SEO metadata, sitemap, social image, and initial bundle size. The Docker image uses Bun because the `oven/bun` image has no `node` binary.
 
 ## Deployment (Docker)
 
-Comprimage is a **100% client-side application with prerendered static HTML** (no backend, no database). It ships as a two-stage container: a **Bun** build stage produces the static output (`dist/client`), and an **nginx** stage serves it.
+Comprimage is a **100% client-side application with prerendered static HTML** (no backend, no database). It ships as a two-stage container: a **Bun** build stage produces the static output (`.output/public`), and an **nginx** stage serves it.
 
 Files:
 
-- `Dockerfile` — shared `dependencies` stage (`oven/bun:1.5.0`, `bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx/nginx-unprivileged:1.30.9-alpine` serving `dist/client` as UID 101 on port `8080`)
+- `Dockerfile` — shared `dependencies` stage (`oven/bun:1.5.0`, `bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx/nginx-unprivileged:1.30.9-alpine` serving `.output/public` as UID 101 on port `8080`)
 - `docker/nginx/comprimage.conf` — clean prerendered route serving on port `8080`, real document/asset 404s, `server_tokens off`, GET/HEAD method restriction, request size/timeout bounds, dotfile denial, `no-cache` headers for branding assets, and long-lived caching for hashed `/assets`
 - `docker-compose.yml` — two Compose profiles: `web-dev` (`--profile dev`) and `web-prod` (`--profile prod`, hardened with unprivileged port `8080`, read-only rootfs, `cap_drop: [ALL]` with zero Linux capabilities, `no-new-privileges`, `pids_limit`, and Traefik rate-limit + HSTS middlewares on the external `edge` network)
 - `.env.example` — copy to `.env` to override `FRONTEND_DEV_PORT` (dev host port) and `IMAGE_TAG` (prod image)
@@ -113,9 +113,7 @@ docker compose --profile prod up -d --build
 
 TLS and routing are handled by the shared **Traefik** edge proxy (Let's Encrypt). The router uses a per-source-IP token bucket with `average=100`, `period=1s`, and `burst=200`. This permits a sustained 100 requests per second with burst capacity of 200 across documents and assets. It does not limit local image processing. The `web-prod` container joins the `edge` Docker network and publishes **no** host ports; routing is configured via Traefik labels on the `web-prod` service in `docker-compose.yml`.
 
-> `vite.config.ts` pins the prerender preview server to `127.0.0.1` so the build's prerender step is reliable inside containers.
-
-Validate a local production container with `docker exec <container> nginx -t` and `NGINX_ORIGIN=http://127.0.0.1:8088 bun scripts/verify-nginx.mjs`. The verifier expects the matching build assets under `dist/client/assets`; set `NGINX_ASSETS_DIR` when testing assets copied from a container. It checks health, routes, redirects, missing files, cache revalidation, and codec MIME types.
+Validate a local production container with `docker exec <container> nginx -t` and `NGINX_ORIGIN=http://127.0.0.1:8088 bun scripts/verify-nginx.mjs`. The verifier expects the matching build assets under `.output/public/assets`; set `NGINX_ASSETS_DIR` when testing assets copied from a container. It checks health, routes, redirects, missing files, cache revalidation, and codec MIME types.
 
 ### CI
 
@@ -139,7 +137,7 @@ reviewed full commit SHA with a release comment.
 GitHub Actions and Docker image pins are updated by hand. Local changes do not
 configure secrets, push images, or run production deployments.
 
-The build generates `dist/nginx/security-headers.conf` outside `dist/client` by
+The build generates `.output/nginx/security-headers.conf` outside `.output/public` by
 hashing inline scripts in every emitted HTML document, including hydration and
 error documents. The Docker image installs this nginx include and uses
 `add_header_inherit merge` plus `always` to retain security headers in nested

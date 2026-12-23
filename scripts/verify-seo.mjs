@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { JSDOM } from 'jsdom'
 
 const root = resolve(import.meta.dirname, '..')
-const output = resolve(root, 'dist/client')
+const output = resolve(root, '.output/public')
 const siteUrl = 'https://comprimage.my.id'
 const socialImageUrl = `${siteUrl}/og/comprimage-social.png`
 const socialImageAlt =
