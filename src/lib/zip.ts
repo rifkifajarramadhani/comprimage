@@ -1,20 +1,42 @@
 import { zip } from 'fflate'
+import { sanitizeFilename } from './convert.ts'
 
 export interface ZipEntry {
   name: string
   blob: Blob
 }
 
+function uniqueEntryName(rawName: string, seen: Set<string>): string {
+  const safe = sanitizeFilename(rawName, 'image')
+  if (!seen.has(safe.toLowerCase())) {
+    seen.add(safe.toLowerCase())
+    return safe
+  }
+  const dot = safe.lastIndexOf('.')
+  const stem = dot > 0 ? safe.slice(0, dot) : safe
+  const ext = dot > 0 ? safe.slice(dot) : ''
+  for (let counter = 2; ; counter++) {
+    const candidate = `${stem} (${counter})${ext}`
+    if (!seen.has(candidate.toLowerCase())) {
+      seen.add(candidate.toLowerCase())
+      return candidate
+    }
+  }
+}
+
 /**
  * Bundle blobs into a single ZIP Blob (client-side, via fflate).
  * Images are already compressed, so entries are stored (level 0) for speed.
- * Wired for the future batch tool; not yet used by the core UI.
+ * Entry names are sanitized to safe flat basenames and deduplicated so archive
+ * extraction cannot traverse directories or silently overwrite colliding files.
  */
 export async function zipBlobs(entries: Array<ZipEntry>): Promise<Blob> {
-  const files: Record<string, [Uint8Array, { level: 0 }]> = {}
+  const files: Record<string, [Uint8Array, { level: 0 }]> = Object.create(null)
+  const seen = new Set<string>()
   for (const entry of entries) {
     const buffer = new Uint8Array(await entry.blob.arrayBuffer())
-    files[entry.name] = [buffer, { level: 0 }]
+    const name = uniqueEntryName(entry.name, seen)
+    files[name] = [buffer, { level: 0 }]
   }
 
   return new Promise<Blob>((resolve, reject) => {

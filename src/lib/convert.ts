@@ -77,8 +77,46 @@ export function isLossy(format: OutputFormat): boolean {
   return formatMeta(format).lossy
 }
 
+// Strip ASCII control chars and Unicode bidi/isolate controls (Trojan Source /
+// filename spoofing), plus path separators and Windows-reserved characters.
+const CONTROL_AND_BIDI =
+  // eslint-disable-next-line no-control-regex
+  /[\u0000-\u001F\u007F\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g
+const UNSAFE_FILENAME_CHARS = /[<>:"/\\|?*]+/g
+const WINDOWS_RESERVED_BASENAME = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i
+const MAX_FILENAME_LENGTH = 200
+
+/**
+ * Reduce an untrusted filename to a safe single-segment basename free of path
+ * traversal (`../`, `..\`), control/bidi-override characters, Windows-illegal
+ * characters, and reserved device names.
+ */
+export function sanitizeFilename(filename: string, fallback = 'image'): string {
+  const leaf = filename.split(/[/\\]/).pop() ?? ''
+  let clean = leaf
+    .replace(CONTROL_AND_BIDI, '')
+    .replace(UNSAFE_FILENAME_CHARS, '-')
+    .trim()
+    .replace(/^\.+/, '')
+    .replace(/[. ]+$/, '')
+
+  if (!clean) clean = fallback
+
+  const dot = clean.lastIndexOf('.')
+  const stem = dot > 0 ? clean.slice(0, dot) : clean
+  const ext = dot > 0 ? clean.slice(dot) : ''
+
+  const safeStem = WINDOWS_RESERVED_BASENAME.test(stem) ? `_${stem}` : stem
+  const maxStemLength = Math.max(1, MAX_FILENAME_LENGTH - ext.length)
+  return `${safeStem.slice(0, maxStemLength)}${ext}`
+}
+
 /** Replace a filename's extension with the output format's extension. */
 export function withExtension(filename: string, format: OutputFormat): string {
-  const base = filename.replace(/\.[^./\\]+$/, '')
-  return `${base}.${formatMeta(format).ext}`
+  const safe = sanitizeFilename(filename, 'image')
+  const base = safe.replace(/\.[^.]+$/, '') || 'image'
+  const ext = formatMeta(format).ext
+  const guarded = WINDOWS_RESERVED_BASENAME.test(base) ? `_${base}` : base
+  const maxBaseLength = Math.max(1, MAX_FILENAME_LENGTH - ext.length - 1)
+  return `${guarded.slice(0, maxBaseLength)}.${ext}`
 }

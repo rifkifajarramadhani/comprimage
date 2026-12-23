@@ -1,9 +1,11 @@
-/** Trigger a browser download for a Blob under the given filename. */
+import { sanitizeFilename } from './convert.ts'
+
+/** Trigger a browser download for a Blob under the given sanitized filename. */
 export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = filename
+  a.download = sanitizeFilename(filename, 'download')
   document.body.appendChild(a)
   a.click()
   a.remove()
