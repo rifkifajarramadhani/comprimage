@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Download from 'lucide-react/icons/download'
 import type { ProcessResult, SourceImage } from '#/types/image.ts'
 import { Button } from '#/components/ui/button.tsx'
@@ -16,6 +17,8 @@ export function DownloadButton({
   /** Processing ended without a result. */
   failed?: boolean
 }) {
+  const [saves, setSaves] = useState(0)
+
   return (
     <Button
       size="lg"
@@ -23,13 +26,19 @@ export function DownloadButton({
       disabled={disabled || !result}
       onClick={() => {
         if (!result) return
+        setSaves((count) => count + 1)
         downloadBlob(
           result.blob,
           withExtension(source.file.name, result.format),
         )
       }}
     >
-      <Download data-icon="inline-start" />
+      {/* A new key replays the drop on every save. */}
+      <Download
+        key={saves}
+        data-icon="inline-start"
+        className={saves > 0 ? 'motion-save' : undefined}
+      />
       {result
         ? `Download ${formatMeta(result.format).label}`
         : failed

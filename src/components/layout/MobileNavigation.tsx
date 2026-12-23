@@ -36,7 +36,7 @@ export default function MobileNavigation({
           }}
           align="end"
           sideOffset={8}
-          className="border-border bg-popover text-popover-foreground z-40 min-w-56 rounded-sm border p-1 shadow-[var(--overlay-shadow)] data-[state=open]:animate-in data-[state=open]:fade-in-0"
+          className="border-border bg-popover text-popover-foreground z-40 min-w-56 rounded-sm border p-1 shadow-[var(--overlay-shadow)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-100 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-2 data-[state=open]:duration-200"
         >
           <DropdownMenu.Group>
             <DropdownMenu.Label className="terminal-label px-3 py-2">

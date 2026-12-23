@@ -191,7 +191,11 @@ function Home() {
                   className="group hover:bg-surface focus-visible:bg-brand-soft flex min-h-28 items-center gap-5 px-2 py-5 outline-none transition-colors sm:px-4"
                 >
                   <span className="border-line-strong text-foreground group-hover:border-primary group-hover:text-brand flex size-12 shrink-0 items-center justify-center rounded-sm border transition-colors">
-                    <tool.icon className="size-5" aria-hidden />
+                    <tool.icon
+                      className="tool-icon size-5"
+                      data-tool={tool.to.slice(1)}
+                      aria-hidden
+                    />
                   </span>
                   <span className="min-w-0">
                     <span className="text-foreground block font-semibold">
@@ -202,7 +206,7 @@ function Home() {
                     </span>
                   </span>
                   <ArrowRight
-                    className="text-muted-foreground ml-auto size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:text-brand"
+                    className="text-muted-foreground ml-auto size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:text-brand group-focus-visible:translate-x-1"
                     aria-hidden
                   />
                 </Link>

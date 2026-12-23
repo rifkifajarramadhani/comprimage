@@ -232,6 +232,16 @@
     }
   }
 
+  /* Many become few: the white squares step back and the yellow one stays. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot='wordmark']:is(:hover, :focus-visible)
+      .grid
+      > span:not(:last-child) {
+      animation: mark-step 480ms var(--motion-ease);
+      animation-delay: calc(sibling-index() * 35ms);
+    }
+  }
+
   [data-slot='wordmark'] .wordmark-name {
     display: inline-block;
   }
@@ -555,7 +565,9 @@
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      color var(--motion-fast) var(--motion-ease),
+      background-color var(--motion-fast) var(--motion-ease);
 
     &:hover {
       background: var(--brand-soft);
@@ -577,6 +589,38 @@
       color: var(--muted-ink);
       cursor: not-allowed;
       opacity: 0.65;
+    }
+  }
+
+  /* One strip, one marker: it slides to the choice you make. */
+  .choice-strip {
+    position: relative;
+    isolation: isolate;
+    background: var(--surface-raised);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      z-index: -1;
+      width: calc(100% / var(--count));
+      background: var(--info);
+      opacity: 0;
+      transform: translateX(calc(max(var(--selected), 0) * 100%));
+      transition:
+        transform 260ms var(--motion-ease),
+        opacity var(--motion-fast) var(--motion-ease);
+    }
+
+    &[data-selected='true']::before {
+      opacity: 1;
+    }
+
+    .choice:not(:hover),
+    .choice:has(:checked),
+    .choice:has(:disabled) {
+      background: transparent;
     }
   }
 
@@ -607,6 +651,13 @@
 
     summary svg {
       transition: rotate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Nothing below it moves on wide screens, so the contents alone arrive. */
+    @media (prefers-reduced-motion: no-preference) {
+      &[open] > div {
+        animation: options-open var(--motion-deliberate) var(--motion-ease);
+      }
     }
 
     &[open] summary svg {
@@ -1051,6 +1102,19 @@
 @keyframes blocks-work {
   50% {
     opacity: 0.5;
+  }
+}
+
+@keyframes mark-step {
+  40% {
+    scale: 0.4;
+  }
+}
+
+@keyframes options-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 

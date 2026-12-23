@@ -25,6 +25,7 @@ export function ChoiceGroup<T extends string>({
   hint?: string
 }) {
   const id = useId()
+  const selected = options.findIndex((option) => option.value === value)
   return (
     <fieldset aria-describedby={hint ? `${id}-hint` : undefined}>
       <legend className="mb-2 text-sm font-semibold">{label}</legend>
@@ -32,8 +33,17 @@ export function ChoiceGroup<T extends string>({
         className={cn(
           'grid',
           options.length === 2 ? 'grid-cols-2' : 'grid-cols-3',
-          !joined && 'gap-2',
+          joined ? 'choice-strip' : 'gap-2',
         )}
+        style={
+          joined
+            ? ({
+                '--count': options.length,
+                '--selected': selected,
+              } as CSSProperties)
+            : undefined
+        }
+        data-selected={selected >= 0 && !options[selected].disabled}
       >
         {options.map((option) => (
           <label

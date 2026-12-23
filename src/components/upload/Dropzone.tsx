@@ -38,6 +38,7 @@ export function Dropzone({
   resetKey?: number
 }) {
   const [errors, setErrors] = useState<Array<ImportRejection>>([])
+  const [attempt, setAttempt] = useState(0)
   const [busy, setBusy] = useState(false)
   const [cancelled, setCancelled] = useState(false)
   const mountedRef = useRef(false)
@@ -74,6 +75,7 @@ export function Dropzone({
           .join(' '),
       }))
       setErrors(initialErrors)
+      setAttempt((count) => count + 1)
       setCancelled(false)
       if (!accepted.length) return
       const controller = new AbortController()
@@ -244,7 +246,12 @@ export function Dropzone({
         </p>
       )}
       {errors.length > 0 && (
-        <ul role="alert" className="text-danger space-y-1 text-sm">
+        <ul
+          // A new key repeats the shake when the same file is refused again.
+          key={attempt}
+          role="alert"
+          className="motion-refuse text-danger space-y-1 text-sm"
+        >
           {errors.map(({ file, reason }, index) => (
             <li key={`${index}-${file.name}`} className="break-words">
               {file.name}: {reason}

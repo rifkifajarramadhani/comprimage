@@ -53,6 +53,96 @@
   }
 }
 
+/* --- Controls ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Each tool's icon does what the tool does. */
+  .tool-icon {
+    transition: transform 320ms var(--motion-ease);
+
+    :is(a:hover, a:focus-visible) & {
+      &[data-tool='resize'] {
+        transform: scale(0.72);
+      }
+
+      &[data-tool='upscale'] {
+        transform: scale(1.3);
+      }
+
+      &[data-tool='compress'] {
+        transform: scaleY(0.72);
+      }
+
+      &[data-tool='convert'] {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  /* The drop area's icon lifts to meet the file, then waits for it to land. */
+  .dropzone-icon svg {
+    transition: transform var(--motion-deliberate) var(--motion-ease);
+
+    [data-slot='dropzone']:hover & {
+      transform: translateY(-4px);
+    }
+
+    [data-slot='dropzone'][data-active='true'] & {
+      animation: drop-ready 900ms var(--motion-ease-move) infinite alternate;
+    }
+  }
+
+  /* The arrow drops out and a new one follows: the file is on its way. */
+  .motion-save {
+    animation: save-drop 420ms var(--motion-ease);
+  }
+
+  .motion-refuse {
+    animation: refuse 320ms var(--motion-ease);
+  }
+
+  .theme-switch [data-pref] svg {
+    transition: rotate 400ms var(--motion-ease);
+  }
+
+  :root[data-theme-pref='light'] .theme-switch [data-pref='light'] svg {
+    rotate: 90deg;
+  }
+
+  :root[data-theme-pref='dark'] .theme-switch [data-pref='dark'] svg {
+    rotate: -20deg;
+  }
+}
+
+@keyframes drop-ready {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes save-drop {
+  40% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  41% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes refuse {
+  20% {
+    transform: translateX(-6px);
+  }
+  55% {
+    transform: translateX(4px);
+  }
+}
+
 /* --- Batch ---------------------------------------------------------------- */
 
 /* A mark that has just been earned: finished, or failed. */
