@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
-  <title id="title">Comprimage</title>
-  <desc id="description">Four image-frame corners compressing toward a central pixel</desc>
-  <rect width="512" height="512" rx="32" fill="#3f9465"/>
-  <path fill="#fdfcfc" d="M96 96h128v64h-64v64H96V96Zm320 0H288v64h64v64h64V96ZM96 416h128v-64h-64v-64H96v128Zm320 0H288v-64h64v-64h64v128Z"/>
-  <path fill="#fdfcfc" d="M224 224h64v64h-64z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Comprimage</title><desc>Countable squares collapse into a smaller result.</desc><rect x="0" y="0" width="512" height="512" fill="#0b3c5d"/><rect x="60" y="60" width="112" height="112" fill="#ffffff"/><rect x="200" y="60" width="112" height="112" fill="#ffffff"/><rect x="340" y="60" width="112" height="112" fill="#ffffff"/><rect x="60" y="200" width="112" height="112" fill="#ffffff"/><rect x="200" y="200" width="112" height="112" fill="#ffffff"/><rect x="60" y="340" width="112" height="112" fill="#ffffff"/><rect x="340" y="340" width="112" height="112" fill="#f2b632"/></svg>

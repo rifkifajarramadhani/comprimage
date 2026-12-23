@@ -136,7 +136,8 @@ rules above apply to it unchanged. Everything lives in
 ### Rules
 
 - One square is a round amount of data, always stated beside the grid. Never
-  draw squares as decoration or let them stand for anything but file size.
+  draw squares as decoration or let them stand for anything but file size. The
+  brand mark is the one exception.
 - Green squares stay, pale brick squares leave, bright red squares were added.
   The words beside the grid carry the same meaning without colour.
 - Yellow means the answer: the drop area before, the saving after. Do not use it
@@ -159,6 +160,15 @@ rules above apply to it unchanged. Everything lives in
 | Kept | `--blocks-kept` | `#1c7c54` | `#45b083` |
 | Gone | `--blocks-gone` | `#f0c2b7` | `#5e332b` |
 | Added | `--blocks-added` | `#d8432b` | `#f0705a` |
+
+### Brand mark
+
+Six white squares step down 3, 2, 1 to one yellow square on navy: many become
+few. Squares are 4 units with 1 unit between them, on a 3×3 grid; the two empty
+places stay empty. `public/comprimage-mark.svg` is the source, and the header
+repeats it in CSS. Icons use whole-pixel units, and maskable icons keep the mark
+inside the central 80% circle. The icons are shared by both designs, because
+files cannot follow a visitor's choice.
 
 ### Type
 

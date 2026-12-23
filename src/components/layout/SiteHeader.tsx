@@ -68,13 +68,15 @@ export function SiteHeader() {
           activeOptions={{ exact: true }}
         >
           <span
-            className="hidden grid-cols-[repeat(2,0.75rem)] gap-[3px] blocks:grid"
+            className="hidden grid-cols-[repeat(3,0.5rem)] gap-0.5 blocks:grid"
             aria-hidden
           >
-            {[0, 1, 2, 3].map((square) => (
+            {/* Same squares as public/comprimage-mark.svg. */}
+            {['1/1', '1/2', '1/3', '2/1', '2/2', '3/1', '3/3'].map((area) => (
               <span
-                key={square}
-                className="size-3 bg-white/35 last:bg-[var(--blocks-signal)]"
+                key={area}
+                className="size-2 bg-white last:bg-[var(--blocks-signal)]"
+                style={{ gridArea: area }}
               />
             ))}
           </span>

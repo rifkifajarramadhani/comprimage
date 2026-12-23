@@ -380,7 +380,7 @@ assert(
 const mark = readFileSync(resolve(output, 'comprimage-mark.svg'), 'utf8')
 assert(mark.includes('<svg'), 'brand mark: not an SVG')
 assert(
-  mark.includes('#3f9465') && mark.includes('#fdfcfc'),
+  mark.includes('#0b3c5d') && mark.includes('#f2b632'),
   'brand mark: does not use the expected brand colors',
 )
 
@@ -422,7 +422,7 @@ assert(
 )
 assert(manifest.display === 'standalone', 'manifest: wrong display mode')
 assert(
-  manifest.background_color === '#fdfcfc' && manifest.theme_color === '#3f9465',
+  manifest.background_color === '#dbe7ec' && manifest.theme_color === '#0b3c5d',
   'manifest: wrong brand colors',
 )
 const expectedManifestIcons = [
