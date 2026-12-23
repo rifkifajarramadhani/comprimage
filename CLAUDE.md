@@ -14,7 +14,7 @@ bun run test             # vitest run (all tests, once)
 bun run lint             # biome lint
 bun run format           # biome check --write (format + safe fixes)
 bun run check            # biome check (CI lint + format gate)
-bun run typecheck        # bun check (CI type gate)
+bun run typecheck        # tsc --noEmit (CI type gate)
 bun run generate-routes  # tsr generate — regenerate routeTree.gen.ts
 ```
 

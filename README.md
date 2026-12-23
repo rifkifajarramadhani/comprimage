@@ -18,7 +18,7 @@ Live at **https://comprimage.my.id**
 - Tailwind CSS 4, [shadcn/ui](https://ui.shadcn.com/) (Radix)
 - Zustand for image and settings state
 - Web Workers + Canvas API for image processing
-- Vitest, [Biome](https://biomejs.dev/) (lint + format), `bun check`
+- Vitest, [Biome](https://biomejs.dev/) (lint + format), TypeScript
 - Bun for install/build; Docker + nginx for production
 
 ## Project structure
@@ -83,7 +83,7 @@ bun run test
 bun run lint
 bun run format
 bun run check      # lint + formatting (biome)
-bun run typecheck  # types (bun check)
+bun run typecheck  # types (tsc)
 ```
 
 `build` prerenders every route and verifies the generated SEO metadata, sitemap, social image, and initial bundle size. The Docker image uses Bun because the `oven/bun` image has no `node` binary.

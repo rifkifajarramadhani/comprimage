@@ -18,7 +18,7 @@ Use Bun for dependency management and project scripts:
 - `bunx vitest run src/lib/resize.test.ts` — run one test file.
 - `bun run lint` — check Biome lint rules (`biome.json`).
 - `bun run format` / `bun run check` — apply or verify Biome formatting and lint rules.
-- `bun run typecheck` — type check the project with `bun check`.
+- `bun run typecheck` — type check the project with `tsc`.
 - `bun run generate-routes` — rebuild the generated TanStack route tree.
 
 ## Coding Style & Naming Conventions

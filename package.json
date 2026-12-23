@@ -15,7 +15,7 @@
     "lint": "biome lint .",
     "format": "biome check --write .",
     "check": "biome check .",
-    "typecheck": "bun check --no-script"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
