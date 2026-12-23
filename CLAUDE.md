@@ -27,10 +27,13 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
 
 - This is the user's standing request to commit. Commit each checkpoint as soon
   as its focused checks pass, without asking or waiting until the task is done.
-  Follow any explicit user instruction to defer or skip commits. Create a branch
-  before committing on `main` unless the user explicitly asks otherwise. This
+  Follow any explicit user instruction to defer or skip commits. This
   workflow does not authorize pushing, force-pushing, or rewriting published
   history.
+- The user decides which branch to work on. Never create or switch branches on
+  your own initiative. If the user has not said where to work, ask before the
+  first edit whether to use the current working branch or `main`. If you cannot
+  ask, stay on the current branch. Create a branch only when asked.
 - Before editing, list small, independently reviewable checkpoints in the plan
   or todo list, each with its intended `type(scope): summary` commit subject.
   A simple change can have one checkpoint and one commit.

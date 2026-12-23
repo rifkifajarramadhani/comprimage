@@ -43,8 +43,13 @@ This workflow is the user's standing request to commit. Commit each checkpoint
 as soon as its focused checks pass, without asking for permission or waiting
 until the entire task is complete. Follow any explicit user instruction to
 defer or skip commits. This workflow does not authorize pushing, force-pushing,
-or rewriting published history. If the current branch is `main`, create a
-branch before committing unless the user explicitly asks to commit on `main`.
+or rewriting published history.
+
+The user decides which branch to work on. Never create or switch branches on
+your own initiative. If the user has not said where to work, ask before the
+first edit whether to use the current working branch or `main`. If you cannot
+ask, stay on the current branch, even when it is `main`. Create a branch only
+when the user asks for one.
 
 Before editing, split the task into small, independently reviewable checkpoints
 and list them in the plan or todo list. Give each checkpoint its intended commit
