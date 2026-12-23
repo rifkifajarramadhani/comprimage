@@ -1,7 +1,12 @@
 import type { EncodeOptions, OutputFormat } from '#/types/image.ts'
 import type { AnyCanvas } from './canvas.ts'
-import { canvasToBlob, getImageData } from './canvas.ts'
-import { DEFAULT_QUALITY } from './compress.ts'
+import {
+  canvasToBlob,
+  getImageData,
+  imageDataToCanvas,
+  releaseCanvas,
+} from './canvas.ts'
+import { DEFAULT_EFFORT, DEFAULT_QUALITY } from './compress.ts'
 import { formatMeta } from './convert.ts'
 import { ssim } from './ssim.ts'
 
@@ -23,7 +28,7 @@ import { ssim } from './ssim.ts'
 
 /** 0–1 effort → integer in [min, max]. Higher effort = more work = smaller file. */
 function scaleEffort(effort: number, min: number, max: number): number {
-  const safe = Number.isFinite(effort) ? effort : 0.6
+  const safe = Number.isFinite(effort) ? effort : DEFAULT_EFFORT
   const clamped = Math.min(1, Math.max(0, safe))
   return Math.round(min + clamped * (max - min))
 }
@@ -54,7 +59,7 @@ async function encodeWithCodec(
   opts: EncodeOptions,
 ): Promise<Blob> {
   const quality = Math.round(clampUnitQuality(opts.quality) * 100)
-  const effort = opts.effort ?? 0.6
+  const effort = opts.effort ?? DEFAULT_EFFORT
   const lossless = opts.lossless ?? false
   const wants444 = opts.subsampling === '444'
 
@@ -101,12 +106,10 @@ async function encodeWithCodec(
       return toBlob(buffer, 'image/jxl')
     }
     case 'image/png': {
-      // PNG is lossless: quality is ignored. Encode then run OxiPNG to squeeze.
-      const [{ default: encodePng }, { default: optimise }] = await Promise.all(
-        [import('@jsquash/png/encode'), import('@jsquash/oxipng/optimise')],
-      )
-      const raw = await encodePng(data)
-      const buffer = await optimise(raw, {
+      // OxiPNG accepts ImageData directly via `optimise_raw`, avoiding a
+      // redundant PNG encode/decode round-trip and the extra @jsquash/png WASM.
+      const { default: optimise } = await import('@jsquash/oxipng/optimise')
+      const buffer = await optimise(data, {
         level: pngLevel(opts.effort, data.width * data.height),
       })
       return toBlob(buffer, 'image/png')
@@ -114,11 +117,10 @@ async function encodeWithCodec(
   }
 }
 
+type LossyFormat = Exclude<OutputFormat, 'image/png'>
+
 /** Decode an encoded blob back to pixels (for the auto-mode SSIM comparison). */
-async function decodeBlob(
-  blob: Blob,
-  format: OutputFormat,
-): Promise<ImageData> {
+async function decodeBlob(blob: Blob, format: LossyFormat): Promise<ImageData> {
   const buffer = await blob.arrayBuffer()
   switch (format) {
     case 'image/jpeg':
@@ -132,8 +134,6 @@ async function decodeBlob(
     }
     case 'image/jxl':
       return (await import('@jsquash/jxl/decode')).default(buffer)
-    case 'image/png':
-      return (await import('@jsquash/png/decode')).default(buffer)
   }
 }
 
@@ -150,16 +150,25 @@ const AUTO_ITERATIONS = 6
  */
 async function autoEncode(
   source: ImageData,
-  opts: EncodeOptions,
+  opts: EncodeOptions & { format: LossyFormat },
 ): Promise<{ blob: Blob; quality: number }> {
-  const target = opts.auto!.targetSsim
+  const rawTarget = opts.auto!.targetSsim
+  const target = Number.isFinite(rawTarget)
+    ? Math.min(1, Math.max(0, rawTarget))
+    : 0.97
   let lo = AUTO_MIN_Q
   let hi = AUTO_MAX_Q
   let best: { blob: Blob; quality: number } | null = null
   let fallback: { blob: Blob; quality: number } | null = null
+  const tried = new Set<number>()
 
   for (let i = 0; i < AUTO_ITERATIONS; i++) {
     const quality = (lo + hi) / 2
+    // Codecs quantize quality to 0..100 integers; skip duplicate probes.
+    const rounded = Math.round(quality * 100)
+    if (tried.has(rounded)) break
+    tried.add(rounded)
+
     const blob = await encodeWithCodec(source, { ...opts, quality })
     const score = ssim(source, await decodeBlob(blob, opts.format))
     fallback = { blob, quality }
@@ -176,6 +185,50 @@ async function autoEncode(
   return best ?? fallback!
 }
 
+async function encodeDataWithWasm(
+  data: ImageData,
+  opts: EncodeOptions,
+): Promise<{ blob: Blob; quality: number }> {
+  const meta = formatMeta(opts.format)
+  // Auto mode only applies to lossy encodes (lossless has fixed output).
+  if (
+    opts.auto &&
+    meta.lossy &&
+    !opts.lossless &&
+    opts.format !== 'image/png'
+  ) {
+    return await autoEncode(data, { ...opts, format: opts.format })
+  }
+  const quality = clampUnitQuality(opts.quality)
+  return { blob: await encodeWithCodec(data, { ...opts, quality }), quality }
+}
+
+/**
+ * Encode raw `ImageData` directly via WASM without an extra canvas round-trip.
+ * Only constructs a temporary canvas if WASM encoding fails and native
+ * `canvasToBlob` fallback is needed.
+ */
+export async function encodeImageData(
+  data: ImageData,
+  opts: EncodeOptions,
+): Promise<{ blob: Blob; quality: number }> {
+  try {
+    return await encodeDataWithWasm(data, opts)
+  } catch (err) {
+    if (import.meta.env.DEV) {
+      console.warn(`[encode] ${opts.format} codec failed, using canvas:`, err)
+    }
+    const quality = clampUnitQuality(opts.quality)
+    const canvas = imageDataToCanvas(data)
+    try {
+      const blob = await canvasToBlob(canvas, opts.format, quality)
+      return { blob, quality }
+    } finally {
+      releaseCanvas(canvas)
+    }
+  }
+}
+
 /**
  * Encode a canvas to a Blob using the WASM codec for its format, falling back to
  * the native `canvasToBlob` encoder if the codec can't be loaded/run. Returns
@@ -187,21 +240,16 @@ export async function encodeCanvas(
   opts: EncodeOptions,
 ): Promise<{ blob: Blob; quality: number }> {
   try {
-    const data = getImageData(canvas)
-    const meta = formatMeta(opts.format)
-    // Auto mode only applies to lossy encodes (lossless has fixed output).
-    if (opts.auto && meta.lossy && !opts.lossless) {
-      return await autoEncode(data, opts)
-    }
-    return { blob: await encodeWithCodec(data, opts), quality: opts.quality }
+    return await encodeDataWithWasm(getImageData(canvas), opts)
   } catch (err) {
     // WASM unavailable or codec threw — degrade to the browser encoder so the
     // pipeline still produces a file. Native path ignores effort/lossless.
     if (import.meta.env.DEV) {
       console.warn(`[encode] ${opts.format} codec failed, using canvas:`, err)
     }
-    const blob = await canvasToBlob(canvas, opts.format, opts.quality)
-    return { blob, quality: opts.quality }
+    const quality = clampUnitQuality(opts.quality)
+    const blob = await canvasToBlob(canvas, opts.format, quality)
+    return { blob, quality }
   }
 }
 

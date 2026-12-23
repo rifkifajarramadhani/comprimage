@@ -24,12 +24,24 @@ function createCanvas(width: number, height: number): AnyCanvas {
   return canvas
 }
 
-function get2dContext(canvas: AnyCanvas): AnyCanvasContext {
-  const ctx = canvas.getContext('2d') as AnyCanvasContext | null
+function get2dContext(
+  canvas: AnyCanvas,
+  willReadFrequently = false,
+): AnyCanvasContext {
+  const ctx = canvas.getContext(
+    '2d',
+    willReadFrequently ? { willReadFrequently: true } : undefined,
+  ) as AnyCanvasContext | null
   if (!ctx) throw new Error('Could not get a 2D canvas context.')
   ctx.imageSmoothingEnabled = true
   ctx.imageSmoothingQuality = 'high'
   return ctx
+}
+
+/** Release a canvas's pixel backing store immediately instead of waiting for GC. */
+export function releaseCanvas(canvas: AnyCanvas): void {
+  canvas.width = 0
+  canvas.height = 0
 }
 
 /**
@@ -53,12 +65,18 @@ export function drawToCanvas(
   )
 
   // Draw through each step (a single entry for upscales/small downscales),
-  // feeding each canvas as the source for the next halving pass.
+  // feeding each canvas as the source for the next halving pass and releasing
+  // completed intermediates immediately to keep peak GPU/RAM usage bounded.
   let src: CanvasImageSource = bitmap
+  let prevCanvas: AnyCanvas | null = null
   let canvas!: AnyCanvas
-  for (const { width, height } of steps) {
+  for (let i = 0; i < steps.length; i++) {
+    const { width, height } = steps[i]
+    const isFinal = i === steps.length - 1
     canvas = createCanvas(width, height)
-    get2dContext(canvas).drawImage(src, 0, 0, width, height)
+    get2dContext(canvas, isFinal).drawImage(src, 0, 0, width, height)
+    if (prevCanvas) releaseCanvas(prevCanvas)
+    prevCanvas = canvas
     src = canvas
   }
   return canvas
@@ -73,7 +91,12 @@ export function imageDataToCanvas(data: ImageData): AnyCanvas {
 
 /** Read the full-canvas pixel buffer — the input format the WASM codecs want. */
 export function getImageData(canvas: AnyCanvas): ImageData {
-  return get2dContext(canvas).getImageData(0, 0, canvas.width, canvas.height)
+  return get2dContext(canvas, true).getImageData(
+    0,
+    0,
+    canvas.width,
+    canvas.height,
+  )
 }
 
 /**

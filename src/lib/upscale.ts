@@ -1,6 +1,11 @@
 import type { UpscaleStyle } from '#/types/image.ts'
 import type { AnyCanvas } from './canvas.ts'
-import { drawToCanvas, getImageData, imageDataToCanvas } from './canvas.ts'
+import {
+  drawToCanvas,
+  getImageData,
+  imageDataToCanvas,
+  releaseCanvas,
+} from './canvas.ts'
 import { assertImageDimensions, MAX_IMAGE_PIXELS } from './image-limits.ts'
 import type { Dimensions } from './resize.ts'
 
@@ -34,9 +39,16 @@ export function premultiplyAlpha({ data }: Pick<ImageData, 'data'>): void {
   for (let i = 0; i < data.length; i += 4) {
     const alpha = data[i + 3]
     if (alpha === 255) continue
-    data[i] = (data[i] * alpha) / 255
-    data[i + 1] = (data[i + 1] * alpha) / 255
-    data[i + 2] = (data[i + 2] * alpha) / 255
+    if (alpha === 0) {
+      data[i] = 0
+      data[i + 1] = 0
+      data[i + 2] = 0
+      continue
+    }
+    const scale = alpha / 255
+    data[i] = data[i] * scale
+    data[i + 1] = data[i + 1] * scale
+    data[i + 2] = data[i + 2] * scale
   }
 }
 
@@ -45,9 +57,10 @@ export function unpremultiplyAlpha({ data }: Pick<ImageData, 'data'>): void {
   for (let i = 0; i < data.length; i += 4) {
     const alpha = data[i + 3]
     if (alpha === 255 || alpha === 0) continue
-    data[i] = (data[i] * 255) / alpha
-    data[i + 1] = (data[i + 1] * 255) / alpha
-    data[i + 2] = (data[i + 2] * 255) / alpha
+    const inv = 255 / alpha
+    data[i] = data[i] * inv
+    data[i + 1] = data[i + 1] * inv
+    data[i + 2] = data[i + 2] * inv
   }
 }
 
@@ -81,6 +94,38 @@ async function upscalePixels(
 }
 
 /**
+ * Enlarge a bitmap directly to `ImageData` using the WASM resampler so callers
+ * feeding WASM codecs avoid an extra canvas allocation and pixel readback.
+ * Returns `null` when the WASM resampler fails so callers can fall back to the
+ * browser's canvas smoothing.
+ */
+export async function upscaleToImageData(
+  bitmap: ImageBitmap,
+  target: Dimensions,
+  style: UpscaleStyle = 'photo',
+): Promise<ImageData | null> {
+  assertImageDimensions(target.width, target.height)
+  try {
+    const sourceCanvas = drawToCanvas(bitmap, {
+      width: bitmap.width,
+      height: bitmap.height,
+    })
+    let source: ImageData
+    try {
+      source = getImageData(sourceCanvas)
+    } finally {
+      releaseCanvas(sourceCanvas)
+    }
+    return await upscalePixels(source, target, style)
+  } catch (err) {
+    if (import.meta.env.DEV) {
+      console.warn('[upscale] resampler failed, using canvas:', err)
+    }
+    return null
+  }
+}
+
+/**
  * Enlarge a bitmap into a canvas of the target size: Lanczos3 for photos, hqx
  * for pixel art. If the WASM resampler cannot load or run, the browser's own
  * smoothing still produces a result, matching the codec fallback in encode.ts.
@@ -90,16 +135,6 @@ export async function upscaleToCanvas(
   target: Dimensions,
   style: UpscaleStyle = 'photo',
 ): Promise<AnyCanvas> {
-  assertImageDimensions(target.width, target.height)
-  try {
-    const source = getImageData(
-      drawToCanvas(bitmap, { width: bitmap.width, height: bitmap.height }),
-    )
-    return imageDataToCanvas(await upscalePixels(source, target, style))
-  } catch (err) {
-    if (import.meta.env.DEV) {
-      console.warn('[upscale] resampler failed, using canvas:', err)
-    }
-    return drawToCanvas(bitmap, target)
-  }
+  const upscaled = await upscaleToImageData(bitmap, target, style)
+  return upscaled ? imageDataToCanvas(upscaled) : drawToCanvas(bitmap, target)
 }

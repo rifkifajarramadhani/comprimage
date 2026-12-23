@@ -1,14 +1,12 @@
 import type {
   EncodeOptions,
   OutputFormat,
-  ProcessResult,
   ResizeOptions,
-  SourceImage,
 } from '#/types/image.ts'
-import { decode, drawToCanvas } from './canvas.ts'
-import { encodeCanvas } from './encode.ts'
+import { decode, drawToCanvas, releaseCanvas } from './canvas.ts'
+import { encodeCanvas, encodeImageData } from './encode.ts'
 import { computeDimensions } from './resize.ts'
-import { isUpscale, upscaleToCanvas } from './upscale.ts'
+import { isUpscale, upscaleToImageData } from './upscale.ts'
 import { assertImageDimensions } from './image-limits.ts'
 
 export interface ProcessOptions {
@@ -57,42 +55,41 @@ export async function processToBlob(
     // Name the result: the source itself may be well within the limit.
     assertImageDimensions(target.width, target.height, 'Resized image')
 
-    const canvas = isUpscale(bitmap, target)
-      ? await upscaleToCanvas(bitmap, target, options.resize?.upscaleStyle)
-      : drawToCanvas(bitmap, target)
-    const { blob, quality } = await encodeCanvas(canvas, options.encode)
+    let encoded: { blob: Blob; quality: number }
+    if (isUpscale(bitmap, target)) {
+      const upscaled = await upscaleToImageData(
+        bitmap,
+        target,
+        options.resize?.upscaleStyle,
+      )
+      if (upscaled) {
+        // Feed upscaled pixels directly to WASM codecs without a canvas round-trip.
+        encoded = await encodeImageData(upscaled, options.encode)
+      } else {
+        const canvas = drawToCanvas(bitmap, target)
+        try {
+          encoded = await encodeCanvas(canvas, options.encode)
+        } finally {
+          releaseCanvas(canvas)
+        }
+      }
+    } else {
+      const canvas = drawToCanvas(bitmap, target)
+      try {
+        encoded = await encodeCanvas(canvas, options.encode)
+      } finally {
+        releaseCanvas(canvas)
+      }
+    }
 
     return {
-      blob,
+      blob: encoded.blob,
       width: target.width,
       height: target.height,
       format: options.encode.format,
-      chosenQuality: options.encode.auto ? quality : undefined,
+      chosenQuality: options.encode.auto ? encoded.quality : undefined,
     }
   } finally {
     bitmap.close()
-  }
-}
-
-/**
- * Main-thread convenience wrapper around {@link processToBlob} that mints the
- * result object URL. Used as the fallback when a Web Worker is unavailable.
- */
-export async function processImage(
-  source: SourceImage,
-  options: ProcessOptions,
-): Promise<ProcessResult> {
-  const { blob, width, height, format, chosenQuality } = await processToBlob(
-    { file: source.file, width: source.width, height: source.height },
-    options,
-  )
-  return {
-    blob,
-    url: URL.createObjectURL(blob),
-    width,
-    height,
-    size: blob.size,
-    format,
-    chosenQuality,
   }
 }

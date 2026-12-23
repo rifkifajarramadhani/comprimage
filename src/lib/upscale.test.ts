@@ -1,12 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import resize from '@jsquash/resize'
-import { drawToCanvas, getImageData, imageDataToCanvas } from './canvas.ts'
+import {
+  drawToCanvas,
+  getImageData,
+  imageDataToCanvas,
+  releaseCanvas,
+} from './canvas.ts'
 import {
   hqxFactor,
   isUpscale,
   premultiplyAlpha,
   unpremultiplyAlpha,
   upscaleToCanvas,
+  upscaleToImageData,
 } from './upscale.ts'
 
 vi.mock('@jsquash/resize', () => ({ default: vi.fn() }))
@@ -14,6 +20,7 @@ vi.mock('./canvas.ts', () => ({
   drawToCanvas: vi.fn(),
   getImageData: vi.fn(),
   imageDataToCanvas: vi.fn(),
+  releaseCanvas: vi.fn(),
 }))
 
 const size = (width: number, height: number) => ({ width, height })
@@ -121,5 +128,12 @@ describe('upscaleToCanvas', () => {
       '25 MP',
     )
     expect(drawToCanvas).not.toHaveBeenCalled()
+  })
+
+  it('releases the temporary source canvas and returns raw ImageData directly', async () => {
+    const resampled = await upscaleToImageData(bitmap, size(8, 8))
+    expect(resampled).toMatchObject({ width: 8, height: 8 })
+    expect(releaseCanvas).toHaveBeenCalledOnce()
+    expect(imageDataToCanvas).not.toHaveBeenCalled()
   })
 })
