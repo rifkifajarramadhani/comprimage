@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import RotateCcw from 'lucide-react/dist/esm/icons/rotate-ccw'
+import RotateCcw from 'lucide-react/icons/rotate-ccw'
 import { maxConcurrency } from '#/lib/settings.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { Container } from '#/components/layout/Container.tsx'

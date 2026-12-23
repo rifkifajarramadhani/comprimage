@@ -4,8 +4,8 @@ import {
   Scripts,
   createRootRoute,
 } from '@tanstack/react-router'
-import ArrowLeft from 'lucide-react/dist/esm/icons/arrow-left'
-import ImageOff from 'lucide-react/dist/esm/icons/image-off'
+import ArrowLeft from 'lucide-react/icons/arrow-left'
+import ImageOff from 'lucide-react/icons/image-off'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 

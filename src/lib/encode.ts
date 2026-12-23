@@ -1,6 +1,7 @@
 import type { EncodeOptions, OutputFormat } from '#/types/image.ts'
 import type { AnyCanvas } from './canvas.ts'
 import { canvasToBlob, getImageData } from './canvas.ts'
+import { DEFAULT_QUALITY } from './compress.ts'
 import { formatMeta } from './convert.ts'
 import { ssim } from './ssim.ts'
 
@@ -22,8 +23,14 @@ import { ssim } from './ssim.ts'
 
 /** 0–1 effort → integer in [min, max]. Higher effort = more work = smaller file. */
 function scaleEffort(effort: number, min: number, max: number): number {
-  const clamped = Math.min(1, Math.max(0, effort))
+  const safe = Number.isFinite(effort) ? effort : 0.6
+  const clamped = Math.min(1, Math.max(0, safe))
   return Math.round(min + clamped * (max - min))
+}
+
+function clampUnitQuality(quality: number): number {
+  const safe = Number.isFinite(quality) ? quality : DEFAULT_QUALITY
+  return Math.min(1, Math.max(0, safe))
 }
 
 function toBlob(buffer: ArrayBuffer, type: OutputFormat): Blob {
@@ -34,7 +41,7 @@ async function encodeWithCodec(
   data: ImageData,
   opts: EncodeOptions,
 ): Promise<Blob> {
-  const quality = Math.round(opts.quality * 100)
+  const quality = Math.round(clampUnitQuality(opts.quality) * 100)
   const effort = opts.effort ?? 0.6
   const lossless = opts.lossless ?? false
   const wants444 = opts.subsampling === '444'

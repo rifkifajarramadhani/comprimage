@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
-import Menu from 'lucide-react/dist/esm/icons/menu'
+import Menu from 'lucide-react/icons/menu'
 import { PRIMARY_NAV, SECONDARY_NAV } from './navigation.ts'
 import { Button } from '#/components/ui/button.tsx'
 

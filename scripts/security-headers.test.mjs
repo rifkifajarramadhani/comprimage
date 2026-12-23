@@ -42,6 +42,13 @@ test('scans nested HTML and error pages, deduplicates hashes and supports report
     expect(headers).toContain('Content-Security-Policy-Report-Only')
     expect(headers).toContain("'wasm-unsafe-eval'")
     expect(headers).not.toContain("'unsafe-eval'")
+    expect(headers).toContain(
+      'add_header Cross-Origin-Opener-Policy "same-origin" always;',
+    )
+    expect(headers).toContain('add_header Permissions-Policy "')
+    expect(headers).toContain(
+      'add_header X-Permitted-Cross-Domain-Policies "none" always;',
+    )
     expect(headers).toContain(' always;')
     await generateSecurityHeaders(root, output)
     expect(await readFile(output, 'utf8')).toContain(

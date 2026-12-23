@@ -26,7 +26,12 @@ function canonicalFor(path: string) {
 }
 
 function jsonLdScript(data: unknown) {
-  return { type: 'application/ld+json', children: JSON.stringify(data) }
+  // Escape '<' so a string containing '</script>' can never break out of the
+  // JSON-LD script element (defense-in-depth against CWE-79).
+  return {
+    type: 'application/ld+json',
+    children: JSON.stringify(data).replace(/</g, '\\u003c'),
+  }
 }
 
 export function createSeoHead({

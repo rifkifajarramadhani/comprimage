@@ -35,12 +35,19 @@ for (const [path, status, type] of cases) {
     response.headers.get('content-type')?.includes(type),
     `${path}: MIME`,
   )
+  assert.ok(
+    !response.headers.get('server')?.includes('/'),
+    `${path}: Server header exposes version`,
+  )
   if (process.env.CSP_HEADER) {
     for (const [name, value] of [
       [process.env.CSP_HEADER, "frame-ancestors 'none'"],
       ['x-frame-options', 'DENY'],
       ['x-content-type-options', 'nosniff'],
       ['referrer-policy', 'strict-origin-when-cross-origin'],
+      ['cross-origin-opener-policy', 'same-origin'],
+      ['permissions-policy', 'camera=()'],
+      ['x-permitted-cross-domain-policies', 'none'],
     ])
       assert.ok(response.headers.get(name)?.includes(value), `${path}: ${name}`)
   }
@@ -58,6 +65,21 @@ for (const [path, status, type] of cases) {
   }
   await response.arrayBuffer()
 }
+
+const dotfile = await fetch(`${origin}/.env`, { redirect: 'manual' })
+assert.equal(dotfile.status, 404, '/.env should be denied')
+await dotfile.arrayBuffer()
+
+const post = await fetch(`${origin}/`, { method: 'POST', redirect: 'manual' })
+assert.equal(post.status, 405, 'POST / should be rejected')
+if (process.env.CSP_HEADER) {
+  assert.ok(
+    post.headers.has(process.env.CSP_HEADER),
+    'POST 405 keeps security headers',
+  )
+}
+await post.arrayBuffer()
+
 console.log(
   `Verified ${cases.length} nginx responses, caching and conditional requests`,
 )

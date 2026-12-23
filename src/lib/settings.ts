@@ -1,8 +1,19 @@
 import type { OutputFormat } from '#/types/image.ts'
 import { DEFAULT_QUALITY } from '#/lib/compress.ts'
+import { FORMATS } from '#/lib/convert.ts'
 
 /** User-facing theme preference. `system` follows the OS setting. */
 export type ThemePreference = 'system' | 'light' | 'dark'
+
+const VALID_THEMES: ReadonlySet<string> = new Set<ThemePreference>([
+  'system',
+  'light',
+  'dark',
+])
+const VALID_FORMATS: ReadonlySet<string> = new Set(FORMATS.map((f) => f.format))
+
+export const MIN_QUALITY = 0.05
+export const MAX_QUALITY = 1
 
 /** Persisted application preferences (see stores/settings-store.ts). */
 export interface AppSettings {
@@ -39,6 +50,55 @@ export function clampConcurrency(
 ): number {
   if (!Number.isFinite(n)) return 1
   return Math.max(1, Math.min(Math.floor(n), Math.max(1, Math.floor(max))))
+}
+
+/** Clamp an encode quality value to [MIN_QUALITY, MAX_QUALITY]. */
+export function clampQuality(q: number): number {
+  if (!Number.isFinite(q)) return DEFAULT_QUALITY
+  return Math.min(MAX_QUALITY, Math.max(MIN_QUALITY, q))
+}
+
+export function isThemePreference(value: unknown): value is ThemePreference {
+  return typeof value === 'string' && VALID_THEMES.has(value)
+}
+
+export function isOutputFormat(value: unknown): value is OutputFormat {
+  return typeof value === 'string' && VALID_FORMATS.has(value)
+}
+
+/**
+ * Validate an untrusted persisted settings payload (e.g. from localStorage)
+ * and fall back to safe defaults for any invalid or out-of-range fields.
+ */
+export function sanitizeSettings(
+  raw: unknown,
+  maxWorkers: number = maxConcurrency(),
+): AppSettings {
+  const candidate =
+    typeof raw === 'object' && raw !== null
+      ? (raw as Record<string, unknown>)
+      : {}
+  return {
+    theme: isThemePreference(candidate.theme)
+      ? candidate.theme
+      : DEFAULT_SETTINGS.theme,
+    concurrency:
+      typeof candidate.concurrency === 'number' &&
+      Number.isFinite(candidate.concurrency)
+        ? clampConcurrency(candidate.concurrency, maxWorkers)
+        : clampConcurrency(DEFAULT_SETTINGS.concurrency, maxWorkers),
+    defaultFormat: isOutputFormat(candidate.defaultFormat)
+      ? candidate.defaultFormat
+      : DEFAULT_SETTINGS.defaultFormat,
+    defaultQuality:
+      typeof candidate.defaultQuality === 'number'
+        ? clampQuality(candidate.defaultQuality)
+        : DEFAULT_SETTINGS.defaultQuality,
+    preventUpscale:
+      typeof candidate.preventUpscale === 'boolean'
+        ? candidate.preventUpscale
+        : DEFAULT_SETTINGS.preventUpscale,
+  }
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {

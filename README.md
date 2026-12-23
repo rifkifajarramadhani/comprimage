@@ -93,9 +93,9 @@ Comprimage is a **100% client-side application with prerendered static HTML** (n
 
 Files:
 
-- `Dockerfile` — shared `dependencies` stage (`bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx:1.30.6-alpine` serving `dist/client`)
-- `docker/nginx/comprimage.conf` — clean prerendered route serving, real document/asset 404s, `no-cache` headers for branding assets, and long-lived caching for hashed `/assets`
-- `docker-compose.yml` — two Compose profiles: `web-dev` (`--profile dev`) and `web-prod` (`--profile prod`, on the external `edge` network)
+- `Dockerfile` — shared `dependencies` stage (`oven/bun:1.4.5`, `bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx/nginx-unprivileged:1.30.9-alpine` serving `dist/client` as UID 101 on port `8080`)
+- `docker/nginx/comprimage.conf` — clean prerendered route serving on port `8080`, real document/asset 404s, `server_tokens off`, GET/HEAD method restriction, request size/timeout bounds, dotfile denial, `no-cache` headers for branding assets, and long-lived caching for hashed `/assets`
+- `docker-compose.yml` — two Compose profiles: `web-dev` (`--profile dev`) and `web-prod` (`--profile prod`, hardened with unprivileged port `8080`, read-only rootfs, `cap_drop: [ALL]` with zero Linux capabilities, `no-new-privileges`, `pids_limit`, and Traefik rate-limit + HSTS middlewares on the external `edge` network)
 - `.env.example` — copy to `.env` to override `FRONTEND_DEV_PORT` (dev host port) and `IMAGE_TAG` (prod image)
 
 Local development (hot-reloading Vite dev server on `http://localhost:3000`, source bind-mounted):
@@ -119,18 +119,21 @@ Validate a local production container with `docker exec <container> nginx -t` an
 ### CI
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) validates pull
-requests and pushes to `main` using Bun 1.4.4, frozen installation, tests, lint,
-formatting, production build, and `bun audit`. The audit covers application and
-development dependencies and blocks publishing on every advisory severity, with
-no exceptions. A failed registry request also blocks the job.
+requests and pushes to `main` using Bun 1.4.5, frozen installation, tests, lint,
+formatting, production build, `bun audit`, and a `container-scan` job running
+Trivy (`CRITICAL`/`HIGH` fixed OS and library CVEs) against the built
+production image. Both audits block publishing on failure.
 
-Only successful validation on a push to `main` permits the publishing job to
-build and push GHCR images and the dependent SSH deployment to run. Workflow
-tokens default to `contents: read`; only publishing receives `packages: write`.
-Every action uses a reviewed full commit SHA with a release comment.
-[Dependabot](.github/dependabot.yml) proposes weekly GitHub Actions updates;
-review changes to those pins before merging. Local changes do not configure
-secrets, push images, or run production deployments.
+Only successful validation and container scanning on a push to `main` permit
+the publishing job to push GHCR images (with SPDX SBOM and SLSA build
+provenance attestations) and the dependent SSH deployment to run. Workflow
+tokens default to `contents: read`; publishing receives `packages: write`, and
+deployment drops token permissions (`permissions: {}`) and runs under a
+non-cancelling `deploy-production` concurrency lock. Every action uses a
+reviewed full commit SHA with a release comment.
+[Dependabot](.github/dependabot.yml) proposes weekly GitHub Actions and Docker
+updates; review changes to those pins before merging. Local changes do not
+configure secrets, push images, or run production deployments.
 
 The build generates `dist/nginx/security-headers.conf` outside `dist/client` by
 hashing inline scripts in every emitted HTML document, including hydration and

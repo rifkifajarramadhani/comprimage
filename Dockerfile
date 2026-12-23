@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # --- dependencies: install once, shared by dev + build stages ---
-FROM oven/bun:1.4 AS dependencies
+FROM oven/bun:1.4.5 AS dependencies
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
@@ -20,10 +20,10 @@ COPY . .
 # dist/client — there is no server bundle to run.
 RUN bun run build
 
-# --- production: serve the static output with nginx ---
-FROM nginx:1.30.6-alpine AS production
+# --- production: serve the static output with unprivileged nginx (UID 101) ---
+FROM nginx/nginx-unprivileged:1.30.9-alpine AS production
 COPY --from=build /app/dist/client /usr/share/nginx/html
 COPY --from=build /app/dist/nginx/security-headers.conf /etc/nginx/security-headers.conf
 COPY docker/nginx/comprimage.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
-# nginx:alpine's default CMD runs nginx in the foreground.
+EXPOSE 8080
+# nginx-unprivileged's default CMD runs nginx in the foreground as UID 101.
