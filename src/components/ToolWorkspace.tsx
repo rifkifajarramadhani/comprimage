@@ -8,6 +8,7 @@ import { useImageStore } from '#/stores/image-store.ts'
 import { formatBytes } from '#/lib/format.ts'
 import { transitionView } from '#/lib/view-transition.ts'
 import { BlocksWorkspace } from '#/components/BlocksWorkspace.tsx'
+import { CommandLine } from '#/components/layout/CommandLine.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { BeforeAfter } from '#/components/preview/BeforeAfter.tsx'
@@ -72,11 +73,7 @@ export function ToolWorkspace({
             real text content, for both screen readers and crawlers. */}
         <h1 className="command-title shrink-0">
           <span className="sr-only">{title}</span>
-          <span aria-hidden>
-            <span className="command-prompt">$ </span>
-            {command}
-            <span className="command-caret" />
-          </span>
+          <CommandLine command={command} />
         </h1>
         <p className="page-description max-w-2xl lg:border-l lg:border-border lg:pl-8">
           {description}

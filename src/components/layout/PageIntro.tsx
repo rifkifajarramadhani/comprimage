@@ -1,3 +1,4 @@
+import { CommandLine } from '#/components/layout/CommandLine.tsx'
 import { cn } from '#/lib/utils.ts'
 
 export function PageIntro({
@@ -19,11 +20,7 @@ export function PageIntro({
         {command ? (
           <>
             <span className="sr-only">{title}</span>
-            <span aria-hidden>
-              <span className="command-prompt">$ </span>
-              {command}
-              <span className="command-caret" />
-            </span>
+            <CommandLine command={command} />
           </>
         ) : (
           title

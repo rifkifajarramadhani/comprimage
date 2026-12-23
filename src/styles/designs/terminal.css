@@ -83,3 +83,40 @@
     view-transition-name: photo;
   }
 }
+
+/* The command is typed out, and the caret goes with it. Every character is as
+   wide as the next, so both can move in steps without touching the layout. Only
+   where the command fits on one line. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  [data-design='terminal'] {
+    .command-text {
+      display: inline-block;
+      white-space: nowrap;
+      animation: command-type calc(var(--characters) * 28ms)
+        steps(var(--characters));
+    }
+
+    [style*='--characters'] > .command-caret {
+      animation:
+        command-caret 1.05s step-end infinite,
+        command-type-caret calc(var(--characters) * 28ms)
+        steps(var(--characters));
+    }
+  }
+}
+
+@keyframes command-type {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+@keyframes command-type-caret {
+  from {
+    /* One character plus the title's letter spacing, for each one typed. */
+    transform: translateX(calc(var(--characters) * (0.055em - 1ch)));
+  }
+}

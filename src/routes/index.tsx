@@ -11,6 +11,7 @@ import Maximize2 from 'lucide-react/icons/maximize-2'
 import Repeat2 from 'lucide-react/icons/repeat-2'
 import Sparkles from 'lucide-react/icons/sparkles'
 import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
+import { CommandLine } from '#/components/layout/CommandLine.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
@@ -145,11 +146,7 @@ function Home() {
               <span className="sr-only">
                 Compress, resize, and convert images in your browser
               </span>
-              <span aria-hidden>
-                <span className="command-prompt">$ </span>
-                comprimage optimize
-                <span className="command-caret" />
-              </span>
+              <CommandLine command="comprimage optimize" />
             </h1>
             <p className="text-body-text mt-5 max-w-2xl text-base leading-7">
               Make images lighter. Keep them looking right.
