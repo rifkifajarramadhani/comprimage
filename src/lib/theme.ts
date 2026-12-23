@@ -43,8 +43,8 @@ function prefersDark(): boolean {
 
 /** Resolve a preference to a concrete register, following the OS for `system`. */
 export function resolveTheme(pref: ThemePreference): ResolvedTheme {
-  if (pref === 'system') return prefersDark() ? 'dark' : 'light'
-  return pref
+  if (pref === 'dark' || pref === 'light') return pref
+  return prefersDark() ? 'dark' : 'light'
 }
 
 /**
@@ -54,13 +54,15 @@ export function resolveTheme(pref: ThemePreference): ResolvedTheme {
  * on the server (no-ops without `document`).
  */
 export function applyTheme(pref: ThemePreference): ResolvedTheme {
-  const resolved = resolveTheme(pref)
+  const safePref: ThemePreference =
+    pref === 'light' || pref === 'dark' ? pref : 'system'
+  const resolved = resolveTheme(safePref)
   if (typeof document === 'undefined') return resolved
 
   const root = document.documentElement
   root.classList.remove('light', 'dark')
   root.classList.add(resolved)
-  root.setAttribute(THEME_PREF_ATTR, pref)
+  root.setAttribute(THEME_PREF_ATTR, safePref)
 
   // The document ships two media-scoped theme-color tags so the static HTML is
   // correct before any script runs. Once we know the resolved register, collapse

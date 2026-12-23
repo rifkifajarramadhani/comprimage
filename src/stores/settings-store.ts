@@ -5,7 +5,11 @@ import type { OutputFormat } from '#/types/image.ts'
 import {
   DEFAULT_SETTINGS,
   clampConcurrency,
+  clampQuality,
+  isOutputFormat,
+  isThemePreference,
   maxConcurrency,
+  sanitizeSettings,
 } from '#/lib/settings.ts'
 import { applyTheme, cacheThemePreference } from '#/lib/theme.ts'
 import { imagePool } from '#/workers/image-pool.ts'
@@ -32,18 +36,26 @@ export const useSettingsStore = create<SettingsStore>()(
     (set) => ({
       ...DEFAULT_SETTINGS,
       setTheme: (theme) => {
-        applyTheme(theme)
-        cacheThemePreference(theme)
-        set({ theme })
+        const safeTheme = isThemePreference(theme)
+          ? theme
+          : DEFAULT_SETTINGS.theme
+        applyTheme(safeTheme)
+        cacheThemePreference(safeTheme)
+        set({ theme: safeTheme })
       },
       setConcurrency: (concurrency) => {
         const clamped = clampConcurrency(concurrency, maxConcurrency())
         imagePool.setSize(clamped)
         set({ concurrency: clamped })
       },
-      setDefaultFormat: (defaultFormat) => set({ defaultFormat }),
-      setDefaultQuality: (defaultQuality) => set({ defaultQuality }),
-      setPreventUpscale: (preventUpscale) => set({ preventUpscale }),
+      setDefaultFormat: (defaultFormat) => {
+        if (!isOutputFormat(defaultFormat)) return
+        set({ defaultFormat })
+      },
+      setDefaultQuality: (defaultQuality) =>
+        set({ defaultQuality: clampQuality(defaultQuality) }),
+      setPreventUpscale: (preventUpscale) =>
+        set({ preventUpscale: Boolean(preventUpscale) }),
       reset: () => {
         applyTheme(DEFAULT_SETTINGS.theme)
         cacheThemePreference(DEFAULT_SETTINGS.theme)
@@ -60,6 +72,11 @@ export const useSettingsStore = create<SettingsStore>()(
         defaultFormat: s.defaultFormat,
         defaultQuality: s.defaultQuality,
         preventUpscale: s.preventUpscale,
+      }),
+      // Validate persisted localStorage state before merging into the store.
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        ...sanitizeSettings(persistedState, maxConcurrency()),
       }),
     },
   ),
