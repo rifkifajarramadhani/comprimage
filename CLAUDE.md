@@ -12,8 +12,9 @@ bun run dev              # dev server on http://localhost:3000
 bun run build            # vite build + verify-seo.mjs
 bun run test             # vitest run (all tests, once)
 bun run lint             # eslint
-bun run format           # prettier --write . && eslint --fix
-bun run check            # prettier --check (CI format gate)
+bun run format           # bun fmt && eslint --fix
+bun run check            # bun fmt --check (CI format gate)
+bun run typecheck        # bun check (CI type gate)
 bun run generate-routes  # tsr generate — regenerate routeTree.gen.ts
 ```
 
@@ -26,10 +27,13 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
 
 - This is the user's standing request to commit. Commit each checkpoint as soon
   as its focused checks pass, without asking or waiting until the task is done.
-  Follow any explicit user instruction to defer or skip commits. Create a branch
-  before committing on `main` unless the user explicitly asks otherwise. This
+  Follow any explicit user instruction to defer or skip commits. This
   workflow does not authorize pushing, force-pushing, or rewriting published
   history.
+- The user decides which branch to work on. Never create or switch branches on
+  your own initiative. If the user has not said where to work, ask before the
+  first edit whether to use the current working branch or `main`. If you cannot
+  ask, stay on the current branch. Create a branch only when asked.
 - Before editing, list small, independently reviewable checkpoints in the plan
   or todo list, each with its intended `type(scope): summary` commit subject.
   A simple change can have one checkpoint and one commit.
@@ -38,11 +42,12 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
   checkpoint. Preserve unrelated user changes. Never batch checkpoints into a
   final commit, amend earlier checkpoints to include later work, or bypass hooks
   with `--no-verify`.
-- For code checkpoints, run affected Vitest tests, ESLint on touched code, and
-  Prettier on touched files. For documentation only, run Prettier on the changed
-  docs and review the diff. Check the rendered UI for behavior or layout changes.
-  Run the full `bun run test`, `bun run lint`, and `bun run check` before
-  submitting, and commit any resulting fixes separately.
+- For code checkpoints, run affected Vitest tests, ESLint on touched code,
+  `bun run typecheck`, and `bun fmt --check` on touched files. For documentation
+  only, run `bun fmt --check` on the changed docs and review the diff. Check the
+  rendered UI for behavior or layout changes. Run the full `bun run test`,
+  `bun run lint`, `bun run check`, and `bun run typecheck` before submitting, and
+  commit any resulting fixes separately.
 - A checkpoint is complete only after it is committed. Update any matching task
   checkbox or status in that commit. Before the final reply, confirm your
   changes are committed with `git status` and list the commits you created.
@@ -74,4 +79,4 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
 ## Build & deploy specifics
 
 - `vite.config.ts` explicitly prerenders every application route, generates the sitemap, and pins the prerender preview server to `127.0.0.1` (avoids IPv4/IPv6 mismatch during prerender in containers). `scripts/verify-seo.mjs` validates the emitted route metadata and initial bundle budget. `INITIAL_GZIP_BUDGET` there is a ceiling, not a ratchet — the same commit measures ~1.5KB larger under Docker's Bun than locally, so it carries deliberate headroom. Lower it when an optimization actually shrinks the bundle; raise it only as a conscious decision.
-- Two-stage Docker: `oven/bun` build → `nginx` serving `dist/client`. The image uses Bun because `oven/bun` has no `node` binary. Served behind a shared Traefik edge proxy (no host ports). CI (`.github/workflows/deploy.yml`) builds on push to `main`, pushes to GHCR, and SSH-deploys.
+- Two-stage Docker: `oven/bun` build → `nginx` serving `dist/client`. The image uses Bun because `oven/bun` has no `node` binary. Served behind a shared Traefik edge proxy (no host ports). CI (`.github/workflows/deploy.yml`) validates pull requests and pushes to `main`; publishing to GHCR and the SSH deploy run only from a manual `workflow_dispatch` on `main`.

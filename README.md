@@ -18,7 +18,7 @@ Live at **https://comprimage.my.id**
 - Tailwind CSS 4, [shadcn/ui](https://ui.shadcn.com/) (Radix)
 - Zustand for image and settings state
 - Web Workers + Canvas API for image processing
-- Vitest, ESLint, Prettier
+- Vitest, ESLint, `bun fmt`, `bun check`
 - Bun for install/build; Docker + nginx for production
 
 ## Project structure
@@ -72,7 +72,7 @@ flowchart LR
 
 ## Getting started
 
-Requires [Bun](https://bun.sh/) 1.4 or newer. `bun.lock` is the authoritative lockfile. Its version 3 format supports scoped dependency overrides and cannot be read by older Bun versions.
+Requires [Bun](https://bun.sh/) 1.5 or newer. `bun.lock` is the authoritative lockfile. Its version 3 format supports scoped dependency overrides and cannot be read by older Bun versions.
 
 ```bash
 bun install
@@ -82,7 +82,8 @@ bun run preview
 bun run test
 bun run lint
 bun run format
-bun run check
+bun run check      # formatting (bun fmt)
+bun run typecheck  # types (bun check)
 ```
 
 `build` prerenders every route and verifies the generated SEO metadata, sitemap, social image, and initial bundle size. The Docker image uses Bun because the `oven/bun` image has no `node` binary.
@@ -93,7 +94,7 @@ Comprimage is a **100% client-side application with prerendered static HTML** (n
 
 Files:
 
-- `Dockerfile` — shared `dependencies` stage (`oven/bun:1.4.5`, `bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx/nginx-unprivileged:1.30.9-alpine` serving `dist/client` as UID 101 on port `8080`)
+- `Dockerfile` — shared `dependencies` stage (`oven/bun:1.5.0`, `bun install --frozen-lockfile`) fanning out to a `development` stage (Vite dev server) and a `build` → `production` stage (`bun run build` → `nginx/nginx-unprivileged:1.30.9-alpine` serving `dist/client` as UID 101 on port `8080`)
 - `docker/nginx/comprimage.conf` — clean prerendered route serving on port `8080`, real document/asset 404s, `server_tokens off`, GET/HEAD method restriction, request size/timeout bounds, dotfile denial, `no-cache` headers for branding assets, and long-lived caching for hashed `/assets`
 - `docker-compose.yml` — two Compose profiles: `web-dev` (`--profile dev`) and `web-prod` (`--profile prod`, hardened with unprivileged port `8080`, read-only rootfs, `cap_drop: [ALL]` with zero Linux capabilities, `no-new-privileges`, `pids_limit`, and Traefik rate-limit + HSTS middlewares on the external `edge` network)
 - `.env.example` — copy to `.env` to override `FRONTEND_DEV_PORT` (dev host port) and `IMAGE_TAG` (prod image)
@@ -119,13 +120,17 @@ Validate a local production container with `docker exec <container> nginx -t` an
 ### CI
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) validates pull
-requests and pushes to `main` using Bun 1.4.5, frozen installation, tests, lint,
-formatting, production build, `bun audit`, and a `container-scan` job running
+requests and pushes to `main` using Bun 1.5.0, frozen installation, tests, lint,
+formatting, type checking, production build, `bun audit`, and a `container-scan` job running
 Trivy (`CRITICAL`/`HIGH` fixed OS and library CVEs) against the built
-production image. Both audits block publishing on failure.
+production image. Both audits block publishing on failure. The production stage
+runs `apk upgrade` and is rebuilt without cache, so Alpine fixes released after
+the nginx base image are included.
 
-Only successful validation and container scanning on a push to `main` permit
-the publishing job to push GHCR images (with SPDX SBOM and SLSA build
+Pushes and pull requests never publish or deploy. To release, open **Actions →
+deploy → Run workflow** and select `main`, or run `gh workflow run deploy.yml
+--ref main`. Only successful validation and container scanning in that manual
+run permit the publishing job to push GHCR images (with SPDX SBOM and SLSA build
 provenance attestations) and the dependent SSH deployment to run. Workflow
 tokens default to `contents: read`; publishing receives `packages: write`, and
 deployment drops token permissions (`permissions: {}`) and runs under a

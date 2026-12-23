@@ -1,6 +1,4 @@
-//  @ts-check
-
-/** @type {import('prettier').Config} */
+// Read by `bun fmt`, which accepts Prettier options.
 const config = {
   semi: false,
   singleQuote: true,
