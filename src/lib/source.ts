@@ -1,4 +1,3 @@
-import { imageDimensionsFromStream } from 'image-dimensions'
 import type { SourceImage } from '#/types/image.ts'
 import { decode } from './canvas.ts'
 import {
@@ -10,6 +9,17 @@ import {
 } from './image-limits.ts'
 
 export { MAX_FILE_BYTES } from './image-limits.ts'
+
+// Load binary header parsers only when a user actually imports a file, keeping
+// the initial landing-page bundle smaller.
+let imageDimensionsModule: Promise<typeof import('image-dimensions')> | null =
+  null
+function loadImageDimensions() {
+  if (!imageDimensionsModule) {
+    imageDimensionsModule = import('image-dimensions')
+  }
+  return imageDimensionsModule
+}
 
 export const ACCEPTED_TYPES = [
   'image/jpeg',
@@ -44,6 +54,8 @@ async function inspectImage(
   signal?.throwIfAborted()
   if (file.size > MAX_FILE_BYTES)
     throw new Error('File exceeds the 50 MiB size limit.')
+  const { imageDimensionsFromStream } = await loadImageDimensions()
+  signal?.throwIfAborted()
   // Inspect headers before asking the browser to allocate decoded pixels. The
   // abortable stream also stops metadata reads when an import is cancelled.
   const stream = file

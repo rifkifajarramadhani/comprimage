@@ -228,6 +228,19 @@ it('honors the current pool size after shrinking, growing and failures', async (
   ).toHaveLength(1)
 })
 
+it('spawns workers lazily on demand instead of saturating the pool for a single image', async () => {
+  const p = pool(4)
+  const first = p.process(input, options)
+  expect(FakeWorker.instances).toHaveLength(1)
+  latest().reply()
+  await first
+
+  const batch = [p.process(input, options), p.process(input, options)]
+  expect(FakeWorker.instances).toHaveLength(2)
+  for (const worker of FakeWorker.instances) worker.reply()
+  await Promise.all(batch)
+})
+
 describe('serial main-thread fallback', () => {
   it('serializes work and discards late output after cancellation', async () => {
     vi.stubGlobal('Worker', undefined)
@@ -239,6 +252,7 @@ describe('serial main-thread fallback', () => {
     const controller = new AbortController()
     const first = p.process(input, options, controller.signal)
     const second = p.process(input, options)
+    await vi.advanceTimersByTimeAsync(0)
     const rejected = expect(first).rejects.toMatchObject({ name: 'AbortError' })
     controller.abort()
     await rejected

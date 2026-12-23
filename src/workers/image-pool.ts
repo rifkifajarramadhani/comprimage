@@ -4,7 +4,6 @@ import type {
   ProcessedBlob,
 } from '#/lib/process.ts'
 import type { ProcessResult, SourceImage } from '#/types/image.ts'
-import { processToBlob } from '#/lib/process.ts'
 import { WORKER_TIMEOUT_MS } from '#/lib/image-limits.ts'
 import { clampConcurrency, maxConcurrency } from '#/lib/settings.ts'
 import type { WorkerRequest, WorkerResponse } from './image.worker.ts'
@@ -18,10 +17,21 @@ interface PoolTask {
   signal?: AbortSignal
   abort?: () => void
   timer?: ReturnType<typeof setTimeout>
+  worker?: Worker
 }
 
 const abortError = () =>
   new DOMException('Image processing cancelled.', 'AbortError')
+
+// Loaded lazily only when Web Workers or OffscreenCanvas are unavailable, so
+// the main-thread entry chunk never eagerly bundles the encoding pipeline.
+let fallbackProcessor: Promise<typeof import('#/lib/process.ts')> | null = null
+function loadFallbackProcessor() {
+  if (!fallbackProcessor) {
+    fallbackProcessor = import('#/lib/process.ts')
+  }
+  return fallbackProcessor
+}
 
 /** Tasks own their listeners/timers until settled; callers own result URLs. */
 export class ImagePool {
@@ -61,16 +71,26 @@ export class ImagePool {
 
   private terminate(worker: Worker) {
     worker.terminate()
-    this.workers = this.workers.filter((candidate) => candidate !== worker)
-    this.idle = this.idle.filter((candidate) => candidate !== worker)
+    const workerIdx = this.workers.indexOf(worker)
+    if (workerIdx !== -1) this.workers.splice(workerIdx, 1)
+    const idleIdx = this.idle.indexOf(worker)
+    if (idleIdx !== -1) this.idle.splice(idleIdx, 1)
   }
 
-  private syncWorkers() {
+  /**
+   * Trim idle workers above `this.size`, and spawn workers lazily on demand up
+   * to `desired` (clamped to `this.size`) so single-image mode does not spin up
+   * unused idle workers.
+   */
+  private syncWorkers(
+    desired: number = Math.min(this.size, this.active.size + this.queue.length),
+  ) {
     while (this.workers.length > this.size && this.idle.length)
       this.terminate(this.idle[this.idle.length - 1])
     if (!this.useWorkers) return
+    const target = Math.min(this.size, desired)
     try {
-      while (this.workers.length < this.size) {
+      while (this.workers.length < target) {
         const worker = this.spawn()
         this.workers.push(worker)
         this.idle.push(worker)
@@ -95,7 +115,10 @@ export class ImagePool {
     if (!this.tasks.delete(task.id)) return
     clearTimeout(task.timer)
     if (task.abort) task.signal?.removeEventListener('abort', task.abort)
-    this.queue = this.queue.filter((candidate) => candidate !== task)
+    if (!task.worker) {
+      const idx = this.queue.indexOf(task)
+      if (idx !== -1) this.queue.splice(idx, 1)
+    }
     if (error) {
       task.reject(error)
       return
@@ -120,6 +143,8 @@ export class ImagePool {
   }
 
   private releaseWorker(worker: Worker) {
+    const task = this.active.get(worker)
+    if (task) task.worker = undefined
     this.active.delete(worker)
     if (!this.useWorkers || this.workers.length > this.size)
       this.terminate(worker)
@@ -129,10 +154,15 @@ export class ImagePool {
   private failWorker(worker: Worker, error: Error) {
     if (!this.workers.includes(worker)) return
     const task = this.active.get(worker)
+    if (task) task.worker = undefined
     this.active.delete(worker)
     this.terminate(worker)
     if (task) this.settle(task, error)
-    this.syncWorkers()
+    // Replace the failed worker when pool capacity allows so warm throughput
+    // is preserved without eagerly spawning workers for idle slots.
+    this.syncWorkers(
+      Math.max(this.active.size + this.queue.length, this.workers.length + 1),
+    )
     this.pump()
   }
 
@@ -160,6 +190,7 @@ export class ImagePool {
   }
 
   private pump() {
+    if (this.useWorkers) this.syncWorkers()
     if (!this.useWorkers) {
       if (this.fallbackBusy) return
       const task = this.queue.shift()
@@ -168,9 +199,15 @@ export class ImagePool {
       this.startTimer(task)
       // A cancelled or timed-out codec can still be running synchronously.
       // Keep the slot occupied until it finishes and discard its late output.
-      void processToBlob(task.input, task.options)
+      void loadFallbackProcessor()
+        .then(({ processToBlob }) => {
+          if (!this.tasks.has(task.id)) return undefined
+          return processToBlob(task.input, task.options)
+        })
         .then(
-          (output) => this.settle(task, undefined, output),
+          (output) => {
+            if (output) this.settle(task, undefined, output)
+          },
           (error: unknown) =>
             this.settle(
               task,
@@ -186,6 +223,7 @@ export class ImagePool {
     while (this.queue.length && this.idle.length) {
       const task = this.queue.shift()!
       const worker = this.idle.shift()!
+      task.worker = worker
       this.active.set(worker, task)
       this.startTimer(task, worker)
       const message: WorkerRequest = {
@@ -214,7 +252,6 @@ export class ImagePool {
       this.started = true
       this.useWorkers =
         typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
-      this.syncWorkers()
     }
     return new Promise((resolve, reject) => {
       const task: PoolTask = {
@@ -226,10 +263,7 @@ export class ImagePool {
         reject,
       }
       task.abort = () => {
-        const worker = [...this.active].find(
-          ([, active]) => active === task,
-        )?.[0]
-        if (worker) this.failWorker(worker, abortError())
+        if (task.worker) this.failWorker(task.worker, abortError())
         else {
           this.settle(task, abortError())
           this.pump()
