@@ -208,3 +208,34 @@ it('reports current reserved batch usage before queued React updates flush', () 
     expect(hook.result.current.getUsage()).toEqual({ count: 0, pixels: 0 })
   })
 })
+
+it('debounces rapid batch option changes so intermediate slider values are not dispatched', async () => {
+  vi.useFakeTimers()
+  try {
+    vi.mocked(imagePool.process).mockResolvedValue(result())
+    const hook = renderHook(
+      ({ options }) => useImageQueue(options, { debounceMs: 100 }),
+      { initialProps: { options: defaultOptions } },
+    )
+    act(() => hook.result.current.addSources([source('a')]))
+    expect(imagePool.process).toHaveBeenCalledTimes(1)
+
+    hook.rerender({
+      options: { encode: { format: 'image/webp', quality: 0.7 } },
+    })
+    hook.rerender({
+      options: { encode: { format: 'image/webp', quality: 0.6 } },
+    })
+    hook.rerender({ options: changed })
+
+    // None of the intermediate option changes should have dispatched yet.
+    expect(imagePool.process).toHaveBeenCalledTimes(1)
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100)
+    })
+    expect(imagePool.process).toHaveBeenCalledTimes(2)
+    expect(vi.mocked(imagePool.process).mock.calls[1][1]).toEqual(changed)
+  } finally {
+    vi.useRealTimers()
+  }
+})

@@ -31,12 +31,14 @@ function uniqueEntryName(rawName: string, seen: Set<string>): string {
  * extraction cannot traverse directories or silently overwrite colliding files.
  */
 export async function zipBlobs(entries: Array<ZipEntry>): Promise<Blob> {
+  const buffers = await Promise.all(
+    entries.map((entry) => entry.blob.arrayBuffer()),
+  )
   const files: Record<string, [Uint8Array, { level: 0 }]> = Object.create(null)
   const seen = new Set<string>()
-  for (const entry of entries) {
-    const buffer = new Uint8Array(await entry.blob.arrayBuffer())
-    const name = uniqueEntryName(entry.name, seen)
-    files[name] = [buffer, { level: 0 }]
+  for (let i = 0; i < entries.length; i++) {
+    const name = uniqueEntryName(entries[i].name, seen)
+    files[name] = [new Uint8Array(buffers[i]), { level: 0 }]
   }
 
   return new Promise<Blob>((resolve, reject) => {

@@ -108,6 +108,7 @@ function BatchPage() {
     quality: settings.defaultQuality,
   })
   const [zipping, setZipping] = useState(false)
+  const [zipError, setZipError] = useState<string | null>(null)
   const [importResetKey, setImportResetKey] = useState(0)
 
   const options: ProcessOptions = { encode }
@@ -126,17 +127,24 @@ function BatchPage() {
   // The empty page is prerendered, so it switches designs through CSS alone.
   const design = items.length > 0 ? activeDesign : 'terminal'
 
-  // Aggregate savings across everything that has finished.
+  // Aggregate savings across everything that has finished, plus total source size.
   const totals = useMemo(() => {
     let original = 0
     let output = 0
+    let allOriginal = 0
     for (const item of items) {
+      allOriginal += item.source.size
       if (item.status === 'done' && item.result) {
         original += item.source.size
         output += item.result.size
       }
     }
-    return { original, output, ...compressionStats(original, output) }
+    return {
+      original,
+      output,
+      allOriginal,
+      ...compressionStats(original, output),
+    }
   }, [items])
 
   // Only the first images in and the last one out change the layout.
@@ -156,9 +164,16 @@ function BatchPage() {
       }))
     if (entries.length === 0) return
     setZipping(true)
+    setZipError(null)
     try {
       const zip = await zipBlobs(entries)
       downloadBlob(zip, 'comprimage-batch.zip')
+    } catch (error) {
+      setZipError(
+        error instanceof Error
+          ? error.message
+          : 'Could not package the ZIP archive. Try downloading files individually.',
+      )
     } finally {
       setZipping(false)
     }
@@ -194,6 +209,7 @@ function BatchPage() {
                 variant="ghost"
                 size="sm"
                 onClick={() => {
+                  setZipError(null)
                   transitionView(clear)
                   setImportResetKey((key) => key + 1)
                 }}
@@ -247,6 +263,11 @@ function BatchPage() {
                 )}
                 {zipping ? 'Zipping…' : `Download all (${doneCount})`}
               </Button>
+              {zipError && (
+                <p role="alert" className="text-danger mt-2 text-xs">
+                  {zipError}
+                </p>
+              )}
             </div>
             <PrivacyNote compact />
           </div>
@@ -303,9 +324,7 @@ function BatchPage() {
                 <SizeBlocks
                   className="batch-blocks"
                   original={
-                    doneCount > 0
-                      ? totals.original
-                      : items.reduce((sum, item) => sum + item.source.size, 0)
+                    doneCount > 0 ? totals.original : totals.allOriginal
                   }
                   output={doneCount > 0 ? totals.output : null}
                   busy={isProcessing}
@@ -326,10 +345,7 @@ function BatchPage() {
                   aria-hidden
                 />
                 <span className="text-foreground mono">
-                  {items.length} files ·{' '}
-                  {formatBytes(
-                    items.reduce((sum, item) => sum + item.source.size, 0),
-                  )}
+                  {items.length} files · {formatBytes(totals.allOriginal)}
                   {doneCount > 0 && ` → ${formatBytes(totals.output)}`}
                 </span>
                 {totals.savings > 0 && (

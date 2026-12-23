@@ -28,13 +28,17 @@ interface Request {
 }
 
 /** Owns sources, requests and results until removal, replacement or unmount. */
-export function useImageQueue(options: ProcessOptions): QueueApi {
+export function useImageQueue(
+  options: ProcessOptions,
+  { debounceMs = 150 }: { debounceMs?: number } = {},
+): QueueApi {
   const [sources, setSources] = useState<Array<SourceImage>>([])
   const [items, setItems] = useState<Array<QueueItem>>([])
   const sourcesRef = useRef(sources)
   const resultsRef = useRef(new Map<string, ProcessResult>())
   const requestsRef = useRef(new Map<string, Request>())
   const optionsKey = JSON.stringify(options)
+  const lastOptionsKeyRef = useRef(optionsKey)
 
   useEffect(() => {
     const results = resultsRef.current
@@ -66,48 +70,63 @@ export function useImageQueue(options: ProcessOptions): QueueApi {
         return { source, status: 'processing' }
       }),
     )
-    for (const source of sources) {
-      // Includes active and failed requests. Adding sources must not duplicate
-      // in-flight work or silently retry earlier failures.
-      if (requests.get(source.id)?.key === optionsKey) continue
-      const request: Request = {
-        key: optionsKey,
-        controller: new AbortController(),
-      }
-      requests.set(source.id, request)
-      const current = () =>
-        requests.get(source.id) === request &&
-        !request.controller.signal.aborted
-      const patch = (change: Partial<QueueItem>) =>
-        setItems((previous) =>
-          previous.map((item) =>
-            item.source.id === source.id ? { ...item, ...change } : item,
-          ),
-        )
-      void imagePool
-        .process(
-          { file: source.file, width: source.width, height: source.height },
-          options,
-          request.controller.signal,
-        )
-        .then((result) => {
-          if (!current()) {
-            URL.revokeObjectURL(result.url)
-            return
-          }
-          results.set(source.id, result)
-          patch({ status: 'done', result })
-        })
-        .catch((error: unknown) => {
-          if (!current()) return
-          patch({
-            status: 'error',
-            error:
-              error instanceof Error ? error.message : 'Processing failed.',
+
+    const optionsChanged = lastOptionsKeyRef.current !== optionsKey
+    lastOptionsKeyRef.current = optionsKey
+
+    const dispatch = () => {
+      for (const source of sources) {
+        // Includes active and failed requests. Adding sources must not duplicate
+        // in-flight work or silently retry earlier failures.
+        if (requests.get(source.id)?.key === optionsKey) continue
+        const request: Request = {
+          key: optionsKey,
+          controller: new AbortController(),
+        }
+        requests.set(source.id, request)
+        const current = () =>
+          requests.get(source.id) === request &&
+          !request.controller.signal.aborted
+        const patch = (change: Partial<QueueItem>) =>
+          setItems((previous) =>
+            previous.map((item) =>
+              item.source.id === source.id ? { ...item, ...change } : item,
+            ),
+          )
+        void imagePool
+          .process(
+            { file: source.file, width: source.width, height: source.height },
+            options,
+            request.controller.signal,
+          )
+          .then((result) => {
+            if (!current()) {
+              URL.revokeObjectURL(result.url)
+              return
+            }
+            results.set(source.id, result)
+            patch({ status: 'done', result })
           })
-        })
+          .catch((error: unknown) => {
+            if (!current()) return
+            patch({
+              status: 'error',
+              error:
+                error instanceof Error ? error.message : 'Processing failed.',
+            })
+          })
+      }
     }
-  }, [sources, optionsKey])
+
+    // Debounce option changes so dragging a slider does not terminate and
+    // respawn every batch worker on each intermediate value, while newly added
+    // sources still start immediately.
+    if (optionsChanged && debounceMs > 0 && sources.length > 0) {
+      const timer = setTimeout(dispatch, debounceMs)
+      return () => clearTimeout(timer)
+    }
+    dispatch()
+  }, [sources, optionsKey, debounceMs])
 
   useEffect(
     () => () => {
@@ -172,13 +191,20 @@ export function useImageQueue(options: ProcessOptions): QueueApi {
       },
     }
   }, [])
+  let doneCount = 0
+  let errorCount = 0
+  let isProcessing = false
+  for (const item of items) {
+    if (item.status === 'done') doneCount++
+    else if (item.status === 'error') errorCount++
+    else isProcessing = true
+  }
+
   return {
     items,
-    doneCount: items.filter((item) => item.status === 'done').length,
-    errorCount: items.filter((item) => item.status === 'error').length,
-    isProcessing: items.some(
-      (item) => item.status === 'pending' || item.status === 'processing',
-    ),
+    doneCount,
+    errorCount,
+    isProcessing,
     ...api,
   }
 }
