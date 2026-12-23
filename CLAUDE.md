@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Uses **Bun** (not npm/pnpm — the `.cursorrules` `pnpm dlx shadcn` note is outdated; use `bunx shadcn@latest add <component>`).
+Uses **Bun** (not npm/pnpm). Add shadcn components with `bunx --bun shadcn@latest add <component>`.
 
 ```bash
 bun install

@@ -2,7 +2,7 @@
   "projectName": "comprimage",
   "mode": "file-router",
   "typescript": true,
-  "packageManager": "npm",
+  "packageManager": "bun",
   "includeExamples": false,
   "tailwind": true,
   "addOnOptions": {},
@@ -12,5 +12,5 @@
   "routerOnly": false,
   "version": 1,
   "framework": "react",
-  "chosenAddOns": ["eslint", "form", "shadcn", "table"]
+  "chosenAddOns": ["form", "shadcn", "table"]
 }
