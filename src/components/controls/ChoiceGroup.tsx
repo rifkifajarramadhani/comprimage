@@ -28,7 +28,13 @@ export function ChoiceGroup<T extends string>({
   return (
     <fieldset aria-describedby={hint ? `${id}-hint` : undefined}>
       <legend className="mb-2 text-sm font-semibold">{label}</legend>
-      <div className={cn('grid grid-cols-3', !joined && 'gap-2')}>
+      <div
+        className={cn(
+          'grid',
+          options.length === 2 ? 'grid-cols-2' : 'grid-cols-3',
+          !joined && 'gap-2',
+        )}
+      >
         {options.map((option) => (
           <label
             key={option.value}

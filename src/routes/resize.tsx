@@ -3,9 +3,11 @@ import { useState } from 'react'
 import type { EncodeOptions, ResizeOptions } from '#/types/image.ts'
 import type { ProcessOptions } from '#/lib/process.ts'
 import { useDesign } from '#/hooks/use-design.ts'
+import { useImageStore } from '#/stores/image-store.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { ToolWorkspace } from '#/components/ToolWorkspace.tsx'
 import { ResizeControls } from '#/components/controls/ResizeControls.tsx'
+import { UpscaleControls } from '#/components/controls/UpscaleControls.tsx'
 import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
@@ -84,6 +86,7 @@ export const Route = createFileRoute('/resize')({
 function ResizePage() {
   const settings = useSettingsStore.getState()
   const design = useDesign()
+  const source = useImageStore((s) => s.source)
   const [resize, setResize] = useState<ResizeOptions>({
     mode: 'width',
     value: 1280,
@@ -111,6 +114,14 @@ function ResizePage() {
             options={resize}
             onChange={setResize}
           />
+          {source && (
+            <UpscaleControls
+              source={source}
+              options={resize}
+              onChange={setResize}
+              design={design}
+            />
+          )}
           <div className="border-border border-t" />
           <p className="terminal-label">[ output ]</p>
           <OutputControls

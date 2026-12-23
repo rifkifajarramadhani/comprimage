@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest'
+import type { ResizeOptions } from '#/types/image.ts'
+import { computeDimensions } from './resize.ts'
+import {
+  activeUpscalePreset,
+  applyUpscalePreset,
+  enlarges,
+  presetFits,
+} from './upscale-presets.ts'
+
+const source = { width: 1000, height: 800 }
+const options: ResizeOptions = {
+  mode: 'width',
+  value: 1280,
+  keepAspectRatio: false,
+  secondaryValue: 50,
+  preventUpscaling: true,
+  upscaleStyle: 'pixel-art',
+}
+
+describe('upscale presets', () => {
+  it('enlarges both axes even when upscaling was prevented', () => {
+    const next = applyUpscalePreset(options, '3')
+    expect(computeDimensions(source, next)).toEqual({
+      width: 3000,
+      height: 2400,
+    })
+    expect(next.upscaleStyle).toBe('pixel-art')
+    expect(activeUpscalePreset(next)).toBe('3')
+  })
+  it('matches no preset once the size or guard changes', () => {
+    const next = applyUpscalePreset(options, '2')
+    expect(activeUpscalePreset({ ...next, value: 250 })).toBeNull()
+    expect(activeUpscalePreset({ ...next, mode: 'width' })).toBeNull()
+    expect(activeUpscalePreset({ ...next, preventUpscaling: true })).toBeNull()
+  })
+  it('allows a preset up to exactly the output limit', () => {
+    expect(presetFits({ width: 1250, height: 1250 }, '4')).toBe(true)
+    expect(presetFits({ width: 1251, height: 1250 }, '4')).toBe(false)
+    expect(presetFits({ width: 1251, height: 1250 }, '3')).toBe(true)
+  })
+  it('knows whether the current options enlarge the image', () => {
+    expect(enlarges(source, options)).toBe(false)
+    expect(enlarges(source, { ...options, preventUpscaling: false })).toBe(true)
+    expect(enlarges({ width: 4000, height: 3000 }, options)).toBe(false)
+  })
+})
