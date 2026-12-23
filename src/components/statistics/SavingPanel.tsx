@@ -26,6 +26,7 @@ export function SavingPanel({
   const grew = savings < 0
   const sameSize =
     source.width === result.width && source.height === result.height
+  const enlarged = result.width * result.height > source.width * source.height
   const dimensions = `${result.width} × ${result.height}`
 
   return (
@@ -44,8 +45,9 @@ export function SavingPanel({
       </p>
       {grew && (
         <p className="mt-2 text-sm leading-snug">
-          The original was already well packed. Try another format or a lower
-          quality.
+          {enlarged
+            ? 'The result has more pixels than the original, so it takes more space.'
+            : 'The original was already well packed. Try another format or a lower quality.'}
         </p>
       )}
       {result.chosenQuality !== undefined && (
