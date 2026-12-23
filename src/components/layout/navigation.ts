@@ -1,9 +1,9 @@
-import FileDown from 'lucide-react/dist/esm/icons/file-down'
-import Info from 'lucide-react/dist/esm/icons/info'
-import Layers3 from 'lucide-react/dist/esm/icons/layers-3'
-import Maximize2 from 'lucide-react/dist/esm/icons/maximize-2'
-import Repeat2 from 'lucide-react/dist/esm/icons/repeat-2'
-import Settings from 'lucide-react/dist/esm/icons/settings'
+import FileDown from 'lucide-react/icons/file-down'
+import Info from 'lucide-react/icons/info'
+import Layers3 from 'lucide-react/icons/layers-3'
+import Maximize2 from 'lucide-react/icons/maximize-2'
+import Repeat2 from 'lucide-react/icons/repeat-2'
+import Settings from 'lucide-react/icons/settings'
 
 export const PRIMARY_NAV = [
   { to: '/resize', label: 'Resize', icon: Maximize2 },

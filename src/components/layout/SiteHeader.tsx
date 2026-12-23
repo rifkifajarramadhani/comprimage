@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { lazy, Suspense, useState } from 'react'
-import Menu from 'lucide-react/dist/esm/icons/menu'
+import Menu from 'lucide-react/icons/menu'
 import { Container } from './Container.tsx'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
 import { PRIMARY_NAV, SECONDARY_NAV } from './navigation.ts'

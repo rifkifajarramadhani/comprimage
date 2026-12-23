@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FileRejection } from 'react-dropzone'
 import { useDropzone } from 'react-dropzone'
-import FolderOpen from 'lucide-react/dist/esm/icons/folder-open'
-import ImageUp from 'lucide-react/dist/esm/icons/image-up'
-import Loader2 from 'lucide-react/dist/esm/icons/loader-circle'
-import ShieldCheck from 'lucide-react/dist/esm/icons/shield-check'
+import FolderOpen from 'lucide-react/icons/folder-open'
+import ImageUp from 'lucide-react/icons/image-up'
+import Loader2 from 'lucide-react/icons/loader-circle'
+import ShieldCheck from 'lucide-react/icons/shield-check'
 import type { SourceImage } from '#/types/image.ts'
 import {
   ACCEPTED_TYPES,
