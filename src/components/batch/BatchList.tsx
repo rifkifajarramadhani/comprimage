@@ -43,8 +43,14 @@ export function BatchList({
   onRemove: (id: string) => void
 }) {
   return (
-    <div className="border-border overflow-hidden border">
-      <div className="text-muted-foreground border-border hidden min-h-10 grid-cols-[minmax(240px,1fr)_120px_120px_130px_84px] items-center border-b px-3 text-xs md:grid">
+    <div
+      data-slot="batch-list"
+      className="border-border overflow-hidden border"
+    >
+      <div
+        data-slot="batch-columns"
+        className="text-muted-foreground border-border hidden min-h-10 grid-cols-[minmax(240px,1fr)_120px_120px_130px_84px] items-center border-b px-3 text-xs md:grid"
+      >
         <span>File name</span>
         <span>Source</span>
         <span>Output</span>
@@ -55,6 +61,7 @@ export function BatchList({
         {items.map((item) => (
           <li
             key={item.source.id}
+            data-slot="batch-row"
             className="grid min-h-16 items-center gap-3 p-3 md:grid-cols-[minmax(240px,1fr)_120px_120px_130px_84px] md:gap-0 md:py-2"
           >
             <div className="flex min-w-0 items-center gap-3">
@@ -63,12 +70,19 @@ export function BatchList({
                 alt=""
                 className="border-border h-11 w-16 shrink-0 rounded-sm border object-cover"
               />
-              <p
-                className="text-foreground truncate text-sm font-medium"
-                title={item.source.file.name}
-              >
-                {item.source.file.name}
-              </p>
+              <div className="min-w-0">
+                <p
+                  className="text-foreground truncate text-sm font-medium"
+                  title={item.source.file.name}
+                >
+                  {item.source.file.name}
+                </p>
+                {item.error && (
+                  <p className="text-danger hidden text-xs blocks:block">
+                    {item.error}
+                  </p>
+                )}
+              </div>
             </div>
             <span className="text-muted-foreground mono text-xs">
               <span className="md:hidden">Source: </span>

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_BLOCKS, shortBytes, sizeBlocks } from './size-blocks.ts'
+import {
+  MAX_BLOCKS,
+  percentLabel,
+  shortBytes,
+  sizeBlocks,
+} from './size-blocks.ts'
 
 const KB = 1024
 
@@ -45,4 +50,13 @@ describe('sizeBlocks', () => {
 it('drops a trailing zero from sizes', () => {
   expect(shortBytes(20 * KB)).toBe('20 KB')
   expect(shortBytes(1291 * KB)).toBe('1.3 MB')
+})
+
+describe('percentLabel', () => {
+  it('never hides a real difference or claims a full saving', () => {
+    expect(percentLabel(0)).toBe('0%')
+    expect(percentLabel(0.2)).toBe('<1%')
+    expect(percentLabel(99.7)).toBe('>99%')
+    expect(percentLabel(-224.4)).toBe('224%')
+  })
 })

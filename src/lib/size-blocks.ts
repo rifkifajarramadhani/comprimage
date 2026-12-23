@@ -39,3 +39,12 @@ export function sizeBlocks(original: number, output: number): SizeBlocks {
 export function shortBytes(bytes: number): string {
   return formatBytes(bytes).replace('.0 ', ' ')
 }
+
+/** Size of a change in whole percent, without its sign. */
+export function percentLabel(value: number): string {
+  const size = Math.abs(value)
+  // Never round a real difference to 0% or a partial saving to 100%.
+  if (size > 0 && size < 1) return '<1%'
+  if (size > 99 && size < 100) return '>99%'
+  return `${size.toFixed(0)}%`
+}

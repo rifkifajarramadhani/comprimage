@@ -18,8 +18,11 @@ import { PageIntro } from '#/components/layout/PageIntro.tsx'
 import { PrivacyNote } from '#/components/common/PrivacyNote.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { BatchList } from '#/components/batch/BatchList.tsx'
-import { FormatSelect } from '#/components/controls/FormatSelect.tsx'
-import { CompressControls } from '#/components/controls/CompressControls.tsx'
+import { OutputControls } from '#/components/controls/OutputControls.tsx'
+import { BatchSaving } from '#/components/statistics/BatchSaving.tsx'
+import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
+import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
+import { useDesign } from '#/hooks/use-design.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
@@ -97,6 +100,7 @@ export const Route = createFileRoute('/batch')({
 
 function BatchPage() {
   const settings = useSettingsStore.getState()
+  const activeDesign = useDesign()
   const [encode, setEncode] = useState<EncodeOptions>({
     format: settings.defaultFormat,
     quality: settings.defaultQuality,
@@ -116,6 +120,9 @@ function BatchPage() {
     clear,
     getUsage,
   } = useImageQueue(options)
+
+  // The empty page is prerendered, so it switches designs through CSS alone.
+  const design = items.length > 0 ? activeDesign : 'terminal'
 
   // Aggregate savings across everything that has finished.
   const totals = useMemo(() => {
@@ -156,10 +163,22 @@ function BatchPage() {
         className="mb-6"
       />
 
-      <div className="grid lg:grid-cols-[280px_minmax(0,1fr)]">
-        <aside className="border-border h-fit border p-5 lg:sticky lg:top-[72px] lg:border-r-0">
-          <div className="flex items-center justify-between">
-            <span className="terminal-label">[ batch options ]</span>
+      <div
+        data-slot="batch"
+        data-loaded={items.length > 0}
+        className="grid lg:grid-cols-[280px_minmax(0,1fr)]"
+      >
+        <aside
+          data-slot="batch-options"
+          className="border-border h-fit border p-5 lg:sticky lg:top-[72px] lg:border-r-0"
+        >
+          <div
+            data-slot="batch-heading"
+            className="flex items-center justify-between"
+          >
+            <span className="terminal-label">
+              <BracketLabel>batch options</BracketLabel>
+            </span>
             {items.length > 0 && (
               <Button
                 variant="ghost"
@@ -173,14 +192,31 @@ function BatchPage() {
               </Button>
             )}
           </div>
-          <div className="mt-6 flex flex-col gap-5">
-            <FormatSelect
-              value={encode.format}
-              onChange={(format) => setEncode((e) => ({ ...e, format }))}
-              label="Convert to"
-            />
-            <CompressControls value={encode} onChange={setEncode} />
-            <div className="border-border border-t pt-5">
+          {design === 'blocks' && (
+            <div data-slot="batch-saving">
+              <BatchSaving
+                original={totals.original}
+                output={totals.output}
+                done={doneCount}
+                total={items.length}
+                isProcessing={isProcessing}
+              />
+            </div>
+          )}
+          <div data-slot="batch-form" className="mt-6 flex flex-col gap-5">
+            <div data-slot="batch-controls" className="contents">
+              <OutputControls
+                value={encode}
+                onChange={setEncode}
+                label="Convert to"
+                choiceLabel="Convert to"
+                design={design}
+              />
+            </div>
+            <div
+              data-slot="batch-download"
+              className="border-border border-t pt-5"
+            >
               <Button
                 size="lg"
                 className="w-full"
@@ -199,7 +235,10 @@ function BatchPage() {
           </div>
         </aside>
 
-        <div className="border-border flex min-w-0 flex-col border p-4 sm:p-5">
+        <div
+          data-slot="batch-queue"
+          className="border-border flex min-w-0 flex-col border p-4 sm:p-5"
+        >
           <div
             className={
               items.length > 0
@@ -208,7 +247,7 @@ function BatchPage() {
             }
           >
             {items.length > 0 && (
-              <div>
+              <div className="blocks:sr-only">
                 <h2 className="text-foreground text-lg font-semibold">
                   Process images in bulk
                 </h2>
@@ -234,14 +273,30 @@ function BatchPage() {
               />
               <p>
                 Add several images at once. They will be processed in parallel
-                using the settings on the left.
+                using{' '}
+                <span className="blocks:hidden">the settings on the left.</span>
+                <span className="hidden blocks:inline">
+                  one set of options, which you choose next.
+                </span>
               </p>
             </div>
           ) : (
             <>
+              {design === 'blocks' && (
+                <SizeBlocks
+                  className="batch-blocks"
+                  original={
+                    doneCount > 0
+                      ? totals.original
+                      : items.reduce((sum, item) => sum + item.source.size, 0)
+                  }
+                  output={doneCount > 0 ? totals.output : null}
+                />
+              )}
               <BatchList items={items} onRemove={remove} />
               <div
                 role="status"
+                data-slot="batch-status"
                 className="border-border mt-0 flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b px-4 py-3 text-xs"
               >
                 <span className="text-foreground mono">
@@ -252,7 +307,7 @@ function BatchPage() {
                   {doneCount > 0 && ` → ${formatBytes(totals.output)}`}
                 </span>
                 {totals.savings > 0 && (
-                  <span className="text-success">
+                  <span className="text-success blocks:hidden">
                     · {totals.savedPercent.toFixed(0)}% smaller
                   </span>
                 )}

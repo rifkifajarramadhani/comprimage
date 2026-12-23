@@ -1,15 +1,7 @@
 import type { ProcessResult, SourceImage } from '#/types/image.ts'
 import { compressionStats, qualityPercent } from '#/lib/compress.ts'
 import { formatMeta } from '#/lib/convert.ts'
-import { shortBytes } from '#/lib/size-blocks.ts'
-
-function percent(value: number): string {
-  const size = Math.abs(value)
-  // Never round a real difference to 0% or a partial saving to 100%.
-  if (size > 0 && size < 1) return '<1%'
-  if (size > 99 && size < 100) return '>99%'
-  return `${size.toFixed(0)}%`
-}
+import { percentLabel, shortBytes } from '#/lib/size-blocks.ts'
 
 export function SavingPanel({
   source,
@@ -44,7 +36,7 @@ export function SavingPanel({
         </span>
       )}
       <p>
-        <strong className="saving-figure">{percent(savedPercent)}</strong>
+        <strong className="saving-figure">{percentLabel(savedPercent)}</strong>
         <span className="block text-lg leading-snug font-medium">
           {grew ? 'bigger' : 'smaller'},{' '}
           {sameSize ? `same ${dimensions} size` : `now ${dimensions}`}
@@ -64,7 +56,7 @@ export function SavingPanel({
       <span role="status" className="sr-only">
         {isProcessing
           ? 'Updating result'
-          : `${formatMeta(result.format).label} ready: ${shortBytes(result.size)}, ${percent(savedPercent)} ${grew ? 'bigger' : 'smaller'}`}
+          : `${formatMeta(result.format).label} ready: ${shortBytes(result.size)}, ${percentLabel(savedPercent)} ${grew ? 'bigger' : 'smaller'}`}
       </span>
     </div>
   )
