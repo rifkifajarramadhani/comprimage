@@ -12,6 +12,7 @@ import Sparkles from 'lucide-react/icons/sparkles'
 import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
+import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
 import { useDesign } from '#/hooks/use-design.ts'
 import { useImageStore } from '#/stores/image-store.ts'
 import { createSeoHead, SITE_JSON_LD } from '#/lib/seo.ts'
@@ -37,6 +38,9 @@ export const Route = createFileRoute('/')({
     }
   },
 })
+
+// Measured in this app with its default settings, not an estimate.
+const EXAMPLE = { original: 1_322_350, output: 245_555 }
 
 const TOOLS = [
   {
@@ -191,6 +195,12 @@ function Home() {
                 </Link>
               ))}
             </div>
+            <figure className="bg-surface mt-4 hidden blocks:lg:block">
+              <SizeBlocks original={EXAMPLE.original} output={EXAMPLE.output} />
+              <figcaption className="text-muted-foreground px-5 pb-5 text-sm">
+                One real 3000 × 2000 JPG, saved here as WebP.
+              </figcaption>
+            </figure>
           </nav>
         </section>
       </Container>
