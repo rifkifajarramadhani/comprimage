@@ -4,6 +4,7 @@ import Loader2 from 'lucide-react/icons/loader-circle'
 import TriangleAlert from 'lucide-react/icons/triangle-alert'
 import X from 'lucide-react/icons/x'
 import type { QueueItem } from '#/hooks/use-image-queue.ts'
+import { useListMotion } from '#/hooks/use-list-motion.ts'
 import { withExtension } from '#/lib/convert.ts'
 import { downloadBlob } from '#/lib/download.ts'
 import { formatBytes } from '#/lib/format.ts'
@@ -13,7 +14,7 @@ function Status({ item }: { item: QueueItem }) {
   if (item.status === 'done') {
     return (
       <span className="text-success inline-flex items-center gap-2 text-xs font-medium">
-        <CheckCircle2 className="size-4" aria-hidden /> Done
+        <CheckCircle2 className="motion-pop size-4" aria-hidden /> Done
       </span>
     )
   }
@@ -23,7 +24,7 @@ function Status({ item }: { item: QueueItem }) {
         className="text-danger inline-flex items-center gap-2 text-xs font-medium"
         title={item.error}
       >
-        <TriangleAlert className="size-4" aria-hidden /> Error
+        <TriangleAlert className="motion-pop size-4" aria-hidden /> Error
       </span>
     )
   }
@@ -42,6 +43,10 @@ export function BatchList({
   items: Array<QueueItem>
   onRemove: (id: string) => void
 }) {
+  const { ref, leave } = useListMotion<HTMLUListElement>(
+    items.map((item) => item.source.id),
+  )
+
   return (
     <div
       data-slot="batch-list"
@@ -57,7 +62,7 @@ export function BatchList({
         <span>Status</span>
         <span className="sr-only">Actions</span>
       </div>
-      <ul aria-label="Batch queue" className="divide-border divide-y">
+      <ul ref={ref} aria-label="Batch queue" className="divide-border divide-y">
         {items.map((item) => (
           <li
             key={item.source.id}
@@ -112,7 +117,9 @@ export function BatchList({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                onClick={() => onRemove(item.source.id)}
+                onClick={() =>
+                  leave(item.source.id, () => onRemove(item.source.id))
+                }
                 aria-label={`Remove ${item.source.file.name}`}
               >
                 <X aria-hidden />

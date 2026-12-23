@@ -53,6 +53,40 @@
   }
 }
 
+/* --- Batch ---------------------------------------------------------------- */
+
+/* A mark that has just been earned: finished, or failed. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-pop {
+    animation: motion-pop var(--motion-deliberate) var(--motion-ease);
+  }
+}
+
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* How much of the queue is finished, drawn along the top of its status line. */
+.batch-progress {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 3px;
+  background: var(--brand);
+  transform-origin: left;
+  opacity: 0;
+  transition:
+    transform var(--motion-layout) var(--motion-ease),
+    opacity var(--motion-deliberate) var(--motion-layout);
+
+  &[data-active='true'] {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
 /* --- View transitions ---------------------------------------------------- */
 
 /* The header is a separate layer, so it stays still while the page changes. */

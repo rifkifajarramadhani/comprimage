@@ -307,8 +307,16 @@ function BatchPage() {
               <div
                 role="status"
                 data-slot="batch-status"
-                className="border-border mt-0 flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b px-4 py-3 text-xs"
+                className="border-border relative mt-0 flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b px-4 py-3 text-xs"
               >
+                <span
+                  className="batch-progress"
+                  data-active={isProcessing}
+                  style={{
+                    transform: `scaleX(${(doneCount + errorCount) / items.length})`,
+                  }}
+                  aria-hidden
+                />
                 <span className="text-foreground mono">
                   {items.length} files ·{' '}
                   {formatBytes(
