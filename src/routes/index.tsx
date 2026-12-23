@@ -6,6 +6,7 @@ import Eye from 'lucide-react/icons/eye'
 import FileDown from 'lucide-react/icons/file-down'
 import FolderOpen from 'lucide-react/icons/folder-open'
 import ImageIcon from 'lucide-react/icons/image'
+import ImageUpscale from 'lucide-react/icons/image-upscale'
 import Maximize2 from 'lucide-react/icons/maximize-2'
 import Repeat2 from 'lucide-react/icons/repeat-2'
 import Sparkles from 'lucide-react/icons/sparkles'
@@ -24,7 +25,7 @@ export const Route = createFileRoute('/')({
       path: '/',
       title: 'Image Compressor, Resizer & Converter | Comprimage',
       description:
-        'Compress, resize, and convert JPG, PNG, WebP, AVIF, and JPEG XL images privately in your browser. No uploads, with fast local processing.',
+        'Compress, resize, upscale, and convert JPG, PNG, WebP, AVIF, and JPEG XL images privately in your browser. No uploads, with fast local processing.',
     })
 
     return {
@@ -48,6 +49,12 @@ const TOOLS = [
     icon: Maximize2,
     title: 'Resize',
     body: 'Change dimensions and resolution',
+  },
+  {
+    to: '/upscale',
+    icon: ImageUpscale,
+    title: 'Upscale',
+    body: 'Enlarge up to 4× without AI',
   },
   {
     to: '/compress',
@@ -93,6 +100,12 @@ const OVERVIEW = [
     title: 'Resize images while keeping them sharp',
     body: 'Set a width, height, longest edge, or percentage, with aspect ratio locked so nothing stretches. Large reductions run through progressive halving rather than one destructive jump, which is what keeps edges and fine texture from turning to mush.',
     cta: 'Resize an image',
+  },
+  {
+    to: '/upscale',
+    title: 'Upscale photos and pixel art without AI',
+    body: 'Enlarge an image 2×, 3×, or 4× from the original file. Photos go through a Lanczos filter and pixel art through hqx, so edges stay clean and nothing is invented along the way.',
+    cta: 'Upscale an image',
   },
   {
     to: '/convert',
@@ -270,7 +283,7 @@ function Home() {
           there is no upload wait, no queue, no account, and nothing left behind
           to delete afterwards.
         </p>
-        <div className="mt-8 grid max-w-4xl gap-8 sm:grid-cols-2 blocks:max-w-none blocks:xl:grid-cols-4">
+        <div className="mt-8 grid max-w-4xl gap-8 sm:grid-cols-2 blocks:max-w-none blocks:xl:grid-cols-5">
           {OVERVIEW.map(({ to, title, body, cta }) => (
             <article key={to}>
               <h3 className="text-foreground font-semibold">{title}</h3>

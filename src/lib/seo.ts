@@ -162,6 +162,7 @@ export const SITE_JSON_LD = {
       screenshot: `${SITE_URL}${SOCIAL_IMAGE_PATH}`,
       featureList: [
         'Resize images while preserving aspect ratio',
+        'Upscale photos and pixel art without AI',
         'Compress images with MozJPEG, WebP, AVIF, OxiPNG, and JPEG XL',
         'Convert between JPG, PNG, WebP, AVIF, and JPEG XL',
         'Batch process multiple images and download them as a ZIP',

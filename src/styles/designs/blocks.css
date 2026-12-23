@@ -248,6 +248,13 @@
     font-weight: 500;
   }
 
+  /* The full menu appears at 1024px, where it only fits with less padding. */
+  @media (max-width: 1151px) {
+    [data-slot='nav-link'] {
+      padding-inline: 0.75rem;
+    }
+  }
+
   [data-slot='nav-link']::after {
     display: none;
   }
