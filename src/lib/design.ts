@@ -13,6 +13,11 @@ export const DESIGNS = [
     /** theme-color meta content per register (matches the design's canvas). */
     themeColor: { light: '#fdfcfc', dark: '#171514' },
   },
+  {
+    id: 'blocks',
+    label: 'Blocks',
+    themeColor: { light: '#0b3c5d', dark: '#0b3c5d' },
+  },
 ] as const
 
 export type DesignId = (typeof DESIGNS)[number]['id']

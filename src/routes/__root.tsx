@@ -81,6 +81,7 @@ function NotFoundPage() {
         </p>
         <Link
           to="/"
+          data-slot="cta"
           className="border-primary text-brand hover:bg-brand-soft mt-8 inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold"
         >
           <ArrowLeft className="size-4" aria-hidden />

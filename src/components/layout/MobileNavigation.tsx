@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import Menu from 'lucide-react/icons/menu'
 import { PRIMARY_NAV, SECONDARY_NAV } from './navigation.ts'
+import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { Button } from '#/components/ui/button.tsx'
 
 export default function MobileNavigation({
@@ -39,7 +40,7 @@ export default function MobileNavigation({
         >
           <DropdownMenu.Group>
             <DropdownMenu.Label className="terminal-label px-3 py-2">
-              [ tools ]
+              <BracketLabel>tools</BracketLabel>
             </DropdownMenu.Label>
             {PRIMARY_NAV.map(({ to, label, icon: Icon }) => (
               <DropdownMenu.Item key={to} asChild>

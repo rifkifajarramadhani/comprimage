@@ -1,0 +1,390 @@
+/* Blocks: file size drawn as countable squares. Flat colour, square corners, one
+   geometric sans. See the "Blocks design" section of DESIGN.md. */
+@import '@fontsource-variable/jost';
+
+[data-design='blocks'] {
+  color-scheme: light;
+
+  --canvas: #dbe7ec;
+  --surface: #ffffff;
+  --surface-raised: #edf3f5;
+  --surface-subtle: #ffffff;
+  --ink: #102330;
+  --body: #2b4252;
+  --muted-ink: #3e5564;
+  --quiet-ink: #56707f;
+  --line: rgb(11 60 93 / 18%);
+  --line-strong: #5c7686;
+  --brand: #146a46;
+  --brand-hover: #0f5638;
+  --brand-soft: #cfe6da;
+  --brand-ink: #0d4a30;
+  --success: #146a46;
+  --success-soft: #cfe6da;
+  --warning: #7a5200;
+  --warning-soft: #fbe6b5;
+  --danger: #a93220;
+  --danger-soft: #f7dcd5;
+  --info: #0b3c5d;
+  --focus: #0b3c5d;
+  --header-bg: #0b3c5d;
+  --overlay-shadow: 0 12px 28px rgb(11 60 93 / 22%);
+  --control-shadow: none;
+  --primary-foreground: #ffffff;
+  --destructive-foreground: #ffffff;
+
+  /* Colours with a fixed job in this design. */
+  --blocks-navy: #0b3c5d;
+  --blocks-signal: #f2b632;
+  --blocks-signal-ink: #102330;
+  --blocks-kept: #1c7c54;
+  --blocks-gone: #f0c2b7;
+  --blocks-added: #d8432b;
+  --blocks-well: #c6d7de;
+
+  --design-font-sans:
+    'Jost Variable', Jost, 'Century Gothic', 'Avenir Next', sans-serif;
+  --design-font-mono: var(--design-font-sans);
+
+  --radius: 0;
+  --design-radius-sm: 0;
+  --design-radius-md: 0;
+  --design-radius-lg: 0;
+  --design-radius-xl: 0;
+
+  /* Jost has a small x-height, so the shared size steps run larger. */
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.125rem;
+}
+
+.dark[data-design='blocks'] {
+  color-scheme: dark;
+
+  --canvas: #0d1c27;
+  --surface: #162c3b;
+  --surface-raised: #213d4f;
+  --surface-subtle: #162c3b;
+  --ink: #eef5f8;
+  --body: #cbdae2;
+  --muted-ink: #a9bfcb;
+  --quiet-ink: #86a0ae;
+  --line: rgb(203 226 238 / 18%);
+  --line-strong: #7f9aa9;
+  --brand: #74d3a6;
+  --brand-hover: #93e2bc;
+  --brand-soft: #1d4a39;
+  --brand-ink: #c4f2db;
+  --success: #74d3a6;
+  --success-soft: #1d4a39;
+  --warning: #f2c55f;
+  --warning-soft: #453615;
+  --danger: #ff9f8c;
+  --danger-soft: #4c2620;
+  --info: #9cc9e4;
+  --focus: #f2b632;
+  --overlay-shadow: 0 14px 32px rgb(0 0 0 / 45%);
+  --primary-foreground: #08251a;
+  --destructive-foreground: #2b0d07;
+
+  --blocks-kept: #45b083;
+  --blocks-gone: #5e332b;
+  --blocks-added: #f0705a;
+  --blocks-well: #08131b;
+}
+
+[data-design='blocks'] {
+  body {
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+    accent-color: var(--brand);
+    caret-color: var(--brand);
+  }
+
+  ::selection {
+    background: var(--blocks-signal);
+    color: var(--blocks-signal-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* --- Headings ---------------------------------------------------------- */
+
+  /* Terminal shows a decorative command and keeps the real heading for screen
+     readers. Here the real heading is the one on screen. */
+  .command-title > .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .command-title > [aria-hidden] {
+    display: none;
+  }
+
+  .command-title,
+  .page-title {
+    max-width: 22ch;
+    font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .command-title::first-letter,
+  .terminal-label::first-letter {
+    text-transform: uppercase;
+  }
+
+  h2.text-xl {
+    max-width: 28ch;
+    font-size: clamp(1.625rem, 2.4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .page-description {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  /* Labels that are headings read as headings; labels that only sit above one
+     (rendered as <p>) are dropped. */
+  .terminal-label {
+    color: var(--ink);
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+
+  p.terminal-label,
+  .label-bracket {
+    display: none;
+  }
+
+  /* --- Header ------------------------------------------------------------ */
+
+  [data-slot='site-header'] {
+    --foreground: #ffffff;
+    --muted-foreground: #dbe7ec;
+    --border: rgb(255 255 255 / 28%);
+    --secondary: rgb(255 255 255 / 14%);
+    --focus: var(--blocks-signal);
+
+    height: 4rem;
+    border-bottom: 0;
+    color: #ffffff;
+    backdrop-filter: none;
+
+    > div {
+      height: 4rem;
+    }
+  }
+
+  [data-slot='wordmark'] {
+    gap: 0.75rem;
+    font-size: clamp(1.1875rem, 5vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Leave room for the theme switch and menu on small phones. */
+  @media (max-width: 420px) {
+    [data-slot='wordmark'] {
+      gap: 0.5rem;
+    }
+
+    [data-slot='site-header'] > div {
+      gap: 0.5rem;
+      padding-inline: 0.875rem;
+    }
+
+    [data-slot='site-header'] .theme-switch [data-pref] {
+      width: 2.5rem;
+    }
+  }
+
+  [data-slot='wordmark'] .wordmark-name {
+    display: inline-block;
+  }
+
+  [data-slot='wordmark'] .wordmark-name::first-letter {
+    text-transform: uppercase;
+  }
+
+  [data-slot='nav-link'] {
+    height: 3.125rem;
+    margin-top: 0.875rem;
+    padding: 0 1.25rem 0.125rem;
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  [data-slot='nav-link']::after {
+    display: none;
+  }
+
+  [data-slot='nav-link']:hover {
+    background: rgb(255 255 255 / 14%);
+  }
+
+  [data-slot='nav-link']:focus-visible {
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+
+  [data-slot='nav-link'][aria-current='page'] {
+    background: var(--canvas);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .theme-switch {
+    border-color: rgb(255 255 255 / 28%);
+  }
+
+  .theme-switch [data-pref] {
+    color: #dbe7ec;
+  }
+
+  .theme-switch [data-pref]:hover {
+    background: rgb(255 255 255 / 14%);
+    color: #ffffff;
+  }
+
+  .theme-switch [data-pref]::after {
+    background: var(--blocks-signal);
+  }
+
+  /* The shared rule marks the active segment with --brand; on navy it is white. */
+  .theme-switch {
+    --brand: #ffffff;
+  }
+
+  /* --- Controls ---------------------------------------------------------- */
+
+  [data-slot='button'][data-variant='default'],
+  [data-slot='cta'] {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--primary-foreground);
+  }
+
+  [data-slot='button'][data-variant='default']:hover,
+  [data-slot='cta']:hover {
+    border-color: var(--brand-hover);
+    background: var(--brand-hover);
+    color: var(--primary-foreground);
+  }
+
+  [data-slot='slider-track'] {
+    height: 0.5rem;
+    background: var(--blocks-well);
+  }
+
+  [data-slot='slider-thumb'] {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-width: 2px;
+    background: var(--surface);
+  }
+
+  [data-slot='switch'][data-state='unchecked'] [data-slot='switch-thumb'] {
+    background: var(--line-strong);
+  }
+
+  /* --- Drop area --------------------------------------------------------- */
+
+  /* Yellow in both registers, so its text colours are fixed too. */
+  [data-slot='dropzone'][data-compact='false'] {
+    --foreground: var(--blocks-signal-ink);
+    --muted-foreground: #3b3215;
+    --success: var(--blocks-signal-ink);
+    --brand: #0b3c5d;
+    --brand-hover: #082c45;
+    --primary-foreground: #ffffff;
+
+    min-height: 19rem;
+    border: 2px dashed #6b4c00;
+    background: var(--blocks-signal);
+    color: var(--blocks-signal-ink);
+  }
+
+  [data-slot='dropzone'][data-compact='false']:hover,
+  [data-slot='dropzone'][data-compact='false'][data-active='true'] {
+    border-color: var(--blocks-signal-ink);
+    border-style: solid;
+    background: #f8c755;
+  }
+
+  [data-slot='dropzone'][data-compact='false']:focus-visible {
+    outline-color: #0b3c5d;
+  }
+
+  &.dark [data-slot='dropzone'][data-compact='false']:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  [data-slot='dropzone'] .dropzone-icon {
+    border-color: transparent;
+    color: var(--foreground);
+  }
+
+  [data-slot='dropzone'] .dropzone-icon svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  [data-slot='dropzone'][data-compact='false'] .dropzone-title {
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+
+  /* --- Page sections ----------------------------------------------------- */
+
+  [data-slot='tool-intro'] {
+    margin-bottom: 1.5rem;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  [data-slot='tool-intro'] .page-description {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  [data-slot='tool-list'] a {
+    margin-bottom: 0.5rem;
+    background: var(--surface);
+    padding-inline: 1.25rem;
+  }
+
+  [data-slot='tool-list'] a:hover {
+    background: var(--surface-raised);
+  }
+
+  [data-slot='tool-list'],
+  [data-slot='tool-list'] > * {
+    border: 0;
+  }
+
+  [data-slot='tool-list'] a > span:first-child {
+    border-color: transparent;
+    background: var(--blocks-navy);
+    color: #ffffff;
+  }
+
+  [data-slot='page-band'] {
+    border: 0;
+    background: var(--surface);
+  }
+}

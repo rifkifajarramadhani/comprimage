@@ -17,6 +17,7 @@ function NavLink({
   return (
     <Link
       to={item.to}
+      data-slot="nav-link"
       className="text-muted-foreground hover:text-foreground relative flex h-14 items-center px-3 text-sm font-medium outline-none transition-colors after:absolute after:right-3 after:bottom-0 after:left-3 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
       activeProps={{
         className:
@@ -55,14 +56,32 @@ export function SiteHeader() {
   )
 
   return (
-    <header className="border-border bg-[var(--header-bg)] sticky top-0 z-20 h-14 border-b backdrop-blur-sm">
+    <header
+      data-slot="site-header"
+      className="border-border bg-[var(--header-bg)] sticky top-0 z-20 h-14 border-b backdrop-blur-sm"
+    >
       <Container className="flex h-14 items-center gap-5">
         <Link
           to="/"
+          data-slot="wordmark"
           className="text-foreground flex shrink-0 items-center rounded-sm text-base font-bold tracking-[-0.04em] outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
           activeOptions={{ exact: true }}
         >
-          [comprimage]
+          <span
+            className="hidden grid-cols-[repeat(2,0.75rem)] gap-[3px] blocks:grid"
+            aria-hidden
+          >
+            {[0, 1, 2, 3].map((square) => (
+              <span
+                key={square}
+                className="size-3 bg-white/35 last:bg-[var(--blocks-signal)]"
+              />
+            ))}
+          </span>
+          <span className="wordmark-name">
+            <span className="label-bracket">[</span>comprimage
+            <span className="label-bracket">]</span>
+          </span>
         </Link>
 
         <nav

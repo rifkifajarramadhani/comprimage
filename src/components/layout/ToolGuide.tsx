@@ -1,3 +1,4 @@
+import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import type { FaqEntry } from '#/lib/seo.ts'
 
 export interface GuideStep {
@@ -29,7 +30,7 @@ export function ToolGuide({
   faq: Array<FaqEntry>
 }) {
   return (
-    <div className="border-border mt-14 flex flex-col gap-12 border-t pt-10">
+    <div className="border-border mt-14 flex flex-col gap-12 border-t pt-10 blocks:xl:grid blocks:xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] blocks:xl:gap-x-16">
       <section>
         <p className="terminal-label">[ how it works ]</p>
         <h2 className="text-foreground mt-4 text-xl font-bold tracking-[-0.03em]">
@@ -58,7 +59,9 @@ export function ToolGuide({
 
       {notes && notes.length > 0 && (
         <section>
-          <p className="terminal-label">[ {notesLabel} ]</p>
+          <h2 className="terminal-label">
+            <BracketLabel>{notesLabel}</BracketLabel>
+          </h2>
           <div className="mt-6 grid max-w-4xl gap-7 sm:grid-cols-2">
             {notes.map((note) => (
               <article key={note.title}>
@@ -72,8 +75,10 @@ export function ToolGuide({
         </section>
       )}
 
-      <section className="surface-subtle max-w-4xl p-5 sm:p-6">
-        <p className="terminal-label">[ common questions ]</p>
+      <section className="surface-subtle max-w-4xl p-5 sm:p-6 blocks:h-fit blocks:border-0 blocks:xl:col-start-2 blocks:xl:row-span-2 blocks:xl:row-start-1">
+        <h2 className="terminal-label">
+          <BracketLabel>common questions</BracketLabel>
+        </h2>
         <dl className="mt-5 flex flex-col gap-5">
           {faq.map(({ question, answer }) => (
             <div key={question}>

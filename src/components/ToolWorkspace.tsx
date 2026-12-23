@@ -39,7 +39,10 @@ export function ToolWorkspace({
 
   return (
     <Container className="py-7 sm:py-9">
-      <header className="border-border mb-6 flex flex-col gap-4 border-b pb-6 lg:flex-row lg:items-center lg:gap-10">
+      <header
+        data-slot="tool-intro"
+        className="border-border mb-6 flex flex-col gap-4 border-b pb-6 lg:flex-row lg:items-center lg:gap-10"
+      >
         {/* The command line is decoration; the sr-only title is the heading's
             real text content, for both screen readers and crawlers. */}
         <h1 className="command-title shrink-0">
@@ -56,7 +59,7 @@ export function ToolWorkspace({
       </header>
 
       {!source ? (
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-4xl blocks:max-w-none">
           <Dropzone onImage={setSource} />
         </div>
       ) : (

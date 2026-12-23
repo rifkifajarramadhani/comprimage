@@ -7,6 +7,7 @@ import LockKeyhole from 'lucide-react/icons/lock-keyhole'
 import ScanSearch from 'lucide-react/icons/scan-search'
 import ShieldCheck from 'lucide-react/icons/shield-check'
 import { Container } from '#/components/layout/Container.tsx'
+import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { PageIntro } from '#/components/layout/PageIntro.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
 
@@ -77,6 +78,7 @@ function AboutPage() {
           </div>
           <Link
             to="/compress"
+            data-slot="cta"
             className="border-primary text-brand hover:bg-brand-soft mt-7 inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold"
           >
             Try it on an image
@@ -86,7 +88,9 @@ function AboutPage() {
 
         <div className="flex flex-col gap-12">
           <section>
-            <h2 className="terminal-label">[ a three-step local pipeline ]</h2>
+            <h2 className="terminal-label">
+              <BracketLabel>a three-step local pipeline</BracketLabel>
+            </h2>
             <p className="text-body-text mt-3 max-w-2xl leading-7">
               The order matters: decode faithfully, resize without a destructive
               jump, then encode for the chosen destination.
@@ -114,7 +118,9 @@ function AboutPage() {
           </section>
 
           <section>
-            <h2 className="terminal-label">[ why the result holds up ]</h2>
+            <h2 className="terminal-label">
+              <BracketLabel>why the result holds up</BracketLabel>
+            </h2>
             <div className="mt-6 grid gap-7 sm:grid-cols-2">
               {DETAILS.map(({ icon: Icon, title, body }, index) => (
                 <article

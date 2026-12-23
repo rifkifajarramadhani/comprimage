@@ -9,6 +9,7 @@ import ImageIcon from 'lucide-react/icons/image'
 import Maximize2 from 'lucide-react/icons/maximize-2'
 import Repeat2 from 'lucide-react/icons/repeat-2'
 import Sparkles from 'lucide-react/icons/sparkles'
+import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { useImageStore } from '#/stores/image-store.ts'
@@ -121,7 +122,7 @@ function Home() {
             <p className="terminal-label">[ image optimization, locally ]</p>
             {/* The command line is decoration; the sr-only title is the
                 heading's real text content, for screen readers and crawlers. */}
-            <h1 className="command-title mt-5">
+            <h1 className="command-title mt-5 blocks:mt-0">
               <span className="sr-only">
                 Compress, resize, and convert images in your browser
               </span>
@@ -156,10 +157,13 @@ function Home() {
 
           <nav
             aria-label="Choose an image tool"
-            className="border-border lg:border-l lg:pl-8"
+            className="border-border lg:border-l lg:pl-8 blocks:border-0 blocks:pl-0"
           >
             <p className="terminal-label mb-6">[ tools ]</p>
-            <div className="border-border divide-border divide-y border-y">
+            <div
+              data-slot="tool-list"
+              className="border-border divide-border divide-y border-y"
+            >
               {TOOLS.map((tool) => (
                 <Link
                   key={tool.to}
@@ -188,10 +192,12 @@ function Home() {
         </section>
       </Container>
 
-      <div className="border-border border-y">
+      <div data-slot="page-band" className="border-border border-y">
         <Container className="grid gap-10 py-10 lg:grid-cols-2 lg:gap-0">
           <section className="lg:border-border lg:border-r lg:pr-10">
-            <h2 className="terminal-label">[ built for visible quality ]</h2>
+            <h2 className="terminal-label">
+              <BracketLabel>built for visible quality</BracketLabel>
+            </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-3">
               {QUALITY_POINTS.map(({ icon: Icon, title, body }) => (
                 <article key={title} className="flex flex-col gap-3">
@@ -208,7 +214,9 @@ function Home() {
           </section>
 
           <section className="lg:pl-10">
-            <h2 className="terminal-label">[ private by design ]</h2>
+            <h2 className="terminal-label">
+              <BracketLabel>private by design</BracketLabel>
+            </h2>
             <ol className="mt-6 grid gap-5 sm:grid-cols-4">
               {PRIVACY_STEPS.map(({ icon: Icon, title, body }, index) => (
                 <li key={title} className="relative flex gap-3 sm:flex-col">
@@ -249,7 +257,7 @@ function Home() {
           there is no upload wait, no queue, no account, and nothing left behind
           to delete afterwards.
         </p>
-        <div className="mt-8 grid max-w-4xl gap-8 sm:grid-cols-2">
+        <div className="mt-8 grid max-w-4xl gap-8 sm:grid-cols-2 blocks:max-w-none blocks:xl:grid-cols-4">
           {OVERVIEW.map(({ to, title, body, cta }) => (
             <article key={to}>
               <h3 className="text-foreground font-semibold">{title}</h3>

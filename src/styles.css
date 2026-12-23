@@ -2,8 +2,12 @@
 @plugin '@tailwindcss/typography';
 @import 'tw-animate-css';
 @import './styles/designs/terminal.css';
+@import './styles/designs/blocks.css';
 
 @custom-variant dark (&:is(.dark *));
+/* Markup that only one design shows. Prefer CSS to branching in React wherever
+   the markup is prerendered, so it is right on the first frame. */
+@custom-variant blocks (&:is([data-design='blocks'] *));
 
 /* Component-facing names for the palette the active design provides. */
 :root {

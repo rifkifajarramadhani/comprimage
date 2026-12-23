@@ -142,6 +142,9 @@ export function Dropzone({
           role: 'button',
           'aria-label': multiple ? 'Add images' : 'Choose image',
         })}
+        data-slot="dropzone"
+        data-compact={compact}
+        data-active={isDragActive}
         aria-busy={busy}
         aria-disabled={busy}
         className={cn(
@@ -157,12 +160,12 @@ export function Dropzone({
       >
         <input {...getInputProps()} aria-label="Upload image" />
         {!compact && (
-          <span className="terminal-label absolute top-4 left-4">
+          <span className="terminal-label absolute top-4 left-4 blocks:hidden">
             [ input ]
           </span>
         )}
         {!compact && (
-          <span className="border-border text-muted-foreground flex size-11 items-center justify-center rounded-sm border">
+          <span className="dropzone-icon border-border text-muted-foreground flex size-11 items-center justify-center rounded-sm border">
             {busy ? (
               <Loader2 className="size-6 animate-spin" aria-hidden />
             ) : (
@@ -186,7 +189,7 @@ export function Dropzone({
         ) : (
           <>
             <div className="flex flex-col items-center gap-2">
-              <p className="text-foreground text-sm font-semibold">
+              <p className="dropzone-title text-foreground text-sm font-semibold">
                 {busy
                   ? cancelled
                     ? 'Cancelling import…'
@@ -198,7 +201,10 @@ export function Dropzone({
                       : 'Drop an image here'}
               </p>
               {!isDragActive && (
-                <span className="border-primary text-brand group-hover:bg-brand-soft group-hover:text-brand-ink inline-flex h-10 items-center gap-2 rounded-sm border bg-background px-4 text-sm font-semibold transition-colors">
+                <span
+                  data-slot="cta"
+                  className="border-primary text-brand group-hover:bg-brand-soft group-hover:text-brand-ink inline-flex h-10 items-center gap-2 rounded-sm border bg-background px-4 text-sm font-semibold transition-colors"
+                >
                   <FolderOpen className="size-4" aria-hidden />
                   Browse files
                 </span>
