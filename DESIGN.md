@@ -1,5 +1,8 @@
 # Comprimage Design System
 
+Two designs ship: [`blocks`](#blocks-design), the default, and `terminal`, which
+every section before it describes.
+
 ## Direction
 
 Comprimage is a calm, precise image workbench expressed through an approachable
@@ -16,7 +19,7 @@ turning into terminal parody or a professional editor.
 
 ## Switchable designs
 
-This document describes the `terminal` design. A design is a complete look and
+Sections other than [Blocks design](#blocks-design) describe `terminal`. A design is a complete look and
 is independent of the light/dark theme; the active one is the `data-design`
 attribute on `<html>`. Each design owns one file in `src/styles/designs/`, scoped
 to that attribute, holding its palette for both registers, fonts, and radii.
@@ -122,3 +125,66 @@ Tracked uppercase is reserved for compact bracketed terminal labels.
 - External font requests, telemetry, or any resource that weakens the local-only
   privacy promise.
 - Arbitrary colors, radii, spacing, shadows, or z-index values outside tokens.
+
+## Blocks design
+
+File size drawn as countable squares, after Isotype pictorial statistics. It is
+for people who want one smaller file quickly, not for editing. The accessibility
+rules above apply to it unchanged. Everything lives in
+`src/styles/designs/blocks.css`.
+
+### Rules
+
+- One square is a round amount of data, always stated beside the grid. Never
+  draw squares as decoration or let them stand for anything but file size.
+- Green squares stay, pale brick squares leave, bright red squares were added.
+  The words beside the grid carry the same meaning without colour.
+- Yellow means the answer: the drop area before, the saving after. Do not use it
+  for anything else on a page, apart from the small active marks in the header.
+- Each output format keeps one colour everywhere (`--format-*`).
+- Flat colour, square corners, no gradients. Shadows only on overlays.
+- Common choices are visible as tiles (native radios). Fine controls go under
+  **More options**, never beside the common ones.
+
+### Colour
+
+| Role | Token | Light | Dark |
+| --- | --- | --- | --- |
+| Page | `--canvas` | `#dbe7ec` | `#0d1c27` |
+| Panel | `--surface` | `#ffffff` | `#162c3b` |
+| Text | `--ink` | `#102330` | `#eef5f8` |
+| Action | `--brand` | `#146a46` | `#74d3a6` |
+| Header | `--header-bg` | `#0b3c5d` | `#0b3c5d` |
+| Answer | `--blocks-signal` | `#f2b632` | `#f2b632` |
+| Kept | `--blocks-kept` | `#1c7c54` | `#45b083` |
+| Gone | `--blocks-gone` | `#f0c2b7` | `#5e332b` |
+| Added | `--blocks-added` | `#d8432b` | `#f0705a` |
+
+### Type
+
+Jost Variable, self-hosted, for everything. Its x-height is small, so the shared
+size steps run larger than in `terminal`: 15, 17, and 18px. Titles are 600 at
+34–52px; the saving figure is 600 at 64–96px. Numbers are tabular.
+
+### Layout
+
+- From 1024px, a loaded image fills one window: photo and squares on the left, a
+  344px column on the right with the saving, the choices, and Download at its
+  foot. If the choices do not fit, that panel scrolls; Download never moves.
+- Below 1024px the order is photo, saving, squares, choices, with Download pinned
+  to the bottom edge. The photo area takes the photo's own shape.
+- Batch follows the same order, with the file list in place of the photo.
+- Before an image is loaded, controls that would do nothing are not shown.
+
+### Motion
+
+One moment: when a result arrives, squares change colour from the far end toward
+what stays (260ms each, 7ms apart). Reduced motion shows the end state at once.
+"Updating…" waits 350ms so quick changes do not flash it.
+
+### Building for both designs
+
+- Prerendered markup must be the same in both designs and differ only through
+  CSS: the `blocks:` variant, `data-slot` hooks, and `BracketLabel`. Branching in
+  React there would flash the wrong design.
+- `useDesign()` may choose a different component only once an image is loaded.

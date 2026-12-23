@@ -26,7 +26,7 @@ export type DesignId = (typeof DESIGNS)[number]['id']
 export type DesignPreference = 'auto' | DesignId
 
 /** Design baked into the prerendered HTML; /site-config.js can override it. */
-export const DEFAULT_DESIGN: DesignId = 'terminal'
+export const DEFAULT_DESIGN: DesignId = 'blocks'
 
 /** localStorage key read by the no-FOUC inline script in __root.tsx. */
 export const DESIGN_STORAGE_KEY = 'comprimage-design'

@@ -116,8 +116,9 @@ TLS and routing are handled by the shared **Traefik** edge proxy (Let's Encrypt)
 ### Changing the site design
 
 The site can carry several visual designs and switch between them without a code
-change, build, or deploy. A visitor's own choice in **Settings → Design** wins;
-everyone else gets the site-wide default. To change that default, write this to
+change, build, or deploy. There are two: `blocks`, the default, and `terminal`, the
+original look. A visitor's own choice in **Settings → Design** wins; everyone else
+gets the site-wide default. To go back to the original look, write this to
 `site-config/site-config.js` beside `docker-compose.yml` on the server (or in the
 directory set by `SITE_CONFIG_DIR`):
 
@@ -126,7 +127,7 @@ window.__COMPRIMAGE_SITE__ = { design: 'terminal' }
 ```
 
 nginx reads the file per request, so the next page load uses it: no restart or
-reload. Delete the file to return to the default in the image. Design ids are
+reload. Delete the file, or set `'blocks'`, to return to the current default. Design ids are
 listed in `src/lib/design.ts`; an unknown id falls back to the build's default.
 The container must have been started once with the `runtime` volume from
 `docker-compose.yml`.
