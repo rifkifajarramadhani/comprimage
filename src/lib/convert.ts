@@ -77,6 +77,12 @@ export function isLossy(format: OutputFormat): boolean {
   return formatMeta(format).lossy
 }
 
+/** Human-readable label for a source MIME type, e.g. "image/jpeg" -> "JPG". */
+export function sourceFormatLabel(type: string): string {
+  const value = type.split('/')[1] ?? type
+  return value === 'jpeg' ? 'JPG' : value.toUpperCase()
+}
+
 // Strip ASCII control chars and Unicode bidi/isolate controls (Trojan Source /
 // filename spoofing), plus path separators and Windows-reserved characters.
 const CONTROL_AND_BIDI =

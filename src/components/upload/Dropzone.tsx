@@ -16,6 +16,10 @@ import type { BatchUsage, ImportRejection } from '#/lib/source.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { cn } from '#/lib/utils.ts'
 
+const DROPZONE_ACCEPT = Object.fromEntries(
+  ACCEPTED_TYPES.map((type) => [type, [] as Array<string>]),
+)
+
 export function Dropzone({
   onImage,
   onImages,
@@ -125,7 +129,7 @@ export function Dropzone({
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
-    accept: Object.fromEntries(ACCEPTED_TYPES.map((type) => [type, []])),
+    accept: DROPZONE_ACCEPT,
     maxSize: MAX_FILE_BYTES,
     multiple,
     disabled: busy,

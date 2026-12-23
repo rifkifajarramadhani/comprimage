@@ -75,6 +75,12 @@ describe('BeforeAfter', () => {
     expect(screen.getByText('110%')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Fit' }))
     expect(screen.getByText('100%')).toBeTruthy()
+
+    const viewport = screen.getByTestId('comparison-viewport')
+    const wheel = new WheelEvent('wheel', { deltaY: -100, cancelable: true })
+    fireEvent(viewport, wheel)
+    expect(wheel.defaultPrevented).toBe(true)
+    expect(screen.getByText('110%')).toBeTruthy()
   })
 
   it('announces processing when no result is available', () => {

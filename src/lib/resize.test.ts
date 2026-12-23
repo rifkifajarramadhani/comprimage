@@ -97,6 +97,23 @@ describe('computeDimensions', () => {
     expect(result.width).toBeGreaterThanOrEqual(1)
     expect(result.height).toBeGreaterThanOrEqual(1)
   })
+
+  it('guards against non-finite or non-positive target inputs', () => {
+    expect(
+      computeDimensions(source, opts({ mode: 'width', value: Number.NaN })),
+    ).toEqual({ width: 1, height: 1 })
+    expect(
+      computeDimensions(
+        source,
+        opts({
+          mode: 'width',
+          value: 800,
+          keepAspectRatio: false,
+          secondaryValue: Number.POSITIVE_INFINITY,
+        }),
+      ),
+    ).toEqual({ width: 800, height: 3000 })
+  })
 })
 
 describe('resizeSteps', () => {

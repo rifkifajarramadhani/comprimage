@@ -1,6 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 import RotateCcw from 'lucide-react/icons/rotate-ccw'
-import { maxConcurrency } from '#/lib/settings.ts'
+import {
+  DEFAULT_SETTINGS,
+  FALLBACK_CONCURRENCY,
+  maxConcurrency,
+} from '#/lib/settings.ts'
 import { DESIGNS } from '#/lib/design.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { Container } from '#/components/layout/Container.tsx'
@@ -58,19 +63,33 @@ function SettingRow({
 }
 
 function SettingsPage() {
-  const design = useSettingsStore((s) => s.design)
+  const storedDesign = useSettingsStore((s) => s.design)
   const setDesign = useSettingsStore((s) => s.setDesign)
-  const concurrency = useSettingsStore((s) => s.concurrency)
+  const storedConcurrency = useSettingsStore((s) => s.concurrency)
   const setConcurrency = useSettingsStore((s) => s.setConcurrency)
-  const defaultFormat = useSettingsStore((s) => s.defaultFormat)
+  const storedFormat = useSettingsStore((s) => s.defaultFormat)
   const setDefaultFormat = useSettingsStore((s) => s.setDefaultFormat)
-  const defaultQuality = useSettingsStore((s) => s.defaultQuality)
+  const storedQuality = useSettingsStore((s) => s.defaultQuality)
   const setDefaultQuality = useSettingsStore((s) => s.setDefaultQuality)
-  const preventUpscale = useSettingsStore((s) => s.preventUpscale)
+  const storedPreventUpscale = useSettingsStore((s) => s.preventUpscale)
   const setPreventUpscale = useSettingsStore((s) => s.setPreventUpscale)
   const reset = useSettingsStore((s) => s.reset)
 
-  const maxWorkers = maxConcurrency()
+  // Defer hardware concurrency and persisted localStorage values until after
+  // hydration so the initial client render matches prerendered HTML cleanly.
+  const [hydrated, setHydrated] = useState(false)
+  useEffect(() => setHydrated(true), [])
+
+  const design = hydrated ? storedDesign : DEFAULT_SETTINGS.design
+  const maxWorkers = hydrated ? maxConcurrency() : FALLBACK_CONCURRENCY
+  const concurrency = hydrated ? storedConcurrency : FALLBACK_CONCURRENCY
+  const defaultFormat = hydrated ? storedFormat : DEFAULT_SETTINGS.defaultFormat
+  const defaultQuality = hydrated
+    ? storedQuality
+    : DEFAULT_SETTINGS.defaultQuality
+  const preventUpscale = hydrated
+    ? storedPreventUpscale
+    : DEFAULT_SETTINGS.preventUpscale
 
   return (
     <Container className="py-7 sm:py-9">

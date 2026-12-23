@@ -5,6 +5,7 @@ import type { ProcessOptions } from '#/lib/process.ts'
 import { useDesign } from '#/hooks/use-design.ts'
 import { useImageProcessor } from '#/hooks/use-image-processor.ts'
 import { useImageStore } from '#/stores/image-store.ts'
+import { sourceFormatLabel } from '#/lib/convert.ts'
 import { formatBytes } from '#/lib/format.ts'
 import { transitionView } from '#/lib/view-transition.ts'
 import { BlocksWorkspace } from '#/components/BlocksWorkspace.tsx'
@@ -16,11 +17,6 @@ import { Stats } from '#/components/statistics/Stats.tsx'
 import { DownloadButton } from '#/components/common/DownloadButton.tsx'
 import { PrivacyNote } from '#/components/common/PrivacyNote.tsx'
 import { Button } from '#/components/ui/button.tsx'
-
-function sourceFormat(type: string): string {
-  const value = type.split('/')[1] ?? type
-  return value === 'jpeg' ? 'JPG' : value.toUpperCase()
-}
 
 export function ToolWorkspace({
   title,
@@ -101,8 +97,8 @@ export function ToolWorkspace({
                   {source.file.name}
                 </p>
                 <p className="text-muted-foreground mono mt-1 text-[0.7rem] leading-5">
-                  {source.width} × {source.height} · {sourceFormat(source.type)}{' '}
-                  · {formatBytes(source.size)}
+                  {source.width} × {source.height} ·{' '}
+                  {sourceFormatLabel(source.type)} · {formatBytes(source.size)}
                 </p>
               </div>
             </div>

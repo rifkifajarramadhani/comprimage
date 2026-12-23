@@ -35,15 +35,19 @@ export interface AppSettings {
 /** Hard ceiling on the worker pool regardless of the machine's core count. */
 export const MAX_CONCURRENCY = 8
 
+/** Deterministic fallback worker count used during SSR and before hydration. */
+export const FALLBACK_CONCURRENCY = 4
+
 /**
  * The device's suggested worker count: hardware concurrency clamped to
- * [1, MAX_CONCURRENCY]. Falls back to 4 when the API is unavailable (SSR/old).
+ * [1, MAX_CONCURRENCY]. Falls back to {@link FALLBACK_CONCURRENCY} when the API
+ * is unavailable (SSR/old).
  */
 export function maxConcurrency(): number {
   const cores =
     typeof navigator !== 'undefined' && navigator.hardwareConcurrency
       ? navigator.hardwareConcurrency
-      : 4
+      : FALLBACK_CONCURRENCY
   return clampConcurrency(cores, MAX_CONCURRENCY)
 }
 

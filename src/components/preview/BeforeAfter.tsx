@@ -1,19 +1,18 @@
 import type { CSSProperties } from 'react'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Info from 'lucide-react/icons/info'
 import Loader2 from 'lucide-react/icons/loader-circle'
 import Minus from 'lucide-react/icons/minus'
 import MoveHorizontal from 'lucide-react/icons/move-horizontal'
 import Plus from 'lucide-react/icons/plus'
 import type { ProcessResult, SourceImage } from '#/types/image.ts'
-import { formatMeta } from '#/lib/convert.ts'
+import { formatMeta, sourceFormatLabel } from '#/lib/convert.ts'
 import { formatBytes } from '#/lib/format.ts'
 import { Button } from '#/components/ui/button.tsx'
 
-function sourceFormat(type: string): string {
-  const value = type.split('/')[1] ?? type
-  return value === 'jpeg' ? 'JPG' : value.toUpperCase()
-}
+const MIN_ZOOM = 0.5
+const MAX_ZOOM = 2.5
+const ZOOM_STEP = 0.1
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
@@ -41,8 +40,24 @@ export function BeforeAfter({
     setSplit(clamp(((clientX - bounds.left) / bounds.width) * 100, 0, 100))
   }, [])
 
-  const zoomBy = (delta: number) =>
-    setZoom((current) => clamp(current + delta, 0.5, 2.5))
+  const zoomBy = useCallback(
+    (delta: number) =>
+      setZoom((current) => clamp(current + delta, MIN_ZOOM, MAX_ZOOM)),
+    [],
+  )
+
+  // Attach a non-passive wheel listener directly so preventDefault() stops the
+  // page from scrolling while zooming without triggering passive-listener warnings.
+  useEffect(() => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      zoomBy(event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP)
+    }
+    viewport.addEventListener('wheel', onWheel, { passive: false })
+    return () => viewport.removeEventListener('wheel', onWheel)
+  }, [zoomBy])
 
   return (
     <section
@@ -62,7 +77,7 @@ export function BeforeAfter({
             <span className="caption-dimensions">
               {source.width} × {source.height} ·{' '}
             </span>
-            {sourceFormat(source.type)} · {formatBytes(source.size)}
+            {sourceFormatLabel(source.type)} · {formatBytes(source.size)}
           </span>
         </div>
         <div className="flex min-h-12 items-center justify-between gap-3 px-4">
@@ -91,10 +106,6 @@ export function BeforeAfter({
         data-reveal={result !== null && !touched}
         style={{ '--split': `${split}%` } as CSSProperties}
         className="bg-surface relative min-h-[360px] touch-none overflow-hidden sm:min-h-[520px]"
-        onWheel={(event) => {
-          event.preventDefault()
-          zoomBy(event.deltaY < 0 ? 0.1 : -0.1)
-        }}
       >
         <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-3">
           <img
@@ -193,7 +204,7 @@ export function BeforeAfter({
             variant="outline"
             size="icon-sm"
             className="rounded-r-none"
-            onClick={() => zoomBy(-0.1)}
+            onClick={() => zoomBy(-ZOOM_STEP)}
             aria-label="Zoom out"
           >
             <Minus aria-hidden />
@@ -208,7 +219,7 @@ export function BeforeAfter({
             variant="outline"
             size="icon-sm"
             className="rounded-l-none"
-            onClick={() => zoomBy(0.1)}
+            onClick={() => zoomBy(ZOOM_STEP)}
             aria-label="Zoom in"
           >
             <Plus aria-hidden />

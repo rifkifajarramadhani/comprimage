@@ -16,38 +16,44 @@ export function computeDimensions(
   source: Dimensions,
   opts: ResizeOptions,
 ): Dimensions {
-  const { width: sw, height: sh } = source
+  const sw =
+    Number.isFinite(source.width) && source.width > 0 ? source.width : 1
+  const sh =
+    Number.isFinite(source.height) && source.height > 0 ? source.height : 1
   const aspect = sw / sh
+  const value = Number.isFinite(opts.value) && opts.value > 0 ? opts.value : 1
+  const secondary =
+    opts.secondaryValue !== undefined &&
+    Number.isFinite(opts.secondaryValue) &&
+    opts.secondaryValue > 0
+      ? opts.secondaryValue
+      : undefined
 
   let width: number
   let height: number
 
   switch (opts.mode) {
     case 'percentage': {
-      const scale = opts.value / 100
+      const scale = value / 100
       width = sw * scale
       height = sh * scale
       break
     }
     case 'longest-edge': {
       // Scale so the longest edge equals value, preserving aspect.
-      const scale = sw >= sh ? opts.value / sw : opts.value / sh
+      const scale = sw >= sh ? value / sw : value / sh
       width = sw * scale
       height = sh * scale
       break
     }
     case 'width': {
-      width = opts.value
-      height = opts.keepAspectRatio
-        ? width / aspect
-        : (opts.secondaryValue ?? sh)
+      width = value
+      height = opts.keepAspectRatio ? width / aspect : (secondary ?? sh)
       break
     }
     case 'height': {
-      height = opts.value
-      width = opts.keepAspectRatio
-        ? height * aspect
-        : (opts.secondaryValue ?? sw)
+      height = value
+      width = opts.keepAspectRatio ? height * aspect : (secondary ?? sw)
       break
     }
   }

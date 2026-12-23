@@ -10,10 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '#/components/ui/select.tsx'
-import { qualityPercent } from '#/lib/compress.ts'
+import { DEFAULT_EFFORT, qualityPercent } from '#/lib/compress.ts'
 import { formatMeta } from '#/lib/convert.ts'
 
-const DEFAULT_EFFORT = 0.6
 const DEFAULT_TARGET_SSIM = 0.97
 
 export function CompressControls({
