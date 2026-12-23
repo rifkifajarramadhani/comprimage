@@ -82,6 +82,9 @@ export async function generateSecurityHeaders(
       'add_header X-Frame-Options "DENY" always;',
       'add_header X-Content-Type-Options "nosniff" always;',
       'add_header Referrer-Policy "strict-origin-when-cross-origin" always;',
+      'add_header Cross-Origin-Opener-Policy "same-origin" always;',
+      'add_header Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()" always;',
+      'add_header X-Permitted-Cross-Domain-Policies "none" always;',
       '',
     ].join('\n'),
   )
