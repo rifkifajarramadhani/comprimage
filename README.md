@@ -124,8 +124,10 @@ formatting, production build, `bun audit`, and a `container-scan` job running
 Trivy (`CRITICAL`/`HIGH` fixed OS and library CVEs) against the built
 production image. Both audits block publishing on failure.
 
-Only successful validation and container scanning on a push to `main` permit
-the publishing job to push GHCR images (with SPDX SBOM and SLSA build
+Pushes and pull requests never publish or deploy. To release, open **Actions →
+deploy → Run workflow** and select `main`, or run `gh workflow run deploy.yml
+--ref main`. Only successful validation and container scanning in that manual
+run permit the publishing job to push GHCR images (with SPDX SBOM and SLSA build
 provenance attestations) and the dependent SSH deployment to run. Workflow
 tokens default to `contents: read`; publishing receives `packages: write`, and
 deployment drops token permissions (`permissions: {}`) and runs under a

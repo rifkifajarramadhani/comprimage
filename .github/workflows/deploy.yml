@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Publishing and deployment only run when started by hand from `main`.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -62,7 +64,7 @@ jobs:
 
   build:
     needs: [validate, container-scan]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
