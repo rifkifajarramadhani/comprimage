@@ -7,10 +7,18 @@ const assets = await readdir(
 )
 const cases = [
   ['/healthz', 200, 'text/plain'],
-  ...['', 'resize', 'compress', 'convert', 'batch', 'about', 'settings'].map(
-    (route) => [`/${route}`, 200, 'text/html'],
-  ),
+  ...[
+    '',
+    'resize',
+    'upscale',
+    'compress',
+    'convert',
+    'batch',
+    'about',
+    'settings',
+  ].map((route) => [`/${route}`, 200, 'text/html']),
   ['/resize/', 308, 'text/html'],
+  ['/upscale/', 308, 'text/html'],
   ['/favicon.ico', 200, 'image/x-icon'],
   ['/site-config.js', 200, 'application/javascript'],
   ['/site.webmanifest', 200, 'application/manifest+json'],

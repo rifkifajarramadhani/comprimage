@@ -59,11 +59,6 @@ const FAQ: Array<FaqEntry> = [
       'Making an image smaller discards pixels, but progressive downscaling keeps that loss invisible at normal viewing sizes by halving the image in stages instead of one destructive jump. Making an image larger cannot add detail that was never captured, so a big enlargement looks softer than a real high-resolution photo. That is why upscaling is off until you ask for it.',
   },
   {
-    question: 'Can I upscale an image without AI?',
-    answer:
-      'Yes. Pick 2×, 3×, or 4×, then choose Photo or Pixel art. Both use fixed resampling algorithms that run in your browser, so the result stays faithful to the original and nothing is made up. The enlarged image can be up to 25 megapixels.',
-  },
-  {
     question: 'How do I resize an image without stretching it?',
     answer:
       'Leave the aspect ratio lock enabled. You then set only one dimension — width, height, or longest edge — and the other is calculated from the original proportions, so the image is never distorted.',

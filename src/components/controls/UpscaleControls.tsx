@@ -38,9 +38,11 @@ export function UpscaleControls({
     ...preset,
     disabled: !presetFits(source, preset.value),
   }))
-  const hint = presets.some((preset) => preset.disabled)
-    ? 'Larger sizes would exceed the 25 megapixel limit.'
-    : undefined
+  const hint = presets.every((preset) => preset.disabled)
+    ? 'This image is too large to enlarge. Results are limited to 25 megapixels.'
+    : presets.some((preset) => preset.disabled)
+      ? 'Larger sizes would exceed the 25 megapixel limit.'
+      : undefined
   const style = options.upscaleStyle ?? 'photo'
   const setStyle = (upscaleStyle: UpscaleStyle) =>
     onChange({ ...options, upscaleStyle })

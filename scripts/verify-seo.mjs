@@ -32,6 +32,13 @@ const pages = [
     faq: true,
   },
   {
+    path: '/upscale',
+    file: 'upscale/index.html',
+    indexable: true,
+    keyword: 'Upscale',
+    faq: true,
+  },
+  {
     path: '/compress',
     file: 'compress/index.html',
     indexable: true,

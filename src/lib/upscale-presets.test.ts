@@ -5,6 +5,7 @@ import {
   activeUpscalePreset,
   applyUpscalePreset,
   enlarges,
+  fitUpscale,
   presetFits,
 } from './upscale-presets.ts'
 
@@ -38,6 +39,16 @@ describe('upscale presets', () => {
     expect(presetFits({ width: 1250, height: 1250 }, '4')).toBe(true)
     expect(presetFits({ width: 1251, height: 1250 }, '4')).toBe(false)
     expect(presetFits({ width: 1251, height: 1250 }, '3')).toBe(true)
+  })
+  it('lowers a preset to the largest one the image allows', () => {
+    const chosen = applyUpscalePreset(options, '4')
+    const fitted = (width: number, height: number) =>
+      activeUpscalePreset(fitUpscale({ width, height }, chosen))
+    expect(fitted(1000, 1000)).toBe('4')
+    expect(fitted(1600, 1200)).toBe('3')
+    expect(fitted(2400, 1800)).toBe('2')
+    // Nothing fits: keep the choice so the limit is reported, not hidden.
+    expect(fitUpscale({ width: 4000, height: 3000 }, chosen)).toBe(chosen)
   })
   it('knows whether the current options enlarge the image', () => {
     expect(enlarges(source, options)).toBe(false)

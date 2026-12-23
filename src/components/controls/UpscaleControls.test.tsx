@@ -46,4 +46,8 @@ describe.each([
     ])
     expect(screen.getByText(/25 megapixel limit/)).toBeTruthy()
   })
+  it('says so when the image cannot be enlarged at all', () => {
+    render(<Harness design={design} width={7000} />)
+    expect(screen.getByText(/too large to enlarge/)).toBeTruthy()
+  })
 })

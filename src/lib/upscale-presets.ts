@@ -53,6 +53,22 @@ export function activeUpscalePreset(
   )
 }
 
+/**
+ * Lower a chosen preset to the largest one this image allows. Options that
+ * match no preset, and images too large for any, are returned unchanged.
+ */
+export function fitUpscale(
+  source: Dimensions,
+  options: ResizeOptions,
+): ResizeOptions {
+  const active = activeUpscalePreset(options)
+  if (!active || presetFits(source, active)) return options
+  const largest = [...UPSCALE_PRESETS]
+    .reverse()
+    .find(({ value }) => presetFits(source, value))
+  return largest ? applyUpscalePreset(options, largest.value) : options
+}
+
 /** Whether these options enlarge this image, so the style has an effect. */
 export function enlarges(source: Dimensions, options: ResizeOptions): boolean {
   return isUpscale(source, computeDimensions(source, options))

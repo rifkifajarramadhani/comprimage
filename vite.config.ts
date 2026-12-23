@@ -10,6 +10,7 @@ import tailwindcss from '@tailwindcss/vite'
 const routes = [
   '/',
   '/resize',
+  '/upscale',
   '/compress',
   '/convert',
   '/batch',

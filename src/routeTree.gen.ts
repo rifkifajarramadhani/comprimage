@@ -16,6 +16,7 @@ import { Route as CompressRouteImport } from './routes/compress'
 import { Route as ConvertRouteImport } from './routes/convert'
 import { Route as ResizeRouteImport } from './routes/resize'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as UpscaleRouteImport } from './routes/upscale'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UpscaleRoute = UpscaleRouteImport.update({
+  id: '/upscale',
+  path: '/upscale',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/convert': typeof ConvertRoute
   '/resize': typeof ResizeRoute
   '/settings': typeof SettingsRoute
+  '/upscale': typeof UpscaleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/convert': typeof ConvertRoute
   '/resize': typeof ResizeRoute
   '/settings': typeof SettingsRoute
+  '/upscale': typeof UpscaleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/convert': typeof ConvertRoute
   '/resize': typeof ResizeRoute
   '/settings': typeof SettingsRoute
+  '/upscale': typeof UpscaleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/convert'
     | '/resize'
     | '/settings'
+    | '/upscale'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/convert'
     | '/resize'
     | '/settings'
+    | '/upscale'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/convert'
     | '/resize'
     | '/settings'
+    | '/upscale'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   ConvertRoute: typeof ConvertRoute
   ResizeRoute: typeof ResizeRoute
   SettingsRoute: typeof SettingsRoute
+  UpscaleRoute: typeof UpscaleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/upscale': {
+      id: '/upscale'
+      path: '/upscale'
+      fullPath: '/upscale'
+      preLoaderRoute: typeof UpscaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConvertRoute: ConvertRoute,
   ResizeRoute: ResizeRoute,
   SettingsRoute: SettingsRoute,
+  UpscaleRoute: UpscaleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
