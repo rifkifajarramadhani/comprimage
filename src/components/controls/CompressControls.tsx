@@ -29,6 +29,8 @@ export function CompressControls({
   const meta = formatMeta(value.format)
   const lossless = value.lossless ?? false
   const effort = value.effort ?? DEFAULT_EFFORT
+  // PNG picks its own effort from the image size until the user sets one.
+  const autoEffort = meta.format === 'image/png' && value.effort === undefined
   const auto = value.auto
 
   // PNG has no quality knob; a lossless toggle also disables the quality slider.
@@ -163,7 +165,7 @@ export function CompressControls({
               htmlFor="effort"
               className="mono text-muted-foreground text-sm"
             >
-              {Math.round(effort * 100)}
+              {autoEffort ? 'auto' : Math.round(effort * 100)}
             </output>
           </div>
           <Slider
@@ -176,8 +178,9 @@ export function CompressControls({
             aria-label="Encoding effort"
           />
           <p className="text-muted-foreground text-sm leading-6">
-            Higher effort spends more CPU for a smaller file at the same
-            quality.
+            {autoEffort
+              ? 'Large PNGs use less effort to finish sooner. Move the slider to choose your own.'
+              : 'Higher effort spends more CPU for a smaller file at the same quality.'}
           </p>
         </div>
       )}

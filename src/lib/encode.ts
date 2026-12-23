@@ -28,6 +28,18 @@ function scaleEffort(effort: number, min: number, max: number): number {
   return Math.round(min + clamped * (max - min))
 }
 
+/**
+ * OxiPNG level (1–6) for an image. An effort the user chose is always followed.
+ * Otherwise large images drop to a lower level: past 10 MP, level 4 measured
+ * 6–10 times slower than level 1 for files only about 3% smaller at best.
+ */
+export function pngLevel(effort: number | undefined, pixels: number): number {
+  if (effort !== undefined) return scaleEffort(effort, 1, 6)
+  if (pixels > 10_000_000) return 1
+  if (pixels > 4_000_000) return 2
+  return 4
+}
+
 function clampUnitQuality(quality: number): number {
   const safe = Number.isFinite(quality) ? quality : DEFAULT_QUALITY
   return Math.min(1, Math.max(0, safe))
@@ -94,7 +106,9 @@ async function encodeWithCodec(
         [import('@jsquash/png/encode'), import('@jsquash/oxipng/optimise')],
       )
       const raw = await encodePng(data)
-      const buffer = await optimise(raw, { level: scaleEffort(effort, 1, 6) })
+      const buffer = await optimise(raw, {
+        level: pngLevel(opts.effort, data.width * data.height),
+      })
       return toBlob(buffer, 'image/png')
     }
   }

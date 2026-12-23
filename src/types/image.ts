@@ -64,7 +64,10 @@ export interface EncodeOptions {
   quality: number
   /** Encode losslessly (webp/avif/jxl). PNG is always lossless. */
   lossless?: boolean
-  /** 0–1 encode effort: higher trades CPU for a smaller file. Codec-mapped. */
+  /**
+   * 0–1 encode effort: higher trades CPU for a smaller file. Codec-mapped.
+   * Omit for the default, which PNG lowers for large images.
+   */
   effort?: number
   /** Chroma subsampling for lossy formats (jpeg/avif). Defaults to '420'. */
   subsampling?: ChromaSubsampling
