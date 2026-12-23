@@ -2,10 +2,10 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import type { EncodeOptions } from '#/types/image.ts'
 import type { ProcessOptions } from '#/lib/process.ts'
+import { useDesign } from '#/hooks/use-design.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { ToolWorkspace } from '#/components/ToolWorkspace.tsx'
-import { FormatSelect } from '#/components/controls/FormatSelect.tsx'
-import { CompressControls } from '#/components/controls/CompressControls.tsx'
+import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
 import type { FaqEntry } from '#/lib/seo.ts'
@@ -90,6 +90,7 @@ export const Route = createFileRoute('/convert')({
 
 function ConvertPage() {
   const settings = useSettingsStore.getState()
+  const design = useDesign()
   const [encode, setEncode] = useState<EncodeOptions>({
     format: settings.defaultFormat,
     quality: settings.defaultQuality,
@@ -106,12 +107,13 @@ function ConvertPage() {
       controls={
         <div className="grid gap-5">
           <p className="terminal-label">[ output ]</p>
-          <FormatSelect
-            value={encode.format}
-            onChange={(format) => setEncode((e) => ({ ...e, format }))}
+          <OutputControls
+            design={design}
+            value={encode}
+            onChange={setEncode}
             label="Convert to"
+            choiceLabel="Convert to"
           />
-          <CompressControls value={encode} onChange={setEncode} />
         </div>
       }
       guide={

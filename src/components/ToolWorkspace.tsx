@@ -1,9 +1,11 @@
 import RotateCcw from 'lucide-react/icons/rotate-ccw'
 import TriangleAlert from 'lucide-react/icons/triangle-alert'
 import type { ProcessOptions } from '#/lib/process.ts'
+import { useDesign } from '#/hooks/use-design.ts'
 import { useImageProcessor } from '#/hooks/use-image-processor.ts'
 import { useImageStore } from '#/stores/image-store.ts'
 import { formatBytes } from '#/lib/format.ts'
+import { BlocksWorkspace } from '#/components/BlocksWorkspace.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { BeforeAfter } from '#/components/preview/BeforeAfter.tsx'
@@ -36,6 +38,22 @@ export function ToolWorkspace({
   const setSource = useImageStore((s) => s.setSource)
   const clearSource = useImageStore((s) => s.clearSource)
   const { result, isProcessing, error } = useImageProcessor(source, options)
+  const design = useDesign()
+
+  if (source && design === 'blocks') {
+    return (
+      <BlocksWorkspace
+        title={title}
+        source={source}
+        result={result}
+        isProcessing={isProcessing}
+        error={error}
+        controls={controls}
+        onReplace={clearSource}
+        guide={guide}
+      />
+    )
+  }
 
   return (
     <Container className="py-7 sm:py-9">
@@ -132,7 +150,7 @@ export function ToolWorkspace({
                 aria-hidden
               />
             )}
-            <BeforeAfter source={source} result={result} />
+            <BeforeAfter source={source} result={result} failed={!!error} />
           </div>
         </div>
       )}

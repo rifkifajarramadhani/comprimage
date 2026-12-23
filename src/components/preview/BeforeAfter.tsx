@@ -21,9 +21,12 @@ function clamp(value: number, min: number, max: number) {
 export function BeforeAfter({
   source,
   result,
+  failed = false,
 }: {
   source: SourceImage
   result: ProcessResult | null
+  /** Processing ended without a result; show the original alone. */
+  failed?: boolean
 }) {
   const [split, setSplit] = useState(50)
   const [zoom, setZoom] = useState(1)
@@ -41,24 +44,39 @@ export function BeforeAfter({
   return (
     <section
       aria-label="Image comparison"
+      data-slot="compare"
       className="surface-subtle overflow-hidden"
     >
-      <div className="divide-border grid grid-cols-2 divide-x border-b border-border">
+      <div
+        data-slot="compare-captions"
+        className="divide-border grid grid-cols-2 divide-x border-b border-border"
+      >
         <div className="flex min-h-12 items-center justify-between gap-3 px-4">
           <span className="text-foreground text-sm font-semibold">
             Original
           </span>
           <span className="text-muted-foreground mono truncate text-xs">
-            {source.width} × {source.height} · {sourceFormat(source.type)} ·{' '}
-            {formatBytes(source.size)}
+            <span className="caption-dimensions">
+              {source.width} × {source.height} ·{' '}
+            </span>
+            {sourceFormat(source.type)} · {formatBytes(source.size)}
           </span>
         </div>
         <div className="flex min-h-12 items-center justify-between gap-3 px-4">
           <span className="text-foreground text-sm font-semibold">Result</span>
           <span className="text-muted-foreground mono truncate text-xs">
-            {result
-              ? `${result.width} × ${result.height} · ${formatMeta(result.format).label} · ${formatBytes(result.size)}`
-              : 'Preparing…'}
+            {result ? (
+              <>
+                <span className="caption-dimensions">
+                  {result.width} × {result.height} ·{' '}
+                </span>
+                {formatMeta(result.format).label} · {formatBytes(result.size)}
+              </>
+            ) : failed ? (
+              'Not available'
+            ) : (
+              'Preparing…'
+            )}
           </span>
         </div>
       </div>
@@ -66,6 +84,7 @@ export function BeforeAfter({
       <div
         ref={viewportRef}
         data-testid="comparison-viewport"
+        data-slot="compare-view"
         className="bg-surface relative min-h-[360px] touch-none overflow-hidden sm:min-h-[520px]"
         onWheel={(event) => {
           event.preventDefault()
@@ -95,7 +114,7 @@ export function BeforeAfter({
               />
             </div>
           </div>
-        ) : (
+        ) : failed ? null : (
           <div
             role="status"
             className="bg-surface/90 text-muted-foreground absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm"
@@ -115,6 +134,7 @@ export function BeforeAfter({
             aria-valuemax={100}
             aria-valuenow={Math.round(split)}
             data-testid="comparison-divider"
+            data-slot="compare-divider"
             className="group absolute inset-y-0 z-10 w-9 -translate-x-1/2 cursor-col-resize touch-none outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             style={{ left: `${split}%` }}
             onPointerDown={(event) => {
@@ -153,7 +173,10 @@ export function BeforeAfter({
         )}
       </div>
 
-      <div className="border-border text-muted-foreground flex flex-col gap-3 border-t px-4 py-3 text-xs sm:flex-row sm:items-center">
+      <div
+        data-slot="compare-tools"
+        className="border-border text-muted-foreground flex flex-col gap-3 border-t px-4 py-3 text-xs sm:flex-row sm:items-center"
+      >
         <p className="flex items-center gap-2">
           <Info className="size-4 shrink-0" aria-hidden />
           Drag the divider to compare · Scroll to zoom · Hover to focus

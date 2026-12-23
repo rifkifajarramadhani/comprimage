@@ -8,10 +8,13 @@ export function DownloadButton({
   source,
   result,
   disabled,
+  failed = false,
 }: {
   source: SourceImage
   result: ProcessResult | null
   disabled?: boolean
+  /** Processing ended without a result. */
+  failed?: boolean
 }) {
   return (
     <Button
@@ -29,7 +32,9 @@ export function DownloadButton({
       <Download data-icon="inline-start" />
       {result
         ? `Download ${formatMeta(result.format).label}`
-        : 'Preparing download…'}
+        : failed
+          ? 'Nothing to download'
+          : 'Preparing download…'}
     </Button>
   )
 }

@@ -12,6 +12,7 @@ import Sparkles from 'lucide-react/icons/sparkles'
 import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
+import { useDesign } from '#/hooks/use-design.ts'
 import { useImageStore } from '#/stores/image-store.ts'
 import { createSeoHead, SITE_JSON_LD } from '#/lib/seo.ts'
 
@@ -113,6 +114,7 @@ const PRIVACY_STEPS = [
 function Home() {
   const navigate = useNavigate()
   const setSource = useImageStore((s) => s.setSource)
+  const design = useDesign()
 
   return (
     <>
@@ -150,7 +152,8 @@ function Home() {
               className="mt-8"
               onImage={(image) => {
                 setSource(image)
-                navigate({ to: '/resize' })
+                // Terminal has always opened Resize, which also shrinks the image.
+                navigate({ to: design === 'blocks' ? '/compress' : '/resize' })
               }}
             />
           </div>

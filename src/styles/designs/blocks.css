@@ -41,6 +41,12 @@
   --blocks-gone: #f0c2b7;
   --blocks-added: #d8432b;
   --blocks-well: #c6d7de;
+  --format-webp: #146a46;
+  --format-avif: #0b3c5d;
+  --format-jpeg: #b83820;
+  --format-png: #8a5a00;
+  --format-jxl: #7a4a8c;
+  --choice-ink: #ffffff;
 
   --design-font-sans:
     'Jost Variable', Jost, 'Century Gothic', 'Avenir Next', sans-serif;
@@ -91,6 +97,12 @@
   --blocks-gone: #5e332b;
   --blocks-added: #f0705a;
   --blocks-well: #08131b;
+  --format-webp: #74d3a6;
+  --format-avif: #7fc1ea;
+  --format-jpeg: #ff9f8c;
+  --format-png: #f2c55f;
+  --format-jxl: #d3a6e6;
+  --choice-ink: #0d1c27;
 }
 
 [data-design='blocks'] {
@@ -210,6 +222,13 @@
 
     [data-slot='site-header'] .theme-switch [data-pref] {
       width: 2.5rem;
+    }
+  }
+
+  /* At 320px the name, theme switch and menu need the whole row. */
+  @media (max-width: 350px) {
+    [data-slot='wordmark'] > :first-child:not(.wordmark-name) {
+      display: none;
     }
   }
 
@@ -386,5 +405,391 @@
   [data-slot='page-band'] {
     border: 0;
     background: var(--surface);
+  }
+
+  /* --- Size as squares --------------------------------------------------- */
+
+  .size-blocks {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .size-blocks-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+    grid-template-columns: repeat(17, minmax(0, 1fr));
+    gap: 0.1875rem;
+    margin-top: 0.75rem;
+
+    @media (min-width: 640px) {
+      grid-template-rows: repeat(2, auto);
+      grid-template-columns: repeat(33, minmax(0, 1fr));
+      gap: 0.25rem;
+      max-width: 72rem;
+    }
+  }
+
+  .size-blocks-grid i {
+    aspect-ratio: 1;
+    background: var(--blocks-kept);
+
+    &[data-state='gone'] {
+      background: var(--blocks-gone);
+    }
+
+    &[data-state='added'] {
+      background: var(--blocks-added);
+    }
+
+    &[data-state='empty'] {
+      background: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .size-blocks-grid i {
+      transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--step) * 7ms);
+    }
+  }
+
+  .saving-panel {
+    position: relative;
+    padding: 1rem 1.25rem 1.25rem;
+    background: var(--blocks-signal);
+    color: var(--blocks-signal-ink);
+
+    &[data-tone='grew'] {
+      background: var(--danger-soft);
+      color: var(--ink);
+    }
+  }
+
+  /* Waits a moment, so quick updates do not flash a label. */
+  .saving-updating {
+    position: absolute;
+    top: 0.75rem;
+    right: 1.25rem;
+    font-weight: 500;
+    animation: saving-updating 1ms 350ms both;
+  }
+
+  .saving-figure {
+    display: block;
+    font-size: clamp(4rem, 7vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  /* --- Choices ----------------------------------------------------------- */
+
+  .choice {
+    --choice: var(--info);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+    background: var(--surface-raised);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover {
+      background: var(--brand-soft);
+    }
+
+    &:has(:checked) {
+      background: var(--choice);
+      color: var(--choice-ink);
+    }
+
+    &:has(:focus-visible) {
+      z-index: 1;
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    &:has(:disabled) {
+      background: var(--surface-raised);
+      color: var(--muted-ink);
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+  }
+
+  .choice-swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--choice);
+
+    :checked + & {
+      background: var(--choice-ink);
+    }
+  }
+
+  .more-options {
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 2.75rem;
+      font-weight: 500;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary svg {
+      transition: rotate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &[open] summary svg {
+      rotate: 180deg;
+    }
+  }
+
+  /* --- Comparison -------------------------------------------------------- */
+
+  [data-slot='compare'] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  [data-slot='compare-captions'] {
+    border: 0;
+    container: captions / inline-size;
+
+    /* The saving panel repeats the dimensions; the size must never be cut. */
+    @container captions (max-width: 56rem) {
+      .caption-dimensions {
+        display: none;
+      }
+    }
+
+    > div {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 0 0.5rem;
+      min-height: 2.75rem;
+      border: 0;
+      padding: 0 0 0.25rem;
+    }
+  }
+
+  [data-slot='compare-view'] {
+    flex: 1;
+    min-height: 0;
+    background: var(--blocks-well);
+    /* The divider still drags sideways; the page keeps scrolling under it. */
+    touch-action: pan-y;
+
+    > div,
+    > div > div {
+      padding: 0;
+    }
+  }
+
+  [data-slot='compare-divider'] > span:first-child {
+    width: 3px;
+    background: #ffffff;
+  }
+
+  [data-slot='compare-divider'] > span:last-child {
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff;
+    color: #0b3c5d;
+  }
+
+  [data-slot='compare-divider']:focus-visible {
+    outline: 0;
+    box-shadow: none;
+  }
+
+  [data-slot='compare-divider']:focus-visible > span:last-child {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  [data-slot='compare-tools'] {
+    border: 0;
+    padding: 0.5rem 0 0;
+
+    /* The handle on the photo already says "drag me". */
+    > p {
+      display: none;
+    }
+
+    [data-slot='button'] {
+      border-color: transparent;
+      background: var(--surface);
+    }
+
+    output {
+      border: 0;
+      background: var(--surface);
+    }
+
+    @media (min-width: 1240px) {
+      position: absolute;
+      top: 0.125rem;
+      right: 0;
+      padding: 0;
+    }
+  }
+
+  /* --- Workspace --------------------------------------------------------- */
+
+  .blocks-workspace {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.75rem 1.5rem;
+  }
+
+  .ws-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+  }
+
+  /* Shaped like the photo, so no empty bands push the result down. */
+  .ws-view [data-slot='compare-view'] {
+    flex: none;
+    aspect-ratio: var(--photo-ratio);
+    min-height: 11rem;
+    max-height: 38svh;
+  }
+
+  .ws-saving {
+    margin-top: 1rem;
+  }
+
+  .ws-controls {
+    display: grid;
+    align-content: start;
+    padding: 1.25rem;
+    background: var(--surface);
+  }
+
+  .ws-blocks {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ws-download {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    padding-bottom: 0.625rem;
+    background: var(--canvas);
+
+    [data-slot='button'] {
+      height: 4rem;
+      font-size: 1.375rem;
+      opacity: 1;
+
+      &:disabled {
+        background: var(--surface-raised);
+        border-color: var(--surface-raised);
+        color: var(--muted-ink);
+      }
+
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+
+    p {
+      margin-top: 0.625rem;
+      color: var(--body);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .blocks-workspace {
+      display: grid;
+      grid-template-areas:
+        'view file'
+        'view saving'
+        'view controls'
+        'blocks controls'
+        'blocks download';
+      grid-template-columns: minmax(0, 1fr) 21.5rem;
+      grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+      column-gap: 1.5rem;
+      height: calc(100svh - 4rem);
+      min-height: 38rem;
+      max-height: 72rem;
+    }
+
+    .ws-file {
+      grid-area: file;
+    }
+
+    .ws-view {
+      grid-area: view;
+      min-height: 0;
+
+      [data-slot='compare-view'] {
+        flex: 1;
+        aspect-ratio: auto;
+        min-height: 0;
+        max-height: none;
+      }
+    }
+
+    .ws-saving {
+      grid-area: saving;
+      margin-top: 0;
+    }
+
+    .ws-controls {
+      grid-area: controls;
+      overflow-y: auto;
+      scrollbar-color: var(--line-strong) transparent;
+      scrollbar-width: thin;
+    }
+
+    .ws-blocks {
+      grid-area: blocks;
+      align-self: end;
+      margin-top: 0.75rem;
+      border-bottom: 0;
+    }
+
+    .ws-download {
+      grid-area: download;
+      position: static;
+      padding-bottom: 0;
+
+      [data-slot='button'] {
+        height: 4.5rem;
+      }
+    }
+  }
+}
+
+@keyframes saving-updating {
+  from {
+    visibility: hidden;
   }
 }

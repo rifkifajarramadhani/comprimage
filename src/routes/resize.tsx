@@ -2,11 +2,11 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import type { EncodeOptions, ResizeOptions } from '#/types/image.ts'
 import type { ProcessOptions } from '#/lib/process.ts'
+import { useDesign } from '#/hooks/use-design.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { ToolWorkspace } from '#/components/ToolWorkspace.tsx'
 import { ResizeControls } from '#/components/controls/ResizeControls.tsx'
-import { FormatSelect } from '#/components/controls/FormatSelect.tsx'
-import { CompressControls } from '#/components/controls/CompressControls.tsx'
+import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
 import type { FaqEntry } from '#/lib/seo.ts'
@@ -83,6 +83,7 @@ export const Route = createFileRoute('/resize')({
 
 function ResizePage() {
   const settings = useSettingsStore.getState()
+  const design = useDesign()
   const [resize, setResize] = useState<ResizeOptions>({
     mode: 'width',
     value: 1280,
@@ -105,14 +106,27 @@ function ResizePage() {
       controls={
         <div className="grid gap-5">
           <p className="terminal-label">[ resize ]</p>
-          <ResizeControls options={resize} onChange={setResize} />
+          <ResizeControls
+            part={design === 'blocks' ? 'size' : 'all'}
+            options={resize}
+            onChange={setResize}
+          />
           <div className="border-border border-t" />
           <p className="terminal-label">[ output ]</p>
-          <FormatSelect
-            value={encode.format}
-            onChange={(format) => setEncode((e) => ({ ...e, format }))}
+          <OutputControls
+            design={design}
+            value={encode}
+            onChange={setEncode}
+            extraOptions={
+              design === 'blocks' && (
+                <ResizeControls
+                  part="toggles"
+                  options={resize}
+                  onChange={setResize}
+                />
+              )
+            }
           />
-          <CompressControls value={encode} onChange={setEncode} />
         </div>
       }
       guide={
