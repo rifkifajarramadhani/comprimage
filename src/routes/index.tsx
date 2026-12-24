@@ -11,7 +11,6 @@ import Maximize2 from 'lucide-react/icons/maximize-2'
 import Repeat2 from 'lucide-react/icons/repeat-2'
 import Sparkles from 'lucide-react/icons/sparkles'
 import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
-import { CommandLine } from '#/components/layout/CommandLine.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
@@ -134,21 +133,13 @@ function Home() {
       <Container className="py-10 sm:py-14">
         <section className="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
           <div className="flex min-w-0 flex-col">
-            <p className="terminal-label">[ image optimization, locally ]</p>
-            {/* The command line is decoration; the sr-only title is the
-                heading's real text content, for screen readers and crawlers. */}
-            <h1 className="command-title mt-5 blocks:mt-0">
-              <span className="sr-only">
-                Compress, resize, and convert images in your browser
-              </span>
-              <CommandLine command="comprimage optimize" />
+            <p className="terminal-label">Image optimization, locally</p>
+            <h1 className="page-title mt-4 max-w-[14ch]">
+              Make images lighter. Keep them looking right.
             </h1>
             <p className="text-body-text mt-5 max-w-2xl text-base leading-7">
-              Make images lighter. Keep them looking right.
-              <br />
-              Resize, compress, and convert with professional codecs.
-              <br />
-              Everything runs locally in your browser.
+              Resize, compress, and convert with professional codecs. Everything
+              runs locally in your browser, so your files stay on your device.
             </p>
             <Link
               to="/batch"

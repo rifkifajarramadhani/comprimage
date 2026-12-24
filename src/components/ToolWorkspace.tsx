@@ -9,7 +9,6 @@ import { sourceFormatLabel } from '#/lib/convert.ts'
 import { formatBytes } from '#/lib/format.ts'
 import { transitionView } from '#/lib/view-transition.ts'
 import { BlocksWorkspace } from '#/components/BlocksWorkspace.tsx'
-import { CommandLine } from '#/components/layout/CommandLine.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { BeforeAfter } from '#/components/preview/BeforeAfter.tsx'
@@ -63,17 +62,11 @@ export function ToolWorkspace({
     <Container className="py-7 sm:py-9">
       <header
         data-slot="tool-intro"
-        className="border-border mb-6 flex flex-col gap-4 border-b pb-6 lg:flex-row lg:items-center lg:gap-10"
+        className="mb-8 flex flex-col gap-3 lg:max-w-3xl"
       >
-        {/* The command line is decoration; the sr-only title is the heading's
-            real text content, for both screen readers and crawlers. */}
-        <h1 className="command-title shrink-0">
-          <span className="sr-only">{title}</span>
-          <CommandLine command={command} />
-        </h1>
-        <p className="page-description max-w-2xl lg:border-l lg:border-border lg:pl-8">
-          {description}
-        </p>
+        <p className="terminal-label">{command.replace('comprimage ', '')}</p>
+        <h1 className="page-title">{title}</h1>
+        <p className="page-description">{description}</p>
       </header>
 
       {!source ? (
@@ -81,8 +74,8 @@ export function ToolWorkspace({
           <Dropzone onImage={openImage} />
         </div>
       ) : (
-        <div className="grid items-start lg:grid-cols-[320px_minmax(0,1fr)]">
-          <aside className="border-border overflow-hidden border lg:sticky lg:top-[72px] lg:border-r-0">
+        <div className="quiet-workspace grid items-start lg:grid-cols-[340px_minmax(0,1fr)]">
+          <aside className="quiet-controls overflow-hidden lg:sticky lg:top-[72px]">
             <div className="border-border flex items-start gap-3 border-b p-4">
               <img
                 src={source.url}
@@ -137,7 +130,7 @@ export function ToolWorkspace({
             </div>
           </aside>
 
-          <div className="flex min-w-0 flex-col">
+          <div className="quiet-result flex min-w-0 flex-col">
             {result ? (
               <Stats source={source} result={result} />
             ) : (
