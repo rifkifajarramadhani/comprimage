@@ -143,6 +143,38 @@
   }
 }
 
+/* --- Disclosure ----------------------------------------------------------- */
+
+/* An answer unfolds from its question and folds back into it. The grid row runs
+   from 0fr to 1fr, so no height is measured. `content-visibility` has to take
+   part, or the answer would vanish before it could fold. Browsers without
+   ::details-content open and close at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--motion-standard) var(--motion-ease-move),
+      opacity var(--motion-fast) var(--motion-ease-in),
+      content-visibility var(--motion-standard) allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows 280ms var(--motion-ease),
+      opacity var(--motion-deliberate) var(--motion-ease),
+      content-visibility 280ms allow-discrete;
+  }
+
+  .faq-answer {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 /* --- Batch ---------------------------------------------------------------- */
 
 /* A mark that has just been earned: finished, or failed. */

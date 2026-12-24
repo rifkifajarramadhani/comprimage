@@ -116,9 +116,11 @@ function FaqPage() {
                     <span>{question}</span>
                     <span className="faq-chevron" aria-hidden />
                   </summary>
-                  <p className="text-body-text max-w-3xl pb-5 pr-8 text-sm leading-7">
-                    {answer}
-                  </p>
+                  <div className="faq-answer">
+                    <p className="text-body-text max-w-3xl pb-5 pr-8 text-sm leading-7">
+                      {answer}
+                    </p>
+                  </div>
                 </details>
               ))}
             </div>

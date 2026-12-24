@@ -89,8 +89,8 @@ Technical values, dimensions, and file sizes use JetBrains Mono at 12–14px.
 Motion shows what changed, where it went, or that processing is active. Use the
 existing motion tokens in `src/styles/motion.css`. Quiet Studio uses a short
 220ms arrival for page surfaces, transitions on focus and selection, and the
-existing view transition when an upload becomes a result. Nothing fades in on
-scroll. `prefers-reduced-motion: reduce` removes movement while preserving the
+existing view transition when an upload becomes a result. FAQ answers unfold
+from their question in 280ms and fold back in 180ms. Nothing fades in on scroll. `prefers-reduced-motion: reduce` removes movement while preserving the
 final state.
 
 ## Responsive behavior
