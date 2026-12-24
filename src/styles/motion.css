@@ -22,6 +22,9 @@
 @theme {
   --animate-options-open: options-open var(--motion-deliberate)
     var(--motion-ease);
+  --animate-drop-ready: drop-ready 900ms var(--motion-ease-move) infinite
+    alternate;
+  --animate-refuse: refuse 320ms var(--motion-ease);
 }
 
 /* Contents of a disclosure arrive from the line that was pressed. */
@@ -76,49 +79,9 @@
 /* --- Controls ------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Each tool's icon does what the tool does. */
-  .tool-icon {
-    transition: transform 320ms var(--motion-ease);
-
-    :is(a:hover, a:focus-visible) & {
-      &[data-tool='resize'] {
-        transform: scale(0.72);
-      }
-
-      &[data-tool='upscale'] {
-        transform: scale(1.3);
-      }
-
-      &[data-tool='compress'] {
-        transform: scaleY(0.72);
-      }
-
-      &[data-tool='convert'] {
-        transform: rotate(180deg);
-      }
-    }
-  }
-
-  /* The drop area's icon lifts to meet the file, then waits for it to land. */
-  .dropzone-icon svg {
-    transition: transform var(--motion-deliberate) var(--motion-ease);
-
-    [data-slot='dropzone']:hover & {
-      transform: translateY(-4px);
-    }
-
-    [data-slot='dropzone'][data-active='true'] & {
-      animation: drop-ready 900ms var(--motion-ease-move) infinite alternate;
-    }
-  }
-
   /* The arrow drops out and a new one follows: the file is on its way. */
   .motion-save {
     animation: save-drop 420ms var(--motion-ease);
-  }
-
-  .motion-refuse {
-    animation: refuse 320ms var(--motion-ease);
   }
 }
 

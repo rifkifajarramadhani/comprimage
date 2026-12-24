@@ -109,6 +109,16 @@
   --choice-ink: #0d1c27;
 }
 
+/* The drop area is yellow in both registers, so what sits on it is fixed too. */
+[data-design='blocks'] [data-slot='dropzone'][data-compact='false'] {
+  --foreground: var(--blocks-signal-ink);
+  --muted-foreground: #3b3215;
+  --success: var(--blocks-signal-ink);
+  --brand: #0b3c5d;
+  --brand-hover: #082c45;
+  --primary-foreground: #ffffff;
+}
+
 /* The header is navy in both registers. */
 [data-design='blocks'] [data-slot='site-header'] {
   --foreground: #ffffff;
@@ -119,53 +129,6 @@
 }
 
 [data-design='blocks'] {
-  /* --- Drop area --------------------------------------------------------- */
-
-  /* Yellow in both registers, so its text colours are fixed too. */
-  [data-slot='dropzone'][data-compact='false'] {
-    --foreground: var(--blocks-signal-ink);
-    --muted-foreground: #3b3215;
-    --success: var(--blocks-signal-ink);
-    --brand: #0b3c5d;
-    --brand-hover: #082c45;
-    --primary-foreground: #ffffff;
-
-    min-height: 19rem;
-    border: 2px dashed #6b4c00;
-    background: var(--blocks-signal);
-    color: var(--blocks-signal-ink);
-  }
-
-  [data-slot='dropzone'][data-compact='false']:hover,
-  [data-slot='dropzone'][data-compact='false'][data-active='true'] {
-    border-color: var(--blocks-signal-ink);
-    border-style: solid;
-    background: #f8c755;
-  }
-
-  [data-slot='dropzone'][data-compact='false']:focus-visible {
-    outline-color: #0b3c5d;
-  }
-
-  &.dark [data-slot='dropzone'][data-compact='false']:focus-visible {
-    outline-color: #ffffff;
-  }
-
-  [data-slot='dropzone'] .dropzone-icon {
-    border-color: transparent;
-    color: var(--foreground);
-  }
-
-  [data-slot='dropzone'] .dropzone-icon svg {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  [data-slot='dropzone'][data-compact='false'] .dropzone-title {
-    font-size: 1.625rem;
-    line-height: 1.2;
-  }
-
   /* Yellow is the answer before and after, so one becomes the other. */
   [data-slot='dropzone'][data-compact='false'],
   .saving-panel {
@@ -193,34 +156,6 @@
       animation: view-arrive var(--motion-deliberate) 60ms var(--motion-ease)
         both;
     }
-  }
-
-  /* --- Page sections ----------------------------------------------------- */
-
-  [data-slot='tool-list'] a {
-    margin-bottom: 0.5rem;
-    background: var(--surface);
-    padding-inline: 1.25rem;
-  }
-
-  [data-slot='tool-list'] a:hover {
-    background: var(--surface-raised);
-  }
-
-  [data-slot='tool-list'],
-  [data-slot='tool-list'] > * {
-    border: 0;
-  }
-
-  [data-slot='tool-list'] a > span:first-child {
-    border-color: transparent;
-    background: var(--blocks-navy);
-    color: #ffffff;
-  }
-
-  [data-slot='page-band'] {
-    border: 0;
-    background: var(--surface);
   }
 
   /* --- Size as squares --------------------------------------------------- */

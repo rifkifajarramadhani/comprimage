@@ -156,14 +156,25 @@ export function Dropzone({
         aria-busy={busy}
         aria-disabled={busy}
         className={cn(
+          'group relative flex cursor-pointer items-center justify-center border text-center transition-[background-color,border-color,box-shadow] duration-150 focus-within:ring-2 focus-within:ring-ring/25 terminal:outline-none',
           compact
-            ? 'group relative flex min-h-11 cursor-pointer items-center justify-center rounded-sm border px-4 text-center transition-[background-color,border-color,box-shadow] duration-150 terminal:outline-none focus-within:ring-2 focus-within:ring-ring/25'
-            : 'group relative flex min-h-64 cursor-pointer flex-col items-center justify-center gap-4 rounded-sm border border-dashed px-6 py-12 text-center transition-[background-color,border-color,box-shadow] duration-150 terminal:outline-none focus-within:ring-2 focus-within:ring-ring/25',
-          busy
-            ? 'cursor-wait border-input bg-background'
-            : isDragActive
-              ? 'border-primary bg-brand-soft'
-              : 'border-input bg-background hover:border-primary hover:bg-surface',
+            ? [
+                'min-h-11 rounded-sm px-4',
+                busy || !isDragActive
+                  ? 'border-input bg-background'
+                  : 'border-primary bg-brand-soft',
+                !busy &&
+                  !isDragActive &&
+                  'hover:border-primary hover:bg-surface',
+              ]
+            : [
+                'min-h-72 flex-col gap-4 rounded-2xl border-dashed border-[color-mix(in_srgb,var(--brand)_38%,var(--line))] bg-surface px-6 py-12 hover:border-brand hover:bg-brand-soft data-[active=true]:border-brand data-[active=true]:bg-brand-soft',
+                // Yellow in both themes, so its text colours are fixed too: see
+                // the drop area palette in blocks.css.
+                'blocks:min-h-76 blocks:rounded-none blocks:border-2 blocks:border-signal-edge blocks:bg-signal blocks:text-signal-ink blocks:focus-visible:outline-navy blocks:dark:focus-visible:outline-white',
+                'blocks:hover:border-solid blocks:hover:border-signal-ink blocks:hover:bg-signal-hover blocks:data-[active=true]:border-solid blocks:data-[active=true]:border-signal-ink blocks:data-[active=true]:bg-signal-hover',
+              ],
+          busy && 'cursor-wait',
         )}
       >
         <input {...getInputProps()} aria-label="Upload image" />
@@ -176,11 +187,18 @@ export function Dropzone({
           </SectionLabel>
         )}
         {!compact && (
-          <span className="dropzone-icon border-border text-muted-foreground flex size-11 items-center justify-center rounded-sm border">
+          <span className="flex size-11 items-center justify-center rounded-sm bg-brand-soft text-brand blocks:bg-transparent blocks:text-foreground">
             {busy ? (
-              <Loader2 className="size-6 animate-spin" aria-hidden />
+              <Loader2
+                className="size-6 animate-spin blocks:size-10"
+                aria-hidden
+              />
             ) : (
-              <ImageUp className="size-6" aria-hidden />
+              // Lifts to meet the file, then waits for it to land.
+              <ImageUp
+                className="size-6 ease-arrive motion-safe:transition-transform motion-safe:duration-(--motion-deliberate) motion-safe:group-hover:-translate-y-1 motion-safe:group-data-[active=true]:translate-y-0 motion-safe:group-data-[active=true]:animate-drop-ready blocks:size-10"
+                aria-hidden
+              />
             )}
           </span>
         )}
@@ -200,7 +218,7 @@ export function Dropzone({
         ) : (
           <>
             <div className="flex flex-col items-center gap-2">
-              <p className="dropzone-title text-foreground text-sm font-semibold">
+              <p className="text-sm font-semibold text-foreground blocks:text-[1.625rem] blocks:leading-[1.2]">
                 {busy
                   ? cancelled
                     ? 'Cancelling import…'
@@ -261,7 +279,7 @@ export function Dropzone({
           // A new key repeats the shake when the same file is refused again.
           key={attempt}
           role="alert"
-          className="motion-refuse text-danger space-y-1 text-sm"
+          className="animate-refuse text-danger space-y-1 text-sm"
         >
           {errors.map(({ file, reason }, index) => (
             <li key={`${index}-${file.name}`} className="break-words">

@@ -16,6 +16,7 @@ import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
 import { useDesign } from '#/hooks/use-design.ts'
 import { useImageStore } from '#/stores/image-store.ts'
 import { createSeoHead, jsonLdScript, SITE_JSON_LD } from '#/lib/seo.ts'
+import { cn } from '#/lib/utils.ts'
 import {
   PageTitle,
   SectionHeading,
@@ -42,30 +43,39 @@ export const Route = createFileRoute('/')({
 // Measured in this app with its default settings, not an estimate.
 const EXAMPLE = { original: 1_322_350, output: 245_555 }
 
+// Each tool's icon does what the tool does.
 const TOOLS = [
   {
     to: '/resize',
     icon: Maximize2,
     title: 'Resize',
     body: 'Change dimensions and resolution',
+    motion:
+      'motion-safe:group-hover:scale-72 motion-safe:group-focus-visible:scale-72',
   },
   {
     to: '/upscale',
     icon: ImageUpscale,
     title: 'Upscale',
     body: 'Enlarge up to 4× without AI',
+    motion:
+      'motion-safe:group-hover:scale-130 motion-safe:group-focus-visible:scale-130',
   },
   {
     to: '/compress',
     icon: FileDown,
     title: 'Compress',
     body: 'Reduce file size with smart options',
+    motion:
+      'motion-safe:group-hover:scale-y-72 motion-safe:group-focus-visible:scale-y-72',
   },
   {
     to: '/convert',
     icon: Repeat2,
     title: 'Convert',
     body: 'Change format without extra steps',
+    motion:
+      'motion-safe:group-hover:rotate-180 motion-safe:group-focus-visible:rotate-180',
   },
 ] as const
 
@@ -167,20 +177,19 @@ function Home() {
             className="border-border lg:border-l lg:pl-8 blocks:border-0 blocks:pl-0"
           >
             <SectionLabel className="mb-6">Tools</SectionLabel>
-            <div
-              data-slot="tool-list"
-              className="border-border divide-border divide-y border-y"
-            >
+            <div className="divide-y border-y blocks:divide-y-0 blocks:border-y-0">
               {TOOLS.map((tool) => (
                 <Link
                   key={tool.to}
                   to={tool.to}
-                  className="group hover:bg-surface focus-visible:bg-brand-soft flex min-h-28 items-center gap-5 px-2 py-5 terminal:outline-none transition-colors sm:px-4"
+                  className="group flex min-h-28 items-center gap-5 px-2 py-5 transition-colors hover:bg-surface focus-visible:bg-brand-soft sm:px-4 terminal:outline-none blocks:mb-2 blocks:bg-surface blocks:px-5 blocks:hover:bg-surface-raised"
                 >
-                  <span className="text-foreground group-hover:border-primary group-hover:text-brand flex size-12 shrink-0 items-center justify-center rounded-sm border transition-colors">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-sm border text-foreground transition-colors group-hover:border-primary group-hover:text-brand blocks:border-transparent blocks:bg-navy blocks:text-white">
                     <tool.icon
-                      className="tool-icon size-5"
-                      data-tool={tool.to.slice(1)}
+                      className={cn(
+                        'size-5 motion-safe:transition-transform motion-safe:duration-320 motion-safe:ease-arrive',
+                        tool.motion,
+                      )}
                       aria-hidden
                     />
                   </span>
@@ -209,7 +218,7 @@ function Home() {
         </section>
       </Container>
 
-      <div data-slot="page-band" className="border-border border-y">
+      <div className="border-y blocks:border-y-0 blocks:bg-surface">
         <Container className="grid gap-10 py-10 lg:grid-cols-2 lg:gap-0">
           <section className="lg:border-border lg:border-r lg:pr-10">
             <SectionLabel as="h2">Built for visible quality</SectionLabel>
