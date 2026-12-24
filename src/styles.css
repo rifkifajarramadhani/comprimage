@@ -180,6 +180,21 @@ select {
     background: var(--mark-signal);
   }
 
+  /* The full row needs 364px. Tighten it first, then drop the mark, so the name
+     and every 44px target stay on screen down to 320px. */
+  @media (max-width: 380px) {
+    [data-slot='site-header'] > div {
+      gap: 0.5rem;
+      padding-inline: 0.875rem;
+    }
+  }
+
+  @media (max-width: 350px) {
+    [data-slot='wordmark'] > :first-child:not(.wordmark-name) {
+      display: none;
+    }
+  }
+
   [data-slot='dropzone'][data-compact='false'] {
     min-height: 18rem;
     border-radius: 1rem;
