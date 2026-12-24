@@ -52,7 +52,7 @@ export function ChoiceGroup<T extends string>({
           <label
             key={option.value}
             className={cn(
-              'relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-1 text-sm font-medium whitespace-nowrap text-ink transition-colors duration-(--motion-fast) ease-arrive [--choice:var(--info)] hover:bg-brand-soft',
+              'relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-1 text-sm leading-normal font-medium whitespace-nowrap text-ink transition-colors duration-(--motion-fast) ease-arrive [--choice:var(--info)] hover:bg-brand-soft',
               'has-checked:text-choice-ink has-focus-visible:z-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus',
               'has-disabled:cursor-not-allowed has-disabled:text-muted-foreground has-disabled:opacity-65',
               joined
