@@ -1,5 +1,6 @@
-/* Shared motion: tokens and the transitions between views. Motion that belongs
-   to one design lives in that design's stylesheet. See "Motion" in DESIGN.md. */
+/* All motion that a utility cannot express: tokens, keyframes, view transitions
+   and sequences. This is the only place for hand-written rules, and they select
+   `data-slot`, never a class. See "Styling" and "Motion" in DESIGN.md. */
 
 :root {
   --motion-fast: 150ms;
@@ -17,8 +18,7 @@
 
 /* --- Animations ---------------------------------------------------------- */
 
-/* Used as `animate-*` utilities, behind `motion-safe:` where the movement is
-   more than a fade. */
+/* Used as `animate-*` utilities, behind `motion-safe:` when something moves. */
 @theme {
   --animate-options-open: options-open var(--motion-deliberate)
     var(--motion-ease);
@@ -107,6 +107,8 @@
     --split: 100%;
   }
 }
+
+/* --- Feedback ------------------------------------------------------------ */
 
 @keyframes drop-ready {
   from {

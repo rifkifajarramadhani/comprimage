@@ -279,7 +279,7 @@ export function Dropzone({
           // A new key repeats the shake when the same file is refused again.
           key={attempt}
           role="alert"
-          className="animate-refuse text-danger space-y-1 text-sm"
+          className="motion-safe:animate-refuse text-danger space-y-1 text-sm"
         >
           {errors.map(({ file, reason }, index) => (
             <li key={`${index}-${file.name}`} className="break-words">
