@@ -15,6 +15,7 @@ import { transitionView } from '#/lib/view-transition.ts'
 import { zipBlobs } from '#/lib/zip.ts'
 import type { ZipEntry } from '#/lib/zip.ts'
 import { useImageQueue } from '#/hooks/use-image-queue.ts'
+import { FINAL_ACTION } from '#/components/common/action.ts'
 import { Container } from '#/components/layout/Container.tsx'
 import { PageIntro } from '#/components/layout/PageIntro.tsx'
 import { PrivacyNote } from '#/components/common/PrivacyNote.tsx'
@@ -27,6 +28,7 @@ import { useDesign } from '#/hooks/use-design.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
+import { cn } from '#/lib/utils.ts'
 import { SectionLabel } from '#/components/common/Typography.tsx'
 
 const STEPS = [
@@ -100,7 +102,8 @@ function BatchPage() {
   } = useImageQueue(options)
 
   // The empty page is prerendered, so it switches designs through CSS alone.
-  const design = items.length > 0 ? activeDesign : 'terminal'
+  const loaded = items.length > 0
+  const design = loaded ? activeDesign : 'terminal'
 
   // Aggregate savings across everything that has finished, plus total source size.
   const totals = useMemo(() => {
@@ -160,24 +163,31 @@ function BatchPage() {
         title="Batch compress and convert images"
         description="Apply one output setting to a group of images and download the finished files together as a ZIP."
         className="mb-6"
-        condensed={items.length > 0}
+        condensed={loaded}
       />
 
       <div
-        data-slot="batch"
-        data-loaded={items.length > 0}
-        className="grid lg:grid-cols-[280px_minmax(0,1fr)]"
+        className={cn(
+          'grid lg:grid-cols-[280px_minmax(0,1fr)]',
+          // Blocks: one column in the order saving, files, choices, Download,
+          // then files on the left and the rest in a rail on the right.
+          loaded
+            ? 'blocks:flex blocks:flex-col blocks:gap-4 blocks:lg:grid blocks:lg:grid-cols-[minmax(0,1fr)_21.5rem] blocks:lg:gap-x-6'
+            : 'blocks:block',
+        )}
       >
         <aside
-          data-slot="batch-options"
-          className="border-border h-fit border p-5 lg:sticky lg:top-[72px] lg:border-r-0"
+          className={cn(
+            'h-fit border p-5 lg:sticky lg:top-[72px] lg:border-r-0',
+            // Nothing to set until there are images.
+            loaded
+              ? 'blocks:contents blocks:lg:top-19 blocks:lg:flex blocks:lg:max-h-[calc(100svh-5.5rem)] blocks:lg:flex-col blocks:lg:border-0 blocks:lg:p-0 blocks:lg:[grid-area:1/2]'
+              : 'blocks:hidden',
+          )}
         >
-          <div
-            data-slot="batch-heading"
-            className="flex items-center justify-between"
-          >
+          <div className="flex items-center justify-between blocks:order-3 blocks:-mb-2 blocks:lg:order-none blocks:lg:mb-0 blocks:lg:min-h-12">
             <SectionLabel as="span">Batch options</SectionLabel>
-            {items.length > 0 && (
+            {loaded && (
               <Button
                 variant="ghost"
                 size="sm"
@@ -192,18 +202,16 @@ function BatchPage() {
             )}
           </div>
           {design === 'blocks' && (
-            <div data-slot="batch-saving">
-              <BatchSaving
-                original={totals.original}
-                output={totals.output}
-                done={doneCount}
-                total={items.length}
-                isProcessing={isProcessing}
-              />
-            </div>
+            <BatchSaving
+              original={totals.original}
+              output={totals.output}
+              done={doneCount}
+              total={items.length}
+              isProcessing={isProcessing}
+            />
           )}
-          <div data-slot="batch-form" className="mt-6 flex flex-col gap-5">
-            <div data-slot="batch-controls" className="contents">
+          <div className="mt-6 flex flex-col gap-5 blocks:contents blocks:lg:mt-0 blocks:lg:flex blocks:lg:min-h-0 blocks:lg:gap-0">
+            <div className="contents blocks:order-3 blocks:grid blocks:gap-5 blocks:bg-surface blocks:p-5 blocks:lg:scrollbar-thin blocks:lg:scrollbar-thumb-line-strong blocks:lg:scrollbar-track-transparent blocks:lg:min-h-0 blocks:lg:overflow-y-auto">
               <OutputControls
                 value={encode}
                 onChange={setEncode}
@@ -212,13 +220,10 @@ function BatchPage() {
                 design={design}
               />
             </div>
-            <div
-              data-slot="batch-download"
-              className="border-border border-t pt-5"
-            >
+            <div className="border-t pt-5 blocks:sticky blocks:bottom-0 blocks:z-10 blocks:order-4 blocks:border-t-0 blocks:bg-background blocks:pt-0 blocks:pb-2.5 blocks:lg:static">
               <Button
                 size="lg"
-                className="w-full"
+                className={FINAL_ACTION}
                 disabled={doneCount === 0 || isProcessing || zipping}
                 onClick={downloadAll}
               >
@@ -228,7 +233,7 @@ function BatchPage() {
                   <Package
                     className={
                       doneCount > 0 && !isProcessing
-                        ? 'motion-ready'
+                        ? 'motion-safe:animate-ready'
                         : undefined
                     }
                     data-icon="inline-start"
@@ -242,22 +247,24 @@ function BatchPage() {
                 </p>
               )}
             </div>
-            <PrivacyNote compact />
+            <PrivacyNote compact className="blocks:order-5" />
           </div>
         </aside>
 
         <div
-          data-slot="batch-queue"
-          className="border-border flex min-w-0 flex-col border p-4 sm:p-5"
+          className={cn(
+            'flex min-w-0 flex-col border p-4 sm:p-5 blocks:border-0 blocks:p-0',
+            loaded && 'blocks:order-2 blocks:lg:[grid-area:1/1]',
+          )}
         >
           <div
             className={
-              items.length > 0
+              loaded
                 ? 'mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'
                 : undefined
             }
           >
-            {items.length > 0 && (
+            {loaded && (
               <div className="blocks:sr-only">
                 <h2 className="text-foreground text-lg font-semibold">
                   Process images in bulk
@@ -269,7 +276,7 @@ function BatchPage() {
             )}
             <Dropzone
               multiple
-              compact={items.length > 0}
+              compact={loaded}
               onImages={openImages}
               getExistingUsage={getUsage}
               resetKey={importResetKey}
@@ -295,7 +302,7 @@ function BatchPage() {
             <>
               {design === 'blocks' && (
                 <SizeBlocks
-                  className="batch-blocks"
+                  className="mb-3"
                   original={
                     doneCount > 0 ? totals.original : totals.allOriginal
                   }
@@ -306,11 +313,11 @@ function BatchPage() {
               <BatchList items={items} onRemove={removeImage} />
               <div
                 role="status"
-                data-slot="batch-status"
-                className="border-border relative mt-0 flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b px-4 py-3 text-xs"
+                className="relative flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b px-4 py-3 text-xs blocks:border-x-0 blocks:border-t blocks:border-b-0 blocks:bg-surface blocks:px-5"
               >
+                {/* How much of the queue is finished. It fills before it fades. */}
                 <span
-                  className="batch-progress"
+                  className="absolute inset-x-0 -top-px h-[3px] origin-left bg-brand opacity-0 [transition:transform_var(--motion-layout)_var(--motion-ease),opacity_var(--motion-deliberate)_var(--motion-layout)] data-[active=true]:opacity-100 data-[active=true]:delay-0"
                   data-active={isProcessing}
                   style={{
                     transform: `scaleX(${(doneCount + errorCount) / items.length})`,
@@ -334,7 +341,10 @@ function BatchPage() {
                 )}
                 {!isProcessing && doneCount > 0 && (
                   <span className="text-success inline-flex items-center gap-2 font-medium">
-                    <CheckCircle2 className="motion-pop size-3.5" aria-hidden />
+                    <CheckCircle2
+                      className="motion-safe:animate-pop size-3.5"
+                      aria-hidden
+                    />
                     {errorCount > 0
                       ? `${doneCount} of ${items.length} done`
                       : 'All done'}

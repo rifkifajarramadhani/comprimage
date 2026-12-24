@@ -198,11 +198,6 @@
   }
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
 .surface {
   border: 1px solid var(--line);
   border-radius: var(--design-radius-md);
