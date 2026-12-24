@@ -81,6 +81,8 @@ Technical values, dimensions, and file sizes use JetBrains Mono at 12–14px.
 - FAQ: dedicated `/faq` page with search, topic filters, native disclosure
   accordions, and shared FAQPage structured data. Tool guides link to it rather
   than repeat the full question list.
+- About: a plain headline, then ruled sections with the heading beside its
+  content on wide screens. Limits are read from `src/lib/image-limits.ts`.
 - Settings: grouped rows separated by hairlines. Theme stays in the header and
   design selection remains in Settings.
 

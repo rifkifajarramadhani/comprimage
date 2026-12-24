@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import ArrowRight from 'lucide-react/icons/arrow-right'
-import Cpu from 'lucide-react/icons/cpu'
-import Eye from 'lucide-react/icons/eye'
-import FileImage from 'lucide-react/icons/file-image'
-import LockKeyhole from 'lucide-react/icons/lock-keyhole'
-import ScanSearch from 'lucide-react/icons/scan-search'
-import ShieldCheck from 'lucide-react/icons/shield-check'
+import type { ReactNode } from 'react'
 import { Container } from '#/components/layout/Container.tsx'
-import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { PageIntro } from '#/components/layout/PageIntro.tsx'
+import {
+  MAX_BATCH_IMAGES,
+  MAX_BATCH_PIXELS,
+  MAX_FILE_BYTES,
+  MAX_IMAGE_PIXELS,
+} from '#/lib/image-limits.ts'
 import { createSeoHead } from '#/lib/seo.ts'
 
 export const Route = createFileRoute('/about')({
@@ -18,142 +18,220 @@ export const Route = createFileRoute('/about')({
       path: '/about',
       title: 'How Comprimage Processes Images Privately | Comprimage',
       description:
-        'Learn how Comprimage uses modern codecs, progressive resizing, and perceptual quality checks to process images locally in your browser.',
+        'Learn how Comprimage opens, resizes, and saves images inside your browser, which format to choose, and what stays on your device.',
       breadcrumb: 'About',
     }),
 })
 
-const PIPELINE = [
+const STEPS = [
   {
-    icon: FileImage,
-    title: 'Decode',
-    body: 'Your browser opens the source into raw pixels. No server or upload is involved.',
+    title: 'Open',
+    body: 'Your browser reads the file straight from your device and turns it into pixels.',
   },
   {
-    icon: ScanSearch,
-    title: 'Resize carefully',
-    body: 'Large reductions happen in progressive steps to protect edges and fine texture.',
+    title: 'Resize, if you ask for it',
+    body: 'Large reductions happen in several smaller steps, which protects edges and fine texture. Enlarging uses Lanczos for photos and hqx for pixel art. Neither one invents detail.',
   },
   {
-    icon: Cpu,
-    title: 'Encode locally',
-    body: 'A WebAssembly codec runs in a background worker so the interface stays responsive.',
+    title: 'Save in the new format',
+    body: 'The encoder runs in the background, so the page stays responsive. Auto quality tries several settings and keeps the smallest file that still looks close to the original.',
+  },
+  {
+    title: 'Compare before you download',
+    body: 'The original and the result sit side by side with their exact sizes. Nothing is saved until you choose to download it.',
   },
 ] as const
 
-const DETAILS = [
+const FORMATS = [
   {
-    icon: Eye,
-    title: 'Quality-aware compression',
-    body: 'Auto quality searches for the smallest result that still meets a perceptual SSIM target instead of relying on a guessed slider value.',
+    name: 'WebP',
+    codec: 'libwebp',
+    use: 'A good default for the web. Small files, transparency, and wide support.',
   },
   {
-    icon: Cpu,
-    title: 'Professional codecs',
-    body: 'MozJPEG, libwebp, AVIF, and JPEG XL provide modern output formats and fine control over effort, subsampling, and lossless modes.',
+    name: 'JPG',
+    codec: 'MozJPEG',
+    use: 'Photos that have to open everywhere. It has no transparency.',
   },
   {
-    icon: LockKeyhole,
-    title: 'A stronger privacy model',
-    body: 'The app never receives your image data because there is no upload endpoint. Every decode, resize, and encode runs entirely in your browser.',
+    name: 'PNG',
+    codec: 'OxiPNG',
+    use: 'Screenshots, logos, and graphics where every pixel must stay the same.',
+  },
+  {
+    name: 'AVIF',
+    codec: 'libaom',
+    use: 'Often the smallest photo, with transparency. It takes longer to save.',
+  },
+  {
+    name: 'JPEG XL',
+    codec: 'libjxl',
+    use: 'High-quality photos, when the apps you use can open it.',
   },
 ] as const
+
+const PRIVACY = [
+  {
+    title: 'Your images are never uploaded',
+    body: 'There is no upload service behind this site. Opening, resizing, and saving all happen in your browser.',
+  },
+  {
+    title: 'Closing the tab clears them',
+    body: 'Images are held in memory while you work. Only your preferences, such as theme and default format, are remembered on this device.',
+  },
+  {
+    title: 'Photo metadata is left behind',
+    body: 'Results are built from pixels alone, so camera details and location tags are not copied into the new file. Keep the original if you need them.',
+  },
+] as const
+
+const megapixels = (pixels: number) => `${pixels / 1_000_000} MP`
+
+const LIMITS = [
+  { label: 'File size', value: `${MAX_FILE_BYTES / 1024 ** 2} MiB` },
+  { label: 'Image size', value: megapixels(MAX_IMAGE_PIXELS) },
+  { label: 'Images in a batch', value: String(MAX_BATCH_IMAGES) },
+  { label: 'Batch total', value: megapixels(MAX_BATCH_PIXELS) },
+] as const
+
+const TEXT_LINK =
+  'text-brand inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring'
+
+/** A titled row: heading on the left, content beside it on wide screens. */
+function Section({
+  title,
+  intro,
+  children,
+}: {
+  title: string
+  intro: string
+  children: ReactNode
+}) {
+  return (
+    <section className="border-border grid gap-6 border-t py-10 sm:py-12 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <h2 className="text-foreground text-2xl font-bold tracking-[-0.03em]">
+          {title}
+        </h2>
+        <p className="text-muted-foreground mt-3 max-w-prose text-sm leading-6">
+          {intro}
+        </p>
+      </div>
+      <div className="min-w-0 max-w-3xl">{children}</div>
+    </section>
+  )
+}
 
 function AboutPage() {
   return (
-    <Container className="py-7 sm:py-9">
-      <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-        <div className="lg:sticky lg:top-24 lg:h-fit">
-          <PageIntro
-            title="Small files, without the mush"
-            command="comprimage explain"
-            description="Comprimage pairs modern codecs with careful resizing so you can reduce image weight without giving up the detail that matters."
-          />
-          <div className="border-success/40 bg-success-soft text-success mt-7 flex items-start gap-3 rounded-sm border p-4 text-sm leading-6">
-            <ShieldCheck className="mt-0.5 size-5 shrink-0" aria-hidden />
-            <p>
-              Every decode, resize, comparison, and encode happens on this
-              device. Your images are never sent anywhere.
-            </p>
-          </div>
-          <Link
-            to="/compress"
-            data-slot="cta"
-            className="border-primary text-brand hover:bg-brand-soft mt-7 inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold"
-          >
-            Try it on an image
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </div>
-
-        <div className="flex flex-col gap-12">
-          <section>
-            <h2 className="terminal-label">
-              <BracketLabel>a three-step local pipeline</BracketLabel>
-            </h2>
-            <p className="text-body-text mt-3 max-w-2xl leading-7">
-              The order matters: decode faithfully, resize without a destructive
-              jump, then encode for the chosen destination.
-            </p>
-            <ol className="border-border mt-6 border-y">
-              {PIPELINE.map(({ icon: Icon, title, body }, index) => (
-                <li
-                  key={title}
-                  className="border-border grid gap-4 border-b py-6 last:border-b-0 sm:grid-cols-[48px_1fr]"
-                >
-                  <span className="border-border text-foreground flex size-11 items-center justify-center rounded-sm border">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <div>
-                    <h3 className="text-foreground font-semibold">
-                      {index + 1}. {title}
-                    </h3>
-                    <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-6">
-                      {body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section>
-            <h2 className="terminal-label">
-              <BracketLabel>why the result holds up</BracketLabel>
-            </h2>
-            <div className="mt-6 grid gap-7 sm:grid-cols-2">
-              {DETAILS.map(({ icon: Icon, title, body }, index) => (
-                <article
-                  key={title}
-                  className={
-                    index === 2 ? 'sm:col-span-2 sm:max-w-2xl' : undefined
-                  }
-                >
-                  <Icon className="text-brand size-5" aria-hidden />
-                  <h3 className="text-foreground mt-3 font-semibold">
-                    {title}
-                  </h3>
-                  <p className="text-muted-foreground mt-2 text-sm leading-6">
-                    {body}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="surface-subtle p-5 sm:p-6">
-            <p className="terminal-label mb-4">[ formats and control ]</p>
-            <h2 className="text-foreground font-semibold">
-              Formats and control
-            </h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-6">
-              Export JPG, PNG, WebP, AVIF, or JPEG XL. Lossy formats expose
-              quality and effort controls; supported codecs also offer lossless
-              output and chroma subsampling choices.
-            </p>
-          </section>
-        </div>
+    <Container className="quiet-page py-12 sm:py-16">
+      <PageIntro
+        title="Small files, without the mush"
+        description="Comprimage makes images smaller, larger, or a different format without sending them anywhere. Here is what it does to your file, and what it leaves alone."
+        className="max-w-3xl"
+      />
+      <div className="mt-7 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mb-16">
+        <Link
+          to="/compress"
+          data-slot="cta"
+          className="border-primary text-brand hover:bg-brand-soft inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Compress an image
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+        <Link to="/faq" className={TEXT_LINK}>
+          Read the FAQ
+        </Link>
       </div>
+
+      <Section
+        title="From file to result"
+        intro="What happens when you work on an image, in order."
+      >
+        <ol className="divide-border divide-y">
+          {STEPS.map(({ title, body }, index) => (
+            <li
+              key={title}
+              className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-6 first:pt-0 last:pb-0"
+            >
+              <span
+                className="border-border text-brand mono flex size-10 items-center justify-center rounded-sm border text-sm font-semibold"
+                aria-hidden
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="text-foreground font-semibold">{title}</h3>
+                <p className="text-body-text mt-1 text-sm leading-6">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section
+        title="Choosing a format"
+        intro="Each format has its own encoder, shown under its name. All of them except JPG can also save without losing any quality."
+      >
+        <table className="w-full text-left text-sm leading-6">
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">Format and encoder</th>
+              <th scope="col">Best for</th>
+            </tr>
+          </thead>
+          <tbody className="divide-border divide-y">
+            {FORMATS.map(({ name, codec, use }) => (
+              <tr key={name} className="align-top">
+                <th
+                  scope="row"
+                  className="text-foreground w-28 py-4 pr-4 font-semibold sm:w-44"
+                >
+                  {name}
+                  <span className="text-muted-foreground mono block text-xs font-normal">
+                    {codec}
+                  </span>
+                </th>
+                <td className="text-body-text py-4">{use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <Link to="/convert" className={`${TEXT_LINK} mt-4`}>
+          Convert an image
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      </Section>
+
+      <Section
+        title="What stays private"
+        intro="The page has to load before you can use it. After that, your images stay on this device."
+      >
+        <ul className="flex flex-col gap-7">
+          {PRIVACY.map(({ title, body }) => (
+            <li key={title}>
+              <h3 className="text-foreground font-semibold">{title}</h3>
+              <p className="text-body-text mt-1 text-sm leading-6">{body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        title="Limits"
+        intro="Your device does the work, so these keep it from running out of memory."
+      >
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          {LIMITS.map(({ label, value }) => (
+            <div key={label} className="flex flex-col gap-1">
+              <dt className="text-muted-foreground text-sm">{label}</dt>
+              <dd className="text-foreground mono text-xl font-semibold">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
     </Container>
   )
 }
