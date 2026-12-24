@@ -103,7 +103,8 @@ Technical values, dimensions, and file sizes use JetBrains Mono at 12–14px.
 - Home: one clear promise, one upload action, a short tool list, and a compact
   privacy explanation.
 - Tool workspace: short intro, large upload or result surface, preview-first
-  content, and a 340px inspector rail on wide screens.
+  content, and a 340px inspector rail on wide screens. The image stays in view
+  while a longer rail scrolls.
 - Controls: grouped by task with visible labels. Advanced options stay below
   the primary choices.
 - FAQ: dedicated `/faq` page with search, topic filters, native disclosure
@@ -125,8 +126,7 @@ final state.
 
 ## Responsive behavior
 
-Below 1024px, the inspector rail stacks below the preview and loses its sticky
-position. Below 768px, the header navigation collapses, page gutters are 20px,
+Below 1024px, the inspector rail and the preview stack, and neither is sticky. Below 768px, the header navigation collapses, page gutters are 20px,
 and interactive targets are at least 44px. The FAQ category list becomes a
 horizontally scrollable row above the questions. Long filenames truncate
 visually while preserving their full accessible names.

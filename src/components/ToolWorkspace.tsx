@@ -69,7 +69,9 @@ export function ToolWorkspace({
           <Dropzone onImage={openImage} />
         </div>
       ) : (
-        <div className="grid animate-page-arrive items-start overflow-hidden rounded-[0.875rem] border bg-surface lg:grid-cols-[340px_minmax(0,1fr)]">
+        // Clipped, not hidden: `overflow-hidden` would stop the columns sticking.
+        // The shorter one, usually the image, stays in view beside the other.
+        <div className="grid animate-page-arrive items-start overflow-clip rounded-[0.875rem] border bg-surface lg:grid-cols-[340px_minmax(0,1fr)]">
           <aside className="overflow-hidden border-r bg-surface lg:sticky lg:top-[72px]">
             <div className="border-border flex items-start gap-3 border-b p-4">
               <img
@@ -125,7 +127,7 @@ export function ToolWorkspace({
             </div>
           </aside>
 
-          <div className="flex min-w-0 flex-col bg-surface-subtle">
+          <div className="flex min-w-0 flex-col bg-surface-subtle lg:sticky lg:top-[72px]">
             {result ? (
               <Stats source={source} result={result} />
             ) : (
