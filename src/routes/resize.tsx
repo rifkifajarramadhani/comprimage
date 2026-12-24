@@ -78,7 +78,6 @@ function ResizePage() {
   return (
     <ToolWorkspace
       title="Resize images"
-      command="comprimage resize"
       description="Change dimensions while keeping the result crisp. Aspect ratio stays locked and upscaling is blocked by default."
       options={options}
       controls={

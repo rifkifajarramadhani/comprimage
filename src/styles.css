@@ -427,50 +427,6 @@ select {
   transform: scaleX(1);
 }
 
-.command-title {
-  color: var(--ink);
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.12;
-}
-
-[data-design='terminal'] .command-title {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  letter-spacing: -0.055em;
-}
-
-[data-design='terminal'] .command-prompt,
-[data-design='terminal'] .command-caret {
-  display: none;
-}
-
-.command-prompt,
-.command-caret {
-  color: var(--brand);
-}
-
-.command-caret {
-  display: inline-block;
-  width: 0.52ch;
-  height: 1.02em;
-  margin-left: 0.12ch;
-  background: currentColor;
-  vertical-align: -0.1em;
-  animation: command-caret 1.05s step-end infinite;
-}
-
-@keyframes command-caret {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  50.01%,
-  100% {
-    opacity: 0;
-  }
-}
-
 .status-success {
   color: var(--success);
 }
@@ -507,9 +463,5 @@ select {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .command-caret {
-    opacity: 1;
   }
 }

@@ -158,7 +158,6 @@ function BatchPage() {
     <Container className="py-7 sm:py-9">
       <PageIntro
         title="Batch compress and convert images"
-        command="comprimage batch"
         description="Apply one output setting to a group of images and download the finished files together as a ZIP."
         className="mb-6"
       />

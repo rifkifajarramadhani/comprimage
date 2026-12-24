@@ -76,7 +76,6 @@ function ConvertPage() {
   return (
     <ToolWorkspace
       title="Convert formats"
-      command="comprimage convert"
       description="Change between JPG, PNG, WebP, AVIF, and JPEG XL with local WebAssembly codecs."
       options={options}
       controls={

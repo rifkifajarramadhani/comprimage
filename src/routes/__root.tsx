@@ -74,13 +74,7 @@ function NotFoundPage() {
           <ImageOff className="size-7" aria-hidden />
         </span>
         <p className="terminal-label mt-6">[ error 404 ]</p>
-        <h1 className="command-title mt-4">
-          <span className="command-prompt" aria-hidden>
-            ${' '}
-          </span>
-          page not found
-          <span className="command-caret" aria-hidden />
-        </h1>
+        <h1 className="page-title mt-4">Page not found</h1>
         <p className="page-description mt-4">
           That URL doesn&apos;t match anything here. Check the address or head
           back to the home page.

@@ -95,7 +95,6 @@ function SettingsPage() {
     <Container className="py-7 sm:py-9">
       <PageIntro
         title="Settings"
-        command="comprimage config"
         description="Choose how Comprimage behaves on this device."
         className="mb-6"
       />

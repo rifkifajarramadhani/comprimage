@@ -90,7 +90,6 @@ function UpscalePage() {
   return (
     <ToolWorkspace
       title="Upscale images"
-      command="comprimage upscale"
       description="Enlarge photos and pixel art up to 4×, working from your original file. No AI, so nothing is made up."
       options={options}
       controls={

@@ -125,23 +125,6 @@
 
   /* --- Headings ---------------------------------------------------------- */
 
-  /* Terminal shows a decorative command and keeps the real heading for screen
-     readers. Here the real heading is the one on screen. */
-  .command-title > .sr-only {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-  }
-
-  .command-title > [aria-hidden] {
-    display: none;
-  }
-
-  .command-title,
   .page-title {
     max-width: 22ch;
     font-size: clamp(2.125rem, 4.2vw, 3.25rem);
@@ -150,7 +133,6 @@
     line-height: 1.08;
   }
 
-  .command-title::first-letter,
   .terminal-label::first-letter {
     text-transform: uppercase;
   }
@@ -930,8 +912,7 @@
 
   /* Once images are in, the list matters more than the introduction. */
   :has(+ [data-slot='batch'][data-loaded='true']) {
-    .page-title,
-    .command-title {
+    .page-title {
       max-width: none;
       font-size: 1.625rem;
     }

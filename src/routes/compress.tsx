@@ -69,7 +69,6 @@ function CompressPage() {
   return (
     <ToolWorkspace
       title="Compress images"
-      command="comprimage compress"
       description="Reduce file size at the same dimensions and see the result update as you tune quality."
       options={options}
       controls={

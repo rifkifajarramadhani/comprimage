@@ -20,14 +20,12 @@ import { Button } from '#/components/ui/button.tsx'
 export function ToolWorkspace({
   title,
   description,
-  command,
   options,
   controls,
   guide,
 }: {
   title: string
   description: string
-  command: string
   options: ProcessOptions
   controls: React.ReactNode
   guide?: React.ReactNode
@@ -64,7 +62,6 @@ export function ToolWorkspace({
         data-slot="tool-intro"
         className="mb-8 flex flex-col gap-3 lg:max-w-3xl"
       >
-        <p className="terminal-label">{command.replace('comprimage ', '')}</p>
         <h1 className="page-title">{title}</h1>
         <p className="page-description">{description}</p>
       </header>
