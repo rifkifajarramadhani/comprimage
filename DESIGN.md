@@ -26,9 +26,37 @@ active design is the `data-design` attribute on `<html>`. Quiet Studio is the
 site default. The Settings picker remains available for visitors who prefer the
 Blocks design.
 
-To add a design, register it in `src/lib/design.ts`, add its stylesheet, and
-import that stylesheet in `src/styles.css`. Leave the other design files alone so
-switching back restores them exactly.
+To add a design, register it in `src/lib/design.ts`, add its tokens in
+`src/styles/designs/<id>.css`, import that file in `src/styles.css`, and add a
+`@custom-variant` for it beside `terminal` and `blocks`. Leave the other design
+files alone so switching back restores them exactly.
+
+## Styling
+
+Styles are Tailwind utilities in the markup. Plain CSS is for motion that a
+utility cannot express.
+
+| File | Holds |
+| --- | --- |
+| `src/styles.css` | `@theme` names, variants, and element defaults in `@layer base` |
+| `src/styles/designs/*.css` | Token values for each design, and nothing else |
+| `src/styles/motion.css` | Motion tokens, keyframes, view transitions, sequences |
+
+- Unprefixed utilities are shared. Use `blocks:` or `terminal:` for what differs.
+  A design prefix beats an unprefixed utility, including one with a breakpoint,
+  so repeat the breakpoint after it: `blocks:lg:p-0`.
+- Never write a rule outside a layer to set a look: it beats every utility, and
+  classes in the markup stop working without a warning.
+- When a look repeats, make a component (`PageTitle`, `SectionLabel`,
+  `SavingCard`) or a shared constant (`CTA`), not a CSS class.
+- When a whole area needs other colours, as the Blocks header does, reassign the
+  tokens for its `data-slot` in the design file. Plain utilities then follow.
+- Turn a focus outline off with `terminal:outline-none`, never `outline-none`,
+  so the Blocks focus outline stays. The comparison divider is the exception: it
+  outlines its handle.
+- In `cn()`, put `leading-*` after `text-*`, or the size removes it.
+- Simple transitions are utilities. Named animations are `--animate-*` tokens in
+  `motion.css`, used as `motion-safe:animate-*`. Rules there select `data-slot`.
 
 ## Tokens
 
@@ -58,8 +86,8 @@ copied values in `public/404.html`.
 ### Geometry and spacing
 
 Use the shared 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, and 80px spacing scale.
-Quiet Studio uses 12px radius for primary surfaces, 8px radius for controls, and
-quiet one-pixel borders. Shadows are reserved for overlays. Interactive targets
+Quiet Studio uses 12px radius for primary surfaces (`rounded-panel`), 8px radius
+for controls (`rounded-control`), and quiet one-pixel borders. Shadows are reserved for overlays. Interactive targets
 are at least 40px on desktop and 44px on touch screens.
 
 ### Type scale
@@ -120,8 +148,8 @@ or arbitrary colors, radii, spacing, shadows, or z-index values outside tokens.
 
 File size drawn as countable squares, after Isotype pictorial statistics. It is
 for people who want one smaller file quickly, not for editing. The accessibility
-rules above apply to it unchanged. Everything lives in
-`src/styles/designs/blocks.css`.
+rules above apply to it unchanged. Its tokens are in
+`src/styles/designs/blocks.css` and its styles use the `blocks:` variant.
 
 ### Rules
 
@@ -156,7 +184,7 @@ rules above apply to it unchanged. Everything lives in
 Six white squares step down 3, 2, 1 to one yellow square on navy: many become
 few. Squares are 4 units with 1 unit between them, on a 3×3 grid; the two empty
 places stay empty. `public/comprimage-mark.svg` is the source, and the header
-repeats it in CSS. Icons use whole-pixel units, and maskable icons keep the mark
+repeats it in markup. Icons use whole-pixel units, and maskable icons keep the mark
 inside the central 80% circle. The icons are shared by both designs, because
 files cannot follow a visitor's choice.
 
@@ -192,6 +220,6 @@ flash them.
 ### Building for both designs
 
 - Prerendered markup must be the same in both designs and differ only through
-  CSS: the `blocks:` variant and `data-slot` hooks. Branching in React there
+  CSS: the `blocks:` and `terminal:` variants. Branching in React there
   would flash the wrong design.
 - `useDesign()` may choose a different component only once an image is loaded.
