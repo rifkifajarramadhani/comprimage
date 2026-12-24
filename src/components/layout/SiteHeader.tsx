@@ -19,7 +19,7 @@ function NavLink({
     <Link
       to={item.to}
       data-slot="nav-link"
-      className="relative isolate flex h-14 items-center px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/30"
+      className="relative isolate flex h-14 items-center px-3 text-sm terminal:outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/30"
       activeProps={{ className: 'text-brand font-semibold' }}
       inactiveProps={{
         className:
@@ -73,7 +73,7 @@ export function SiteHeader() {
         <Link
           to="/"
           data-slot="wordmark"
-          className="text-foreground flex shrink-0 items-center rounded-sm text-base font-bold tracking-[-0.04em] outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+          className="text-foreground flex shrink-0 items-center rounded-sm text-base font-bold tracking-[-0.04em] terminal:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
           activeOptions={{ exact: true }}
         >
           <span

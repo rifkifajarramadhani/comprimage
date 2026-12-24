@@ -6,8 +6,10 @@
 @import './styles/designs/blocks.css';
 
 @custom-variant dark (&:is(.dark *));
-/* Markup that only one design shows. Prefer CSS to branching in React wherever
-   the markup is prerendered, so it is right on the first frame. */
+/* Styles for one design only. Unprefixed utilities are shared by both. Prefer
+   these to branching in React wherever the markup is prerendered, so it is right
+   on the first frame. */
+@custom-variant terminal (&:is([data-design='terminal'] *));
 @custom-variant blocks (&:is([data-design='blocks'] *));
 
 /* Component-facing names for the palette the active design provides. */
@@ -71,59 +73,51 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-info: var(--info);
+  --color-line-strong: var(--line-strong);
+  --color-focus: var(--focus);
+  --color-brand-hover: var(--brand-hover);
+  --color-header: var(--header-bg);
+
+  /* Colours with one job, see DESIGN.md. Only Blocks defines the last eight. */
+  --color-mark-signal: var(--mark-signal);
+  --color-signal: var(--blocks-signal);
+  --color-signal-ink: var(--blocks-signal-ink);
+  --color-signal-hover: var(--blocks-signal-hover);
+  --color-signal-edge: var(--blocks-signal-edge);
+  --color-navy: var(--blocks-navy);
+  --color-kept: var(--blocks-kept);
+  --color-well: var(--blocks-well);
+  --color-choice-ink: var(--choice-ink);
 
   --radius-sm: var(--design-radius-sm);
   --radius-md: var(--design-radius-md);
   --radius-lg: var(--design-radius-lg);
   --radius-xl: var(--design-radius-xl);
+  --radius-control: var(--design-radius-control);
+  --radius-panel: var(--design-radius-panel);
+
+  --shadow-overlay: var(--overlay-shadow);
+
+  --ease-arrive: var(--motion-ease);
+  --ease-leave: var(--motion-ease-in);
+  --ease-move: var(--motion-ease-move);
 }
 
-html,
-body,
-#app {
-  min-height: 100%;
-}
-
-html {
-  background: var(--canvas);
-}
-
-body {
-  margin: 0;
-  overflow-x: hidden;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-::selection {
-  background: var(--brand-soft);
-  color: var(--ink);
-}
-
+/* Element defaults only, and always in this layer: a rule outside a layer beats
+   every utility. */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  html {
+    @apply bg-background;
   }
 
-  /* Kept in this layer so a link's own color and underline utilities win. */
-  a {
-    color: inherit;
-    text-decoration: none;
+  /* Every focusable element in Blocks. Switch the browser outline off with
+     `terminal:outline-none`, which leaves this one in place. */
+  [data-design='blocks'] :focus-visible {
+    @apply outline-3 outline-offset-2 outline-focus;
   }
 
   h1,

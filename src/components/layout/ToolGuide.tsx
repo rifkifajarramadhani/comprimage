@@ -81,7 +81,7 @@ export function ToolGuide({
         </div>
         <Link
           to="/faq"
-          className="text-brand inline-flex shrink-0 items-center gap-2 text-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="text-brand inline-flex shrink-0 items-center gap-2 text-sm font-semibold hover:underline terminal:focus-visible:outline-2 terminal:focus-visible:outline-offset-4 terminal:focus-visible:outline-ring"
         >
           Read the FAQ
           <ArrowRight className="size-4" aria-hidden />

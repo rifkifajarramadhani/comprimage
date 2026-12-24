@@ -95,7 +95,7 @@ const LIMITS = [
 ] as const
 
 const TEXT_LINK =
-  'text-brand inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring'
+  'text-brand inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold underline underline-offset-4 hover:decoration-2 terminal:focus-visible:outline-2 terminal:focus-visible:outline-offset-4 terminal:focus-visible:outline-ring'
 
 /** A titled row: heading on the left, content beside it on wide screens. */
 function Section({
@@ -134,7 +134,7 @@ function AboutPage() {
         <Link
           to="/compress"
           data-slot="cta"
-          className="border-primary text-brand hover:bg-brand-soft inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="border-primary text-brand hover:bg-brand-soft inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold transition-colors terminal:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Compress an image
           <ArrowRight className="size-4" aria-hidden />

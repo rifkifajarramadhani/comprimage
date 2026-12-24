@@ -135,7 +135,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script src="/site-config.js" />
         <script dangerouslySetInnerHTML={{ __html: NO_FOUC_SCRIPT }} />
       </head>
-      <body>
+      <body className="overflow-x-hidden bg-background font-sans text-[15px] text-foreground antialiased selection:bg-brand-soft selection:text-ink blocks:text-[1.0625rem] blocks:tabular-nums blocks:accent-brand blocks:caret-brand blocks:selection:bg-signal blocks:selection:text-signal-ink">
         <AppInit />
         <div className="flex min-h-screen flex-col">
           <SiteHeader />

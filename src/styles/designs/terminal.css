@@ -47,6 +47,8 @@
   --design-radius-md: 0.25rem;
   --design-radius-lg: 0.375rem;
   --design-radius-xl: 0.375rem;
+  --design-radius-control: 0.5rem;
+  --design-radius-panel: 0.75rem;
 }
 
 .dark[data-design='terminal'] {

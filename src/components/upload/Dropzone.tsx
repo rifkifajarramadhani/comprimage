@@ -155,8 +155,8 @@ export function Dropzone({
         aria-disabled={busy}
         className={cn(
           compact
-            ? 'group relative flex min-h-11 cursor-pointer items-center justify-center rounded-sm border px-4 text-center transition-[background-color,border-color,box-shadow] duration-150 outline-none focus-within:ring-2 focus-within:ring-ring/25'
-            : 'group relative flex min-h-64 cursor-pointer flex-col items-center justify-center gap-4 rounded-sm border border-dashed px-6 py-12 text-center transition-[background-color,border-color,box-shadow] duration-150 outline-none focus-within:ring-2 focus-within:ring-ring/25',
+            ? 'group relative flex min-h-11 cursor-pointer items-center justify-center rounded-sm border px-4 text-center transition-[background-color,border-color,box-shadow] duration-150 terminal:outline-none focus-within:ring-2 focus-within:ring-ring/25'
+            : 'group relative flex min-h-64 cursor-pointer flex-col items-center justify-center gap-4 rounded-sm border border-dashed px-6 py-12 text-center transition-[background-color,border-color,box-shadow] duration-150 terminal:outline-none focus-within:ring-2 focus-within:ring-ring/25',
           busy
             ? 'cursor-wait border-input bg-background'
             : isDragActive

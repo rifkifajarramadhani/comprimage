@@ -142,7 +142,7 @@ function Home() {
             </p>
             <Link
               to="/batch"
-              className="text-brand mt-6 inline-flex w-fit items-center gap-2 rounded-sm text-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
+              className="text-brand mt-6 inline-flex w-fit items-center gap-2 rounded-sm text-sm font-medium terminal:outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
             >
               Processing a folder? Open batch mode
               <ArrowRight className="size-4" aria-hidden />
@@ -170,9 +170,9 @@ function Home() {
                 <Link
                   key={tool.to}
                   to={tool.to}
-                  className="group hover:bg-surface focus-visible:bg-brand-soft flex min-h-28 items-center gap-5 px-2 py-5 outline-none transition-colors sm:px-4"
+                  className="group hover:bg-surface focus-visible:bg-brand-soft flex min-h-28 items-center gap-5 px-2 py-5 terminal:outline-none transition-colors sm:px-4"
                 >
-                  <span className="border-line-strong text-foreground group-hover:border-primary group-hover:text-brand flex size-12 shrink-0 items-center justify-center rounded-sm border transition-colors">
+                  <span className="text-foreground group-hover:border-primary group-hover:text-brand flex size-12 shrink-0 items-center justify-center rounded-sm border transition-colors">
                     <tool.icon
                       className="tool-icon size-5"
                       data-tool={tool.to.slice(1)}

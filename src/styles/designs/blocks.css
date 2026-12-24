@@ -37,6 +37,8 @@
   --blocks-navy: #0b3c5d;
   --blocks-signal: #f2b632;
   --blocks-signal-ink: #102330;
+  --blocks-signal-hover: #f8c755;
+  --blocks-signal-edge: #6b4c00;
   --blocks-kept: #1c7c54;
   --blocks-gone: #f0c2b7;
   --blocks-added: #d8432b;
@@ -57,6 +59,8 @@
   --design-radius-md: 0;
   --design-radius-lg: 0;
   --design-radius-xl: 0;
+  --design-radius-control: 0;
+  --design-radius-panel: 0;
 
   /* Jost has a small x-height, so the shared size steps run larger. */
   --text-xs: 0.9375rem;
@@ -106,23 +110,6 @@
 }
 
 [data-design='blocks'] {
-  body {
-    font-size: 1.0625rem;
-    font-variant-numeric: tabular-nums;
-    accent-color: var(--brand);
-    caret-color: var(--brand);
-  }
-
-  ::selection {
-    background: var(--blocks-signal);
-    color: var(--blocks-signal-ink);
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-  }
-
   /* --- Headings ---------------------------------------------------------- */
 
   .page-title {

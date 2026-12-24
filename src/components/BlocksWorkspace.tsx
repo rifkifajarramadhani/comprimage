@@ -42,7 +42,7 @@ export function BlocksWorkspace({
           </p>
           <button
             type="button"
-            className="text-info min-h-11 shrink-0 cursor-pointer px-1 font-medium underline underline-offset-4 hover:decoration-2"
+            className="text-info min-h-11 shrink-0 cursor-pointer px-1 underline underline-offset-4 hover:decoration-2"
             onClick={onReplace}
           >
             New image

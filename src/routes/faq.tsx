@@ -63,7 +63,7 @@ function FaqPage() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search help articles"
-          className="text-foreground h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+          className="text-foreground h-14 min-w-0 flex-1 bg-transparent terminal:outline-none placeholder:text-muted-foreground"
         />
       </div>
 
@@ -112,7 +112,7 @@ function FaqPage() {
                   key={question}
                   className="faq-item border-border border-b"
                 >
-                  <summary className="text-foreground flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-semibold outline-none transition-colors marker:hidden hover:text-brand focus-visible:text-brand">
+                  <summary className="text-foreground flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-semibold terminal:outline-none transition-colors marker:hidden hover:text-brand focus-visible:text-brand">
                     <span>{question}</span>
                     <span className="faq-chevron" aria-hidden />
                   </summary>

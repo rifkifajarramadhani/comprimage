@@ -184,7 +184,7 @@ export function BeforeAfter({
             }}
           >
             <span className="bg-background absolute inset-y-0 left-1/2 w-px -translate-x-1/2" />
-            <span className="border-line-strong bg-background text-foreground group-focus-visible:border-primary absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full border">
+            <span className="bg-background text-foreground group-focus-visible:border-primary absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full border">
               <MoveHorizontal className="size-4" aria-hidden />
             </span>
           </button>
