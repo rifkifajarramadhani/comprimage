@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import Download from 'lucide-react/icons/download'
 import type { ProcessResult, SourceImage } from '#/types/image.ts'
+import { FINAL_ACTION } from '#/components/common/action.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { downloadBlob } from '#/lib/download.ts'
 import { formatMeta, withExtension } from '#/lib/convert.ts'
+import { cn } from '#/lib/utils.ts'
 
 export function DownloadButton({
   source,
@@ -22,7 +24,7 @@ export function DownloadButton({
   return (
     <Button
       size="lg"
-      className="w-full"
+      className={FINAL_ACTION}
       disabled={disabled || !result}
       onClick={() => {
         if (!result) return
@@ -37,7 +39,10 @@ export function DownloadButton({
       <Download
         key={saves}
         data-icon="inline-start"
-        className={saves > 0 ? 'motion-save' : undefined}
+        className={cn(
+          'size-4 blocks:size-6',
+          saves > 0 && 'motion-safe:animate-save-drop',
+        )}
       />
       {result
         ? `Download ${formatMeta(result.format).label}`

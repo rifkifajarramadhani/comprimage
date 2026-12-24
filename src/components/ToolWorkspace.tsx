@@ -69,8 +69,8 @@ export function ToolWorkspace({
           <Dropzone onImage={openImage} />
         </div>
       ) : (
-        <div className="quiet-workspace grid items-start lg:grid-cols-[340px_minmax(0,1fr)]">
-          <aside className="quiet-controls overflow-hidden lg:sticky lg:top-[72px]">
+        <div className="grid animate-page-arrive items-start overflow-hidden rounded-[0.875rem] border bg-surface lg:grid-cols-[340px_minmax(0,1fr)]">
+          <aside className="overflow-hidden border-r bg-surface lg:sticky lg:top-[72px]">
             <div className="border-border flex items-start gap-3 border-b p-4">
               <img
                 src={source.url}
@@ -125,12 +125,12 @@ export function ToolWorkspace({
             </div>
           </aside>
 
-          <div className="quiet-result flex min-w-0 flex-col">
+          <div className="flex min-w-0 flex-col bg-surface-subtle">
             {result ? (
               <Stats source={source} result={result} />
             ) : (
               <div
-                className="skeleton border-border h-[74px] border"
+                className="h-[74px] animate-skeleton-shimmer border bg-linear-[90deg,var(--surface)_25%,var(--surface-raised)_45%,var(--surface)_65%] bg-size-[240%_100%]"
                 aria-hidden
               />
             )}

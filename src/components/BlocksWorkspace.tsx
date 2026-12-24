@@ -5,6 +5,7 @@ import { DownloadButton } from '#/components/common/DownloadButton.tsx'
 import { PrivacyNote } from '#/components/common/PrivacyNote.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { BeforeAfter } from '#/components/preview/BeforeAfter.tsx'
+import { SavingCard } from '#/components/statistics/SavingCard.tsx'
 import { SavingPanel } from '#/components/statistics/SavingPanel.tsx'
 import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
 
@@ -35,8 +36,8 @@ export function BlocksWorkspace({
   return (
     <Container>
       <h1 className="sr-only">{title}</h1>
-      <div className="blocks-workspace">
-        <div className="ws-file">
+      <div className="flex flex-col pt-3 pb-6 lg:grid lg:h-[calc(100svh-4rem)] lg:max-h-288 lg:min-h-152 lg:grid-cols-[minmax(0,1fr)_21.5rem] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto_auto] lg:gap-x-6 lg:[grid-template-areas:'view_file'_'view_saving'_'view_controls'_'blocks_controls'_'blocks_download']">
+        <div className="flex min-h-11 items-center justify-between gap-4 lg:[grid-area:file]">
           <p className="truncate font-semibold" title={source.file.name}>
             {source.file.name}
           </p>
@@ -50,7 +51,7 @@ export function BlocksWorkspace({
         </div>
 
         <div
-          className="ws-view"
+          className="lg:min-h-0 lg:[grid-area:view]"
           style={
             {
               '--photo-ratio': `${source.width} / ${source.height}`,
@@ -60,14 +61,14 @@ export function BlocksWorkspace({
           <BeforeAfter source={source} result={result} failed={!!error} />
         </div>
 
-        <div className="ws-saving">
+        <div className="mt-4 lg:mt-0 lg:[grid-area:saving]">
           {error ? (
-            <div role="alert" className="saving-panel" data-tone="grew">
+            <SavingCard role="alert" tone="grew">
               <p className="flex items-start gap-3 font-medium">
                 <TriangleAlert className="mt-1 size-5 shrink-0" aria-hidden />
                 <span className="min-w-0 break-words">{error}</span>
               </p>
-            </div>
+            </SavingCard>
           ) : (
             <SavingPanel
               source={source}
@@ -78,22 +79,27 @@ export function BlocksWorkspace({
         </div>
 
         <SizeBlocks
-          className="ws-blocks"
+          className="border-b lg:mt-3 lg:self-end lg:border-b-0 lg:[grid-area:blocks]"
           original={source.size}
           output={result?.size ?? null}
           busy={isProcessing}
         />
 
-        <div className="ws-controls">{controls}</div>
+        <div className="grid content-start bg-surface p-5 lg:scrollbar-thin lg:scrollbar-thumb-line-strong lg:scrollbar-track-transparent lg:overflow-y-auto lg:[grid-area:controls]">
+          {controls}
+        </div>
 
-        <div className="ws-download">
+        <div className="sticky bottom-0 z-10 bg-background pb-2.5 lg:static lg:pb-0 lg:[grid-area:download]">
           <DownloadButton
             source={source}
             result={result}
             disabled={isProcessing}
             failed={!!error}
           />
-          <PrivacyNote compact className="justify-center" />
+          <PrivacyNote
+            compact
+            className="mt-2.5 justify-center text-body-text"
+          />
         </div>
       </div>
       {guide}

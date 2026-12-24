@@ -73,7 +73,7 @@ export function ToolGuide({
         </section>
       )}
 
-      <section className="guide-help border-border flex max-w-4xl items-center justify-between gap-5 border-t pt-6">
+      <section className="flex max-w-4xl items-center justify-between gap-5 border-t pt-6">
         <div>
           <h2 className="text-foreground font-semibold">Have a question?</h2>
           <p className="text-muted-foreground mt-1 text-sm leading-6">
@@ -83,7 +83,7 @@ export function ToolGuide({
         </div>
         <Link
           to="/faq"
-          className="text-brand inline-flex shrink-0 items-center gap-2 text-sm font-semibold hover:underline terminal:focus-visible:outline-2 terminal:focus-visible:outline-offset-4 terminal:focus-visible:outline-ring"
+          className="text-brand inline-flex shrink-0 items-center gap-2 text-sm font-semibold terminal:underline-offset-[0.2em] hover:underline terminal:focus-visible:outline-2 terminal:focus-visible:outline-offset-4 terminal:focus-visible:outline-ring"
         >
           Read the FAQ
           <ArrowRight className="size-4" aria-hidden />

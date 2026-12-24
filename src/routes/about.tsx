@@ -126,7 +126,7 @@ function Section({
 
 function AboutPage() {
   return (
-    <Container className="quiet-page py-12 sm:py-16">
+    <Container className="py-12 sm:py-16 terminal:animate-page-arrive">
       <PageIntro
         title="Small files, without the mush"
         description="Comprimage makes images smaller, larger, or a different format without sending them anywhere. Here is what it does to your file, and what it leaves alone."

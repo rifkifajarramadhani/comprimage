@@ -208,7 +208,8 @@ function Home() {
                 </Link>
               ))}
             </div>
-            <figure className="bg-surface mt-4 hidden blocks:lg:block">
+            {/* The example starts once the page has been seen whole. */}
+            <figure className="mt-4 hidden bg-surface [--blocks-wait:600ms] blocks:lg:block">
               <SizeBlocks original={EXAMPLE.original} output={EXAMPLE.output} />
               <figcaption className="text-muted-foreground px-5 pb-5 text-sm">
                 One real 3000 × 2000 JPG, saved here as WebP.

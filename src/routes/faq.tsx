@@ -46,7 +46,7 @@ function FaqPage() {
   )
 
   return (
-    <Container className="quiet-page py-12 sm:py-16">
+    <Container className="py-12 sm:py-16 terminal:animate-page-arrive">
       <PageIntro
         title="Questions, answered"
         description="Find quick answers about processing images locally and get more from every Comprimage tool."

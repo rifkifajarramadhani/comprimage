@@ -24,6 +24,12 @@
     var(--motion-ease);
   --animate-drop-ready: drop-ready 900ms var(--motion-ease-move) infinite
     alternate;
+  /* A page, or a result, settling into place. */
+  --animate-page-arrive: page-arrive var(--motion-deliberate) var(--motion-ease);
+  --animate-skeleton-shimmer: skeleton-shimmer 1.5s ease-in-out infinite;
+  --animate-appear-late: appear-late 1ms 350ms both;
+  /* The arrow drops out and a new one follows: the file is on its way. */
+  --animate-save-drop: save-drop 420ms var(--motion-ease);
   --animate-refuse: refuse 320ms var(--motion-ease);
 }
 
@@ -32,6 +38,28 @@
   from {
     opacity: 0;
     transform: translateY(-8px);
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes appear-late {
+  from {
+    visibility: hidden;
   }
 }
 
@@ -76,15 +104,6 @@
   }
 }
 
-/* --- Controls ------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  /* The arrow drops out and a new one follows: the file is on its way. */
-  .motion-save {
-    animation: save-drop 420ms var(--motion-ease);
-  }
-}
-
 @keyframes drop-ready {
   from {
     transform: translateY(-8px);
@@ -111,6 +130,66 @@
   }
   55% {
     transform: translateX(4px);
+  }
+}
+
+/* --- Size as squares ----------------------------------------------------- */
+
+/* The one big moment: weight leaves the file, square by square. Each square
+   shrinks as it goes and settles as a pale mark of what was there. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='size-blocks'] > i {
+    --leave: blocks-leave 420ms var(--motion-ease) backwards;
+    --work: blocks-work 1.6s ease-in-out infinite;
+
+    transition: background-color 260ms var(--motion-ease);
+    transition-delay: calc(var(--step) * 7ms);
+
+    &[data-state='gone'] {
+      animation: var(--leave);
+      animation-delay: calc(var(--blocks-wait, 0ms) + var(--step) * 7ms);
+    }
+
+    &[data-state='added'] {
+      animation: blocks-arrive 420ms var(--motion-ease) backwards;
+      animation-delay: calc(var(--step) * 7ms);
+    }
+  }
+
+  /* A slow pass over the squares while a result is being made. It waits as long
+     as "Updating…" does, so quick changes do not flash it. */
+  [data-slot='size-blocks'][data-busy='true'] > i:not([data-state='empty']) {
+    animation: var(--work);
+    animation-delay: calc(350ms + var(--index) * 20ms);
+
+    /* Listed first and unchanged, so squares that left do not leave again. */
+    &[data-state='gone'] {
+      animation: var(--leave), var(--work);
+      animation-delay:
+        calc(var(--blocks-wait, 0ms) + var(--step) * 7ms),
+        calc(350ms + var(--index) * 20ms);
+    }
+  }
+}
+
+@keyframes blocks-leave {
+  from {
+    background: var(--blocks-kept);
+  }
+  45% {
+    scale: 0.4;
+  }
+}
+
+@keyframes blocks-arrive {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes blocks-work {
+  50% {
+    opacity: 0.5;
   }
 }
 

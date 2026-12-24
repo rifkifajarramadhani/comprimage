@@ -31,7 +31,7 @@ export function SizeBlocks({
   return (
     <section
       aria-label="File size"
-      className={cn('size-blocks bg-surface', className)}
+      className={cn('bg-surface px-5 pt-4 pb-5', className)}
     >
       <p className="flex flex-wrap items-baseline gap-x-7 gap-y-1">
         <strong className="text-brand text-2xl font-semibold">
@@ -50,7 +50,13 @@ export function SizeBlocks({
           One square is {shortBytes(unit)}
         </span>
       </p>
-      <div className="size-blocks-grid" data-busy={busy} aria-hidden>
+      {/* The squares leave and arrive one by one: see motion.css. */}
+      <div
+        data-slot="size-blocks"
+        data-busy={busy}
+        className="mt-3 grid grid-flow-col grid-cols-17 grid-rows-[repeat(4,auto)] gap-[0.1875rem] *:aspect-square *:bg-kept *:data-[state=added]:bg-(--blocks-added) *:data-[state=empty]:bg-transparent *:data-[state=gone]:bg-(--blocks-gone) sm:max-w-6xl sm:grid-cols-33 sm:grid-rows-[repeat(2,auto)] sm:gap-1"
+        aria-hidden
+      >
         {Array.from({ length: MAX_BLOCKS }, (_, index) => (
           <i
             key={index}

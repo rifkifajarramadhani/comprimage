@@ -1,6 +1,8 @@
 import { compressionStats } from '#/lib/compress.ts'
-import { CountUp } from '#/components/statistics/CountUp.tsx'
-import { percentLabel } from '#/lib/size-blocks.ts'
+import {
+  SavingCard,
+  SavingFigure,
+} from '#/components/statistics/SavingCard.tsx'
 
 /** The combined saving of every finished image in a batch. */
 export function BatchSaving({
@@ -18,11 +20,11 @@ export function BatchSaving({
 }) {
   if (done === 0) {
     return (
-      <div className="saving-panel" data-tone="waiting">
+      <SavingCard>
         <p className="text-lg font-medium">
           {isProcessing ? 'Working on it…' : 'No results yet'}
         </p>
-      </div>
+      </SavingCard>
     )
   }
 
@@ -30,11 +32,9 @@ export function BatchSaving({
   const grew = savings < 0
 
   return (
-    <div className="saving-panel" data-tone={grew ? 'grew' : 'saved'}>
+    <SavingCard tone={grew ? 'grew' : 'saved'}>
       <p>
-        <strong className="saving-figure">
-          <CountUp value={savedPercent} from={0} format={percentLabel} />
-        </strong>
+        <SavingFigure value={savedPercent} />
         <span className="block text-lg leading-snug font-medium">
           {grew ? 'bigger' : 'smaller'},{' '}
           {done < total
@@ -42,6 +42,6 @@ export function BatchSaving({
             : `${total} ${total === 1 ? 'image' : 'images'} together`}
         </span>
       </p>
-    </div>
+    </SavingCard>
   )
 }

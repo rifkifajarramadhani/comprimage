@@ -41,7 +41,7 @@ export function Stats({
   return (
     <div
       aria-label="Processing result"
-      className="surface-subtle divide-border grid grid-cols-2 divide-x divide-y overflow-hidden sm:grid-cols-3 lg:grid-cols-5 lg:divide-y-0"
+      className="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-panel border bg-surface-subtle sm:grid-cols-3 lg:grid-cols-5 lg:divide-y-0"
     >
       <Stat label="Dimensions" value={`${result.width} × ${result.height}`} />
       <Stat label="Format" value={formatMeta(result.format).label} />

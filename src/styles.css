@@ -148,39 +148,6 @@
    visual weight. These rules are scoped so Blocks remains an independent
    selectable design. */
 [data-design='terminal'] {
-  .surface,
-  .surface-subtle {
-    border-radius: 0.75rem;
-  }
-
-  .quiet-page,
-  .quiet-workspace {
-    animation: quiet-arrive 220ms var(--motion-ease);
-  }
-
-  .quiet-workspace {
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 0.875rem;
-    background: var(--surface);
-  }
-
-  .quiet-controls {
-    border: 0;
-    border-right: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--surface);
-  }
-
-  .quiet-result {
-    min-width: 0;
-    background: var(--surface-subtle);
-  }
-
-  .guide-help a {
-    text-underline-offset: 0.2em;
-  }
-
   .faq-search {
     min-height: 3.5rem;
     border-radius: 0.75rem;
@@ -231,17 +198,6 @@
   }
 }
 
-@keyframes quiet-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(0.35rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -251,32 +207,6 @@
   border: 1px solid var(--line);
   border-radius: var(--design-radius-md);
   background: var(--surface);
-}
-
-.surface-subtle {
-  border: 1px solid var(--line);
-  border-radius: var(--design-radius-md);
-  background: var(--surface-subtle);
-}
-
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--surface) 25%,
-    var(--surface-raised) 45%,
-    var(--surface) 65%
-  );
-  background-size: 240% 100%;
-  animation: skeleton-shimmer 1.5s ease-in-out infinite;
-}
-
-@keyframes skeleton-shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

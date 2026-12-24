@@ -1,7 +1,10 @@
 import type { ProcessResult, SourceImage } from '#/types/image.ts'
 import { compressionStats, qualityPercent } from '#/lib/compress.ts'
 import { formatMeta } from '#/lib/convert.ts'
-import { CountUp } from '#/components/statistics/CountUp.tsx'
+import {
+  SavingCard,
+  SavingFigure,
+} from '#/components/statistics/SavingCard.tsx'
 import { percentLabel, shortBytes } from '#/lib/size-blocks.ts'
 
 export function SavingPanel({
@@ -15,11 +18,11 @@ export function SavingPanel({
 }) {
   if (!result) {
     return (
-      <div className="saving-panel" data-tone="waiting">
+      <SavingCard>
         <p className="text-lg font-medium">
           {isProcessing ? 'Working on it…' : 'No result yet'}
         </p>
-      </div>
+      </SavingCard>
     )
   }
 
@@ -31,16 +34,18 @@ export function SavingPanel({
   const dimensions = `${result.width} × ${result.height}`
 
   return (
-    <div className="saving-panel" data-tone={grew ? 'grew' : 'saved'}>
+    <SavingCard tone={grew ? 'grew' : 'saved'}>
       {isProcessing && (
-        <span className="saving-updating" aria-hidden>
+        // Waits a moment, so quick updates do not flash a label.
+        <span
+          className="absolute top-3 right-5 animate-appear-late font-medium"
+          aria-hidden
+        >
           Updating…
         </span>
       )}
       <p>
-        <strong className="saving-figure">
-          <CountUp value={savedPercent} from={0} format={percentLabel} />
-        </strong>
+        <SavingFigure value={savedPercent} />
         <span className="block text-lg leading-snug font-medium">
           {grew ? 'bigger' : 'smaller'},{' '}
           {sameSize ? `same ${dimensions} size` : `now ${dimensions}`}
@@ -63,6 +68,6 @@ export function SavingPanel({
           ? 'Updating result'
           : `${formatMeta(result.format).label} ready: ${shortBytes(result.size)}, ${percentLabel(savedPercent)} ${grew ? 'bigger' : 'smaller'}`}
       </span>
-    </div>
+    </SavingCard>
   )
 }
