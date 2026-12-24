@@ -38,6 +38,7 @@ services:
     cap_drop:
       - ALL
     pids_limit: 128
+    mem_limit: 256m
     networks:
       # Public edge network: the shared Traefik proxy routes external traffic here.
       - edge

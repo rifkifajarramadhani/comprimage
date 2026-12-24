@@ -51,6 +51,7 @@ for (const [path, status, type] of cases) {
   if (process.env.CSP_HEADER) {
     for (const [name, value] of [
       [process.env.CSP_HEADER, "frame-ancestors 'none'"],
+      [process.env.CSP_HEADER, "manifest-src 'self'"],
       ['x-frame-options', 'DENY'],
       ['x-content-type-options', 'nosniff'],
       ['referrer-policy', 'strict-origin-when-cross-origin'],
@@ -63,6 +64,18 @@ for (const [path, status, type] of cases) {
   }
   if (status === 200 && path.startsWith('/assets/')) {
     assert.match(response.headers.get('cache-control'), /immutable/)
+    if (path.endsWith('.wasm')) {
+      assert.equal(
+        response.headers.get('content-encoding'),
+        'gzip',
+        `${path}: expected gzip Content-Encoding for WASM`,
+      )
+      assert.match(
+        response.headers.get('vary') ?? '',
+        /accept-encoding/i,
+        `${path}: expected Vary: Accept-Encoding`,
+      )
+    }
     const conditional = await fetch(`${origin}${path}`, {
       headers: { 'If-None-Match': response.headers.get('etag') },
     })
