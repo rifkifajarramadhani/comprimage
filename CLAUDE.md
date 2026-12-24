@@ -69,13 +69,13 @@ in [AGENTS.md](AGENTS.md), the repository-wide engineering guide.
 - `useImageProcessor` debounces (150ms) so slider drags don't re-encode per pixel, and revokes superseded/unmounted result URLs to avoid leaks.
 - `settingsStore` persists `AppSettings` (theme, worker concurrency, default format/quality, preventUpscale). Concurrency is clamped to `[1, MAX_CONCURRENCY=8]` and defaults to `navigator.hardwareConcurrency`.
 
-**Routes** are file-based (TanStack Router). `routeTree.gen.ts` is generated — do not edit by hand; run `bun run generate-routes` after adding routes.
+**Routes** are file-based (TanStack Router). `routeTree.gen.ts` is generated — do not edit by hand; run `bun run generate-routes` after adding routes. The public `/faq` route owns the shared searchable Q&A content and FAQPage JSON-LD. Tool pages link to it instead of rendering duplicate question lists.
 
 ## Conventions
 
 - **Import alias**: `#/*` maps to `src/*` (defined in both `package.json` imports and tsconfig; `@/*` also works in tsconfig). Imports include the `.ts`/`.tsx` extension (`allowImportingTsExtensions`).
 - **File naming**: non-component files (`lib`, `hooks`, `stores`, `workers`, `types`) use **kebab-case** (`use-image-processor.ts`, `image-pool.ts`, `settings-store.ts`). Exported identifiers keep their JS-idiomatic casing (`useImageProcessor`, `imagePool`, `useSettingsStore`). React component files stay **PascalCase** (`Dropzone.tsx`); shadcn `ui/` files stay lowercase; `routes/*` filenames map to URLs — don't rename.
-- **UI**: shadcn/ui (Radix) in `src/components/ui`, Tailwind CSS 4. Design tokens / visual system live in `DESIGN.md`; global styles + custom utility classes (`atmos-glow`, `surface-card`, `kicker`, `display-title`) are in `src/styles.css`.
+- **UI**: shadcn/ui (Radix) in `src/components/ui`, Tailwind CSS 4. Design tokens / visual system live in `DESIGN.md`; Quiet Studio global styles and custom utility classes are in `src/styles.css`.
 - **Motion**: tokens and view transitions are in `src/styles/motion.css`, rules in `DESIGN.md`. Use CSS first; no animation library. Swap layouts through `transitionView` (`src/lib/view-transition.ts`), and check `canMove()` before animating from script. `:not(:only-child)` does not work on `::view-transition-*`: style the pair, then override with `:only-child`.
 - Components are organized by domain under `src/components` (upload, preview, controls, batch, layout, statistics).
 

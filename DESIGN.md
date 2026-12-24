@@ -1,151 +1,105 @@
 # Comprimage Design System
 
-Two designs ship: [`blocks`](#blocks-design), the default, and `terminal`, which
-every section before it describes.
+Two designs ship. [`terminal`](#quiet-studio-design) is the default Quiet Studio
+experience and [`blocks`](#blocks-design) remains an alternate visual system.
 
-## Direction
+## Quiet Studio design
 
-Comprimage is a calm, precise image workbench expressed through an approachable
-terminal-style visual language. The interface should disappear behind the
-user’s image, make local processing obvious, and communicate quality without
-turning into terminal parody or a professional editor.
+Quiet Studio is a calm, image-first workbench for people who need one good file
+quickly. The image and its before/after result carry the visual weight. Controls
+are a quiet inspector rail, and educational content follows the workflow instead
+of competing with it.
 
-- Product register: focused, trustworthy, technically capable, plain-spoken.
-- Color strategy: warm near-black neutrals with one soft-green functional accent.
-- Theme strategy: light and dark are equal; `system` is the default.
-- Typography: self-hosted JetBrains Mono Variable throughout the product UI.
-- Depth: surface contrast and quiet borders. Shadows are reserved for overlays.
-- Imagery: user images are the primary visual material.
+- Product register: precise, trustworthy, and plain-spoken.
+- Color strategy: pale green-gray canvas, deep ink, white surfaces, and one
+  restrained leaf-green action color.
+- Typography: Jost Variable for interface and reading copy. JetBrains Mono
+  Variable is reserved for dimensions, file sizes, and codec values. Both are
+  self-hosted.
+- Signature: the open preview surface framed by a calm control rail.
+- Theme strategy: light and dark are equal. `system` remains the default.
 
 ## Switchable designs
 
-Sections other than [Blocks design](#blocks-design) describe `terminal`. A design is a complete look and
-is independent of the light/dark theme; the active one is the `data-design`
-attribute on `<html>`. Each design owns one file in `src/styles/designs/`, scoped
-to that attribute, holding its palette for both registers, fonts, and radii.
-`src/styles.css` maps those values to component-facing tokens and must stay
-design-neutral.
+Each design is a complete look and is independent of the light/dark theme. The
+active design is the `data-design` attribute on `<html>`. Quiet Studio is the
+site default. The Settings picker remains available for visitors who prefer the
+Blocks design.
 
 To add a design, register it in `src/lib/design.ts`, add its stylesheet, and
-import that stylesheet in `src/styles.css`. Leave the existing design's file
-alone so switching back restores it exactly. The Settings picker appears once two
-designs are registered.
+import that stylesheet in `src/styles.css`. Leave the other design files alone so
+switching back restores them exactly.
 
 ## Tokens
 
-Semantic color tokens live in `src/styles/designs/terminal.css`.
+Semantic color tokens live in `src/styles/designs/terminal.css` for Quiet Studio
+and `src/styles/designs/blocks.css` for Blocks.
 
 ### Color roles
 
-- `background`: `#fdfcfc` in light mode and `#171514` in dark mode.
-- `foreground`: primary ink.
-- `surface`: controls rails, preview chrome, and grouped settings; use subtle
-  neutral shifts rather than floating cards.
-- `surface-raised`: hover, selected, and overlay surfaces.
-- `border`: quiet structural separators.
-- `primary`: `#3f9465` in light mode and `#72d49a` in dark mode, reserved for
-  active, focused, processing, successful, privacy, and primary-action states.
-- `success`, `warning`, `destructive`, `info`: state-rich semantic colors.
-- `muted-foreground`: supporting copy that still meets WCAG AA.
+Quiet Studio uses `--canvas: #f7f8f5` and `--surface: #ffffff` in light mode,
+with `--canvas: #151a16` and `--surface: #1c241d` in dark mode. `--ink` carries
+primary text, `--body` supports reading copy, and `--brand` is reserved for
+active, focused, processing, successful, privacy, and primary-action states.
 
 ### Geometry and spacing
 
-- Spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80px.
-- Controls and panels: 2–6px radius, 1px borders, minimal or no shadow, and at
-  least 40px desktop / 44px touch height.
-- Pills: only for real status or compact segmented selection.
-- Main content and workspace width: up to 1440px with compact responsive gutters.
+Use the shared 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, and 80px spacing scale.
+Quiet Studio uses 12px radius for primary surfaces, 8px radius for controls, and
+quiet one-pixel borders. Shadows are reserved for overlays. Interactive targets
+are at least 40px on desktop and 44px on touch screens.
 
 ### Type scale
 
-- Page title: 32–40px, 700, line-height 1.1, commonly written as a `$` command.
-- Section title: 22–26px, 650–700; utility sections use bracketed labels.
-- Component title: 16–18px, 600.
-- Body: 15–16px, line-height 1.55–1.7, max 70ch.
-- UI label: 14px, 600.
-- Caption/data: 12–14px; data may use monospace.
-
-No serif display type, gradient text, or fluid marketing-sized headings.
-Tracked uppercase is reserved for compact bracketed terminal labels.
+Page titles use Jost at 32–56px with a tight line-height and strong weight.
+Section titles use 22–26px. Body copy uses 15–16px with 1.55–1.7 line-height.
+Technical values, dimensions, and file sizes use JetBrains Mono at 12–14px.
 
 ## Components
 
-- Header: compact 56px sticky bar with `[comprimage]`, primary tool navigation,
-  a thin active-route underline, quiet About/Settings actions, and a
-  three-segment theme switch (system/light/dark) that reuses the same active
-  underline. Mobile uses a portalled dropdown menu; the theme switch stays in the
-  bar at every width.
-- Button: primary, secondary, outline, ghost, destructive, and icon variants;
-  every variant has hover, focus, active, disabled, and loading treatment.
-- Dropzone: a large dashed input surface with a visible browse action, file
-  constraints, local-processing assurance, busy state, cancellation, and per-file rejection reasons. Keep valid files when others fail; lock selection until an import and its cleanup finish. Batch limits include previously loaded images. Clearing the batch cancels imports and processing.
-- Tool workspace: command intro, sticky 300–320px control rail, horizontal result
-  summary, and one cohesive before/after preview with a draggable divider and
-  synchronized zoom.
-- Settings: open grouped rows separated by hairlines, not stacked cards. Holds
-  configuration only — theme lives in the header, where it is one click away.
-- Batch: controls rail plus queue list; aggregate progress and download remain
-  visible while results exist.
-- Feedback: skeletons for processing, icon plus text for semantic state, and
-  status messages announced to assistive technology.
+- Header: compact sticky bar with the Comprimage wordmark, five core tools, Help,
+  Settings, and the theme switch. About remains in the footer.
+- Home: one clear promise, one upload action, a short tool list, and a compact
+  privacy explanation.
+- Tool workspace: short intro, large upload or result surface, preview-first
+  content, and a 340px inspector rail on wide screens.
+- Controls: grouped by task with visible labels. Advanced options stay below
+  the primary choices.
+- FAQ: dedicated `/faq` page with search, topic filters, native disclosure
+  accordions, and shared FAQPage structured data. Tool guides link to it rather
+  than repeat the full question list.
+- Settings: grouped rows separated by hairlines. Theme stays in the header and
+  design selection remains in Settings.
 
 ## Motion and layering
 
-Motion shows what changed, where it went, or that something was heard. Nothing
-fades up on scroll, and no page makes a visitor wait for an entrance.
-
-- Tokens live in `src/styles/motion.css`. Fast: 150ms; standard: 180ms;
-  deliberate: 220ms; layout (a large element changing place or size): 380ms.
-- Easing: `--motion-ease`, `cubic-bezier(0.22, 1, 0.36, 1)`, for arriving and
-  answering; `--motion-ease-in` for leaving; `--motion-ease-move` for crossing the
-  screen. No bounce. Leaving is quicker than arriving.
-- Animate opacity, transform, clip-path, background, border, and shadow only.
-- The old view fades out (100ms) before the new one fades in (220ms, after 60ms).
-  Always name an animation on `::view-transition-old/new`: the browser's default
-  adds both layers together and flashes too bright.
-- Pages crossfade; the header stays live and the active tab slides. The drop area
-  becomes the result, and clearing plays that back. A new theme opens out from the
-  pressed switch. State changes that swap a layout go through `transitionView`.
-- List rows arrive in turn, leave before they are removed, and the rest close the
-  gap (`useListMotion`). Moves must survive being interrupted.
-- Hover moves a child, never the element under the pointer.
-- Loops only while something is working or waiting for a drop.
-- `prefers-reduced-motion: reduce` removes movement. Views still crossfade, and
-  every end state shows at once. Script checks `canMove()` first.
-- A batch row's bar shrinks from the source size to the output size. When the queue
-  is finished, "All done" appears and the package on Download all lifts once.
-- Going back by a swipe the browser animates itself is not animated again.
-- Terminal types its command out once, at 28ms a character.
-- Z-index: sticky 20, dropdown 40, update/toast 60, tooltip 70.
+Motion shows what changed, where it went, or that processing is active. Use the
+existing motion tokens in `src/styles/motion.css`. Quiet Studio uses a short
+220ms arrival for page surfaces, transitions on focus and selection, and the
+existing view transition when an upload becomes a result. Nothing fades in on
+scroll. `prefers-reduced-motion: reduce` removes movement while preserving the
+final state.
 
 ## Responsive behavior
 
-- Below 1024px: workspaces stack; controls are no longer sticky.
-- Below 768px: desktop navigation collapses; page padding is 20px; previews and
-  result summaries stack; all interactive targets are at least 44px.
-- Below 480px: settings rows may stack when labels and controls cannot coexist.
-- Long filenames truncate visually while preserving the full accessible name.
-- No horizontal page scrolling at any supported width.
+Below 1024px, the inspector rail stacks below the preview and loses its sticky
+position. Below 768px, the header navigation collapses, page gutters are 20px,
+and interactive targets are at least 44px. The FAQ category list becomes a
+horizontally scrollable row above the questions. Long filenames truncate
+visually while preserving their full accessible names.
 
 ## Accessibility
 
-- Target WCAG 2.2 AA.
-- Never rely on color alone for success, warning, or error.
-- Use visible `:focus-visible` rings with at least 3:1 contrast.
-- Preserve logical DOM and keyboard order when layouts reflow.
-- Announce processing, completion, and errors with appropriate live
-  regions without repeatedly interrupting users.
-- Decorative images use empty alt text; user preview images describe their role.
+Target WCAG 2.2 AA. Use semantic headings, native buttons and disclosure
+controls, visible `:focus-visible` rings, and live regions for processing and
+errors. Never rely on color alone for success, warning, or failure. Preserve
+logical DOM order when the workspace stacks.
 
 ## Do not use
 
-- Atmospheric glows, decorative gradients, glassmorphism, background grids, CRT
-  effects, scanlines, fake terminal chrome, or excessive command syntax.
-- Serif product headings, marketing kickers, or oversized hero typography.
-- Repeated icon-heading-copy card grids or nested cards.
-- External font requests, telemetry, or any resource that weakens the local-only
-  privacy promise.
-- Arbitrary colors, radii, spacing, shadows, or z-index values outside tokens.
+Do not add atmospheric glows, decorative gradients, glassmorphism, background
+grids, fake terminal chrome, oversized marketing typography, repeated card grids,
+or arbitrary colors, radii, spacing, shadows, or z-index values outside tokens.
 
 ## Blocks design
 

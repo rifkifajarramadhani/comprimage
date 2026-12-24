@@ -36,6 +36,16 @@ Comprimage should not resemble cluttered, ad-heavy file converters; intimidating
 4. **Explain the advantage plainly.** Translate codecs, perceptual quality, and progressive resizing into outcomes users can understand and trust.
 5. **Keep every screen focused.** Each tool should support one clear workflow with predictable controls, feedback, and completion.
 
+## Quiet Studio direction
+
+Quiet Studio is the default visual expression of the product. It treats the image and its result as the primary surface, then gives the controls a calm inspector rail beside it. The palette uses a pale green-gray canvas, deep ink, and a restrained leaf-green action color. Jost carries interface copy, while JetBrains Mono is reserved for dimensions, file sizes, and other technical values.
+
+The home page opens with one clear promise and the upload action. Tool pages keep the title and explanation short, place the upload or result surface first, and move long-form guidance below the workflow. The header exposes the core tools plus Help and Settings. About remains available in the footer for users who want the processing explanation.
+
+## Help architecture
+
+Questions live on the dedicated `/faq` page rather than repeating below every tool. The page provides searchable, categorized native accordions for getting started, privacy, compression, formats, resizing, and batch processing. Tool guides link to the help surface after the actionable workflow. The FAQ entries are shared with the page's FAQPage structured data so visible answers and search metadata stay aligned.
+
 ## Accessibility & Inclusion
 
 Target WCAG 2.2 AA. Support complete keyboard operation, visible focus states, strong text and control contrast, reduced-motion preferences, and feedback that never relies on color alone. Use plain language for the primary workflow while keeping technical details available without making them prerequisites.

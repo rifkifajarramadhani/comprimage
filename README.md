@@ -10,6 +10,7 @@ Live at **https://comprimage.my.id**
 - **Compress** — quality slider with live savings preview at full resolution
 - **Convert** — move between JPG, PNG, WebP, and AVIF
 - **Batch** — queue multiple images and download results as a ZIP
+- **FAQ / Help** — searchable answers about privacy, quality, formats, resizing, and batch processing
 - **Settings** — theme and design preference, default output format/quality, worker concurrency
 
 ## Tech stack
@@ -32,7 +33,7 @@ comprimage/
 │   ├── components/        # UI by domain (upload, preview, controls, batch, layout, ui)
 │   ├── hooks/             # useImageProcessor, useImageQueue
 │   ├── lib/               # pipeline (process, resize, compress, convert, canvas, zip, download)
-│   ├── routes/            # file-based pages (index, resize, compress, convert, batch, settings)
+│   ├── routes/            # file-based pages (tools, faq, about, settings)
 │   ├── stores/            # imageStore, settingsStore
 │   ├── types/             # shared image/pipeline types
 │   └── workers/           # image.worker.ts + ImagePool
@@ -51,12 +52,13 @@ comprimage/
 | `/compress` | Shrink file size at the same dimensions     |
 | `/convert`  | Change output format                        |
 | `/batch`    | Process multiple images, download as ZIP    |
+| `/faq`      | Searchable help and Q&A                    |
 | `/about`    | Local processing and codec details          |
 | `/settings` | Theme, defaults, and worker concurrency     |
 
 ## How it works
 
-Users drop or select images via a shared dropzone. Imports inspect metadata before decoding and accept at most 50 MiB and 25 megapixels per image. Batch mode holds up to 50 loaded images and 100 megapixels across repeated additions, reads at most two images at once, preserves selection order, and reports skipped files individually. Imports can be cancelled; unclaimed previews are released. Resized output is also limited to 25 megapixels before allocating a canvas. The source image is held in a Zustand store so it carries across the resize, upscale, compress, and convert tools. Each tool builds `ProcessOptions` from its controls and hands them to a shared `ToolWorkspace`, which drives processing through an `ImagePool` of Web Workers.
+Users drop or select images via a shared dropzone. Imports inspect metadata before decoding and accept at most 50 MiB and 25 megapixels per image. Batch mode holds up to 50 loaded images and 100 megapixels across repeated additions, reads at most two images at once, preserves selection order, and reports skipped files individually. Imports can be cancelled; unclaimed previews are released. Resized output is also limited to 25 megapixels before allocating a canvas. The source image is held in a Zustand store so it carries across the resize, upscale, compress, and convert tools. Each tool builds `ProcessOptions` from its controls and hands them to a shared `ToolWorkspace`, which drives processing through an `ImagePool` of Web Workers. The tool shell uses the Quiet Studio layout, with the image and result surface taking visual priority over the controls rail. Repeated Q&A is consolidated into `/faq`, while tool guides link there contextually.
 
 The pipeline is **decode → (optional resize) → encode → Blob**, implemented in `src/lib/process.ts`. Downscales use stepped canvas draws. Upscales go through `src/lib/upscale.ts`, which loads `@jsquash/resize` on demand and falls back to a canvas draw if it fails. Object URLs are minted on the main thread (blob URLs created inside a worker are not reliably usable from the document). When Web Workers or OffscreenCanvas are unavailable, processing falls back to the main thread, one task at a time. Worker errors, unreadable messages, dispatch failures, and five-minute timeouts settle the affected task and replace its worker. Timeouts start at dispatch; failed tasks are not retried automatically. Option changes, removal, clearing, and unmounting cancel obsolete tasks. Browser decoding and main-thread codecs may finish after cancellation, but their stale output is discarded.
 
@@ -119,18 +121,18 @@ TLS and routing are handled by the shared **Traefik** edge proxy (Let's Encrypt)
 ### Changing the site design
 
 The site can carry several visual designs and switch between them without a code
-change, build, or deploy. There are two: `blocks`, the default, and `terminal`, the
-original look. A visitor's own choice in **Settings → Design** wins; everyone else
-gets the site-wide default. To go back to the original look, write this to
+change, build, or deploy. There are two: `terminal` (Quiet Studio), the default,
+and `blocks`. A visitor's own choice in **Settings → Design** wins; everyone else
+gets the site-wide default. To use Blocks, write this to
 `site-config/site-config.js` beside `docker-compose.yml` on the server (or in the
 directory set by `SITE_CONFIG_DIR`):
 
 ```js
-window.__COMPRIMAGE_SITE__ = { design: 'terminal' }
+window.__COMPRIMAGE_SITE__ = { design: 'blocks' }
 ```
 
 nginx reads the file per request, so the next page load uses it: no restart or
-reload. Delete the file, or set `'blocks'`, to return to the current default. Design ids are
+reload. Delete the file, or set `'terminal'`, to return to the Quiet Studio default. Design ids are
 listed in `src/lib/design.ts`; an unknown id falls back to the build's default.
 The container must have been started once with the `runtime` volume from
 `docker-compose.yml`.
