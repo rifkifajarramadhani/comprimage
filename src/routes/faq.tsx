@@ -27,7 +27,7 @@ export const Route = createFileRoute('/faq')({
 })
 
 const CATEGORY =
-  'block w-full rounded-control px-[0.8rem] py-[0.7rem] text-left text-body-text transition-colors duration-(--motion-fast) ease-arrive hover:bg-brand-soft hover:text-brand-ink data-[active=true]:bg-brand-soft data-[active=true]:text-brand-ink'
+  'block shrink-0 rounded-control px-[0.8rem] py-[0.7rem] text-left whitespace-nowrap text-body-text transition-colors duration-(--motion-fast) ease-arrive hover:bg-brand-soft hover:text-brand-ink data-[active=true]:bg-brand-soft data-[active=true]:text-brand-ink'
 
 function FaqPage() {
   const [query, setQuery] = useState('')
@@ -71,7 +71,7 @@ function FaqPage() {
         />
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
         <nav aria-label="FAQ categories">
           <SectionLabel className="mb-3">Browse by topic</SectionLabel>
           <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
@@ -120,7 +120,7 @@ function FaqPage() {
                   <summary className="text-foreground flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-semibold terminal:outline-none transition-colors marker:hidden hover:text-brand focus-visible:text-brand">
                     <span>{question}</span>
                     <span
-                      className="size-[0.55rem] shrink-0 transform-[rotate(45deg)_translateY(-0.15rem)] border-r-[1.5px] border-b-[1.5px] border-current transition-transform duration-(--motion-standard) ease-arrive group-open:transform-[rotate(225deg)_translate(-0.1rem,-0.1rem)]"
+                      className="mr-1 size-[0.55rem] shrink-0 transform-[rotate(45deg)_translateY(-0.15rem)] border-r-[1.5px] border-b-[1.5px] border-current transition-transform duration-(--motion-standard) ease-arrive group-open:transform-[rotate(225deg)_translate(-0.1rem,-0.1rem)]"
                       aria-hidden
                     />
                   </summary>
