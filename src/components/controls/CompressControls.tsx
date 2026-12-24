@@ -68,7 +68,7 @@ export function CompressControls({
             <Label htmlFor="target-quality">Target quality</Label>
             <output
               htmlFor="target-quality"
-              className="mono text-muted-foreground text-sm"
+              className="font-mono tabular-nums text-muted-foreground text-sm"
             >
               {Math.round(auto.targetSsim * 100)}
             </output>
@@ -93,7 +93,7 @@ export function CompressControls({
             <Label htmlFor="quality">Quality</Label>
             <output
               htmlFor="quality"
-              className="mono text-muted-foreground text-sm"
+              className="font-mono tabular-nums text-muted-foreground text-sm"
             >
               {qualityApplies ? qualityPercent(value.quality) : 'lossless'}
             </output>
@@ -162,7 +162,7 @@ export function CompressControls({
             <Label htmlFor="effort">Effort</Label>
             <output
               htmlFor="effort"
-              className="mono text-muted-foreground text-sm"
+              className="font-mono tabular-nums text-muted-foreground text-sm"
             >
               {autoEffort ? 'auto' : Math.round(effort * 100)}
             </output>

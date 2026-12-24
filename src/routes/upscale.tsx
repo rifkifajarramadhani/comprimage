@@ -12,6 +12,7 @@ import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { UpscaleControls } from '#/components/controls/UpscaleControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
+import { SectionLabel } from '#/components/common/Typography.tsx'
 
 const STEPS = [
   {
@@ -94,7 +95,7 @@ function UpscalePage() {
       options={options}
       controls={
         <div className="grid gap-5">
-          <p className="terminal-label">Upscale</p>
+          <SectionLabel>Upscale</SectionLabel>
           {source && (
             <UpscaleControls
               source={source}
@@ -104,7 +105,7 @@ function UpscalePage() {
             />
           )}
           <div className="border-border border-t" />
-          <p className="terminal-label">Output</p>
+          <SectionLabel>Output</SectionLabel>
           <OutputControls design={design} value={encode} onChange={setEncode} />
         </div>
       }

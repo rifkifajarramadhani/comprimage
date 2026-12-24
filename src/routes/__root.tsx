@@ -13,6 +13,11 @@ import { Container } from '../components/layout/Container.tsx'
 import { SiteHeader } from '../components/layout/SiteHeader.tsx'
 import { SiteFooter } from '../components/layout/SiteFooter.tsx'
 import { AppInit } from '../components/AppInit.tsx'
+import {
+  PageDescription,
+  PageTitle,
+  SectionLabel,
+} from '../components/common/Typography.tsx'
 
 import {
   DEFAULT_DESIGN,
@@ -73,12 +78,12 @@ function NotFoundPage() {
         <span className="border-border text-muted-foreground flex size-14 items-center justify-center rounded-sm border">
           <ImageOff className="size-7" aria-hidden />
         </span>
-        <p className="terminal-label mt-6">Error 404</p>
-        <h1 className="page-title mt-4">Page not found</h1>
-        <p className="page-description mt-4">
+        <SectionLabel className="mt-6">Error 404</SectionLabel>
+        <PageTitle className="mt-4">Page not found</PageTitle>
+        <PageDescription className="mt-4">
           That URL doesn&apos;t match anything here. Check the address or head
           back to the home page.
-        </p>
+        </PageDescription>
         <Link
           to="/"
           data-slot="cta"

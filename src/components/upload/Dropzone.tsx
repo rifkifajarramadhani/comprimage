@@ -15,6 +15,7 @@ import {
 import type { BatchUsage, ImportRejection } from '#/lib/source.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { cn } from '#/lib/utils.ts'
+import { SectionLabel } from '#/components/common/Typography.tsx'
 
 const DROPZONE_ACCEPT = Object.fromEntries(
   ACCEPTED_TYPES.map((type) => [type, [] as Array<string>]),
@@ -166,9 +167,12 @@ export function Dropzone({
       >
         <input {...getInputProps()} aria-label="Upload image" />
         {!compact && (
-          <span className="terminal-label absolute top-4 left-4 blocks:hidden">
+          <SectionLabel
+            as="span"
+            className="absolute top-4 left-4 blocks:hidden"
+          >
             Input
-          </span>
+          </SectionLabel>
         )}
         {!compact && (
           <span className="dropzone-icon border-border text-muted-foreground flex size-11 items-center justify-center rounded-sm border">

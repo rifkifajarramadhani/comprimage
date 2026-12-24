@@ -155,7 +155,7 @@ function AboutPage() {
               className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-6 first:pt-0 last:pb-0"
             >
               <span
-                className="border-border text-brand mono flex size-10 items-center justify-center rounded-sm border text-sm font-semibold"
+                className="border-border text-brand font-mono tabular-nums flex size-10 items-center justify-center rounded-sm border text-sm font-semibold"
                 aria-hidden
               >
                 {index + 1}
@@ -188,7 +188,7 @@ function AboutPage() {
                   className="text-foreground w-28 py-4 pr-4 font-semibold sm:w-44"
                 >
                   {name}
-                  <span className="text-muted-foreground mono block text-xs font-normal">
+                  <span className="text-muted-foreground font-mono tabular-nums block text-xs font-normal">
                     {codec}
                   </span>
                 </th>
@@ -225,7 +225,7 @@ function AboutPage() {
           {LIMITS.map(({ label, value }) => (
             <div key={label} className="flex flex-col gap-1">
               <dt className="text-muted-foreground text-sm">{label}</dt>
-              <dd className="text-foreground mono text-xl font-semibold">
+              <dd className="text-foreground font-mono tabular-nums text-xl font-semibold">
                 {value}
               </dd>
             </div>

@@ -18,7 +18,7 @@ function Stat({
       <div className="text-muted-foreground text-xs">{label}</div>
       <div
         className={cn(
-          'mono truncate text-sm font-medium',
+          'font-mono tabular-nums truncate text-sm font-medium',
           success ? 'text-success' : 'text-foreground',
         )}
       >

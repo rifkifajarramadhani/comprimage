@@ -73,7 +73,7 @@ export function BeforeAfter({
           <span className="text-foreground text-sm font-semibold">
             Original
           </span>
-          <span className="text-muted-foreground mono truncate text-xs">
+          <span className="text-muted-foreground font-mono tabular-nums truncate text-xs">
             <span className="caption-dimensions">
               {source.width} × {source.height} ·{' '}
             </span>
@@ -82,7 +82,7 @@ export function BeforeAfter({
         </div>
         <div className="flex min-h-12 items-center justify-between gap-3 px-4">
           <span className="text-foreground text-sm font-semibold">Result</span>
-          <span className="text-muted-foreground mono truncate text-xs">
+          <span className="text-muted-foreground font-mono tabular-nums truncate text-xs">
             {result ? (
               <>
                 <span className="caption-dimensions">

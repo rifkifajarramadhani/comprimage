@@ -1,5 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import ArrowRight from 'lucide-react/icons/arrow-right'
+import {
+  SectionHeading,
+  SectionLabel,
+} from '#/components/common/Typography.tsx'
 
 export interface GuideStep {
   title: string
@@ -30,10 +34,8 @@ export function ToolGuide({
   return (
     <div className="border-border mt-14 flex flex-col gap-12 border-t pt-10 blocks:xl:grid blocks:xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] blocks:xl:gap-x-16">
       <section>
-        <p className="terminal-label">How it works</p>
-        <h2 className="text-foreground mt-4 text-xl font-bold tracking-[-0.03em]">
-          {heading}
-        </h2>
+        <SectionLabel>How it works</SectionLabel>
+        <SectionHeading className="mt-4">{heading}</SectionHeading>
         <p className="text-body-text mt-3 max-w-2xl leading-7">{intro}</p>
         <ol className="border-border mt-6 max-w-3xl border-y">
           {steps.map((step, index) => (
@@ -41,7 +43,7 @@ export function ToolGuide({
               key={step.title}
               className="border-border grid gap-4 border-b py-5 last:border-b-0 sm:grid-cols-[40px_1fr]"
             >
-              <span className="border-border text-brand mono flex size-10 items-center justify-center rounded-sm border text-sm font-semibold">
+              <span className="border-border text-brand font-mono tabular-nums flex size-10 items-center justify-center rounded-sm border text-sm font-semibold">
                 {index + 1}
               </span>
               <div>
@@ -57,7 +59,7 @@ export function ToolGuide({
 
       {notes && notes.length > 0 && (
         <section>
-          <h2 className="terminal-label">{notesLabel}</h2>
+          <SectionLabel as="h2">{notesLabel}</SectionLabel>
           <div className="mt-6 grid max-w-4xl gap-7 sm:grid-cols-2">
             {notes.map((note) => (
               <article key={note.title}>

@@ -4,6 +4,7 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import Menu from 'lucide-react/icons/menu'
 import { PRIMARY_NAV, SECONDARY_NAV } from './navigation.ts'
 import { Button } from '#/components/ui/button.tsx'
+import { SectionLabel } from '#/components/common/Typography.tsx'
 
 export default function MobileNavigation({
   focusFirstItem,
@@ -38,8 +39,10 @@ export default function MobileNavigation({
           className="border-border bg-popover text-popover-foreground z-40 min-w-56 rounded-sm border p-1 shadow-overlay data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-100 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-2 data-[state=open]:duration-200"
         >
           <DropdownMenu.Group>
-            <DropdownMenu.Label className="terminal-label px-3 py-2">
-              Tools
+            <DropdownMenu.Label asChild>
+              <SectionLabel as="div" className="px-3 py-2">
+                Tools
+              </SectionLabel>
             </DropdownMenu.Label>
             {PRIMARY_NAV.map(({ to, label, icon: Icon }) => (
               <DropdownMenu.Item key={to} asChild>

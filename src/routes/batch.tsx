@@ -27,6 +27,7 @@ import { useDesign } from '#/hooks/use-design.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
+import { SectionLabel } from '#/components/common/Typography.tsx'
 
 const STEPS = [
   {
@@ -159,6 +160,7 @@ function BatchPage() {
         title="Batch compress and convert images"
         description="Apply one output setting to a group of images and download the finished files together as a ZIP."
         className="mb-6"
+        condensed={items.length > 0}
       />
 
       <div
@@ -174,7 +176,7 @@ function BatchPage() {
             data-slot="batch-heading"
             className="flex items-center justify-between"
           >
-            <span className="terminal-label">Batch options</span>
+            <SectionLabel as="span">Batch options</SectionLabel>
             {items.length > 0 && (
               <Button
                 variant="ghost"
@@ -315,7 +317,7 @@ function BatchPage() {
                   }}
                   aria-hidden
                 />
-                <span className="text-foreground mono">
+                <span className="text-foreground font-mono tabular-nums">
                   {items.length} files · {formatBytes(totals.allOriginal)}
                   {doneCount > 0 && ` → ${formatBytes(totals.output)}`}
                 </span>

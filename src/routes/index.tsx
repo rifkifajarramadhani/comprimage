@@ -16,6 +16,11 @@ import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
 import { useDesign } from '#/hooks/use-design.ts'
 import { useImageStore } from '#/stores/image-store.ts'
 import { createSeoHead, jsonLdScript, SITE_JSON_LD } from '#/lib/seo.ts'
+import {
+  PageTitle,
+  SectionHeading,
+  SectionLabel,
+} from '#/components/common/Typography.tsx'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -132,10 +137,10 @@ function Home() {
       <Container className="py-10 sm:py-14">
         <section className="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
           <div className="flex min-w-0 flex-col">
-            <p className="terminal-label">Image optimization, locally</p>
-            <h1 className="page-title mt-4 max-w-[14ch]">
+            <SectionLabel>Image optimization, locally</SectionLabel>
+            <PageTitle className="mt-4">
               Make images lighter. Keep them looking right.
-            </h1>
+            </PageTitle>
             <p className="text-body-text mt-5 max-w-2xl text-base leading-7">
               Resize, compress, and convert with professional codecs. Everything
               runs locally in your browser, so your files stay on your device.
@@ -161,7 +166,7 @@ function Home() {
             aria-label="Choose an image tool"
             className="border-border lg:border-l lg:pl-8 blocks:border-0 blocks:pl-0"
           >
-            <p className="terminal-label mb-6">Tools</p>
+            <SectionLabel className="mb-6">Tools</SectionLabel>
             <div
               data-slot="tool-list"
               className="border-border divide-border divide-y border-y"
@@ -207,7 +212,7 @@ function Home() {
       <div data-slot="page-band" className="border-border border-y">
         <Container className="grid gap-10 py-10 lg:grid-cols-2 lg:gap-0">
           <section className="lg:border-border lg:border-r lg:pr-10">
-            <h2 className="terminal-label">Built for visible quality</h2>
+            <SectionLabel as="h2">Built for visible quality</SectionLabel>
             <div className="mt-6 grid gap-6 sm:grid-cols-3">
               {QUALITY_POINTS.map(({ icon: Icon, title, body }) => (
                 <article key={title} className="flex flex-col gap-3">
@@ -224,7 +229,7 @@ function Home() {
           </section>
 
           <section className="lg:pl-10">
-            <h2 className="terminal-label">Private by design</h2>
+            <SectionLabel as="h2">Private by design</SectionLabel>
             <ol className="mt-6 grid gap-5 sm:grid-cols-4">
               {PRIVACY_STEPS.map(({ icon: Icon, title, body }, index) => (
                 <li key={title} className="relative flex gap-3 sm:flex-col">
@@ -254,10 +259,10 @@ function Home() {
       </div>
 
       <Container className="py-12 sm:py-16">
-        <p className="terminal-label">What you can do here</p>
-        <h2 className="text-foreground mt-4 text-xl font-bold tracking-[-0.03em]">
+        <SectionLabel>What you can do here</SectionLabel>
+        <SectionHeading className="mt-4">
           A complete image toolkit that never uploads anything
-        </h2>
+        </SectionHeading>
         <p className="text-body-text mt-3 max-w-2xl leading-7">
           Most online image tools work by sending your files to a server you
           have no visibility into. Comprimage does the same work with

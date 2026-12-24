@@ -8,6 +8,7 @@ import { ToolWorkspace } from '#/components/ToolWorkspace.tsx'
 import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
+import { SectionLabel } from '#/components/common/Typography.tsx'
 
 const STEPS = [
   {
@@ -73,7 +74,7 @@ function CompressPage() {
       options={options}
       controls={
         <div className="grid gap-5">
-          <p className="terminal-label">Output</p>
+          <SectionLabel>Output</SectionLabel>
           <OutputControls
             design={design}
             value={encode}

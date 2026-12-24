@@ -10,6 +10,7 @@ import {
   type FaqCategory,
 } from '#/lib/faq.ts'
 import { createSeoHead } from '#/lib/seo.ts'
+import { SectionLabel } from '#/components/common/Typography.tsx'
 
 export const Route = createFileRoute('/faq')({
   component: FaqPage,
@@ -69,7 +70,7 @@ function FaqPage() {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
         <nav aria-label="FAQ categories" className="faq-categories">
-          <p className="terminal-label mb-3">Browse by topic</p>
+          <SectionLabel className="mb-3">Browse by topic</SectionLabel>
           <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
             <button
               type="button"
@@ -100,7 +101,7 @@ function FaqPage() {
                 ? 'All questions'
                 : FAQ_CATEGORIES.find((item) => item.id === category)?.label}
             </h2>
-            <span className="text-muted-foreground mono text-xs">
+            <span className="text-muted-foreground font-mono tabular-nums text-xs">
               {results.length} {results.length === 1 ? 'answer' : 'answers'}
             </span>
           </div>

@@ -16,6 +16,7 @@ import { Stats } from '#/components/statistics/Stats.tsx'
 import { DownloadButton } from '#/components/common/DownloadButton.tsx'
 import { PrivacyNote } from '#/components/common/PrivacyNote.tsx'
 import { Button } from '#/components/ui/button.tsx'
+import { PageDescription, PageTitle } from '#/components/common/Typography.tsx'
 
 export function ToolWorkspace({
   title,
@@ -58,12 +59,9 @@ export function ToolWorkspace({
 
   return (
     <Container className="py-7 sm:py-9">
-      <header
-        data-slot="tool-intro"
-        className="mb-8 flex flex-col gap-3 lg:max-w-3xl"
-      >
-        <h1 className="page-title">{title}</h1>
-        <p className="page-description">{description}</p>
+      <header className="mb-8 flex blocks:mb-6 flex-col gap-3 lg:max-w-3xl">
+        <PageTitle>{title}</PageTitle>
+        <PageDescription>{description}</PageDescription>
       </header>
 
       {!source ? (
@@ -86,7 +84,7 @@ export function ToolWorkspace({
                 >
                   {source.file.name}
                 </p>
-                <p className="text-muted-foreground mono mt-1 text-[0.7rem] leading-5">
+                <p className="text-muted-foreground font-mono tabular-nums mt-1 text-[0.7rem] leading-5">
                   {source.width} × {source.height} ·{' '}
                   {sourceFormatLabel(source.type)} · {formatBytes(source.size)}
                 </p>

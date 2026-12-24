@@ -131,21 +131,6 @@
   }
 }
 
-.page-title {
-  max-width: 24ch;
-  font-size: clamp(1.85rem, 4vw, 2.65rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-}
-
-.page-description {
-  max-width: 68ch;
-  color: var(--body);
-  font-size: 0.925rem;
-  line-height: 1.7;
-}
-
 /* Quiet Studio keeps the work surface open and lets the image carry the
    visual weight. These rules are scoped so Blocks remains an independent
    selectable design. */
@@ -299,22 +284,6 @@
   }
 }
 
-.section-title {
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ui-label {
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -330,15 +299,6 @@
   border: 1px solid var(--line);
   border-radius: var(--design-radius-md);
   background: var(--surface-subtle);
-}
-
-.terminal-label {
-  color: var(--muted-ink);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
 }
 
 /* Header theme switch. The active segment is selected on `data-theme-pref`
@@ -415,14 +375,6 @@
 :root[data-theme-pref='dark'] .theme-switch [data-pref='dark']::after,
 :root:not([data-theme-pref]) .theme-switch [data-pref='system']::after {
   transform: scaleX(1);
-}
-
-.status-success {
-  color: var(--success);
-}
-
-.status-danger {
-  color: var(--danger);
 }
 
 .skeleton {

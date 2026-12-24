@@ -16,6 +16,7 @@ import { Button } from '#/components/ui/button.tsx'
 import { Slider } from '#/components/ui/slider.tsx'
 import { Switch } from '#/components/ui/switch.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
+import { SectionLabel } from '#/components/common/Typography.tsx'
 
 export const Route = createFileRoute('/settings')({
   component: SettingsPage,
@@ -38,9 +39,9 @@ function SettingSection({
 }) {
   return (
     <section className="border-border border-b last:border-b-0">
-      <h2 className="terminal-label border-border border-b px-4 py-3">
+      <SectionLabel as="h2" className="border-b px-4 py-3">
         {title}
-      </h2>
+      </SectionLabel>
       <div className="min-w-0">{children}</div>
     </section>
   )
@@ -113,7 +114,7 @@ function SettingsPage() {
             <div className="flex items-center gap-4">
               <output
                 htmlFor="concurrency"
-                className="mono text-muted-foreground w-16 shrink-0 text-xs"
+                className="font-mono tabular-nums text-muted-foreground w-16 shrink-0 text-xs"
               >
                 {concurrency} of {maxWorkers}
               </output>
@@ -126,7 +127,7 @@ function SettingsPage() {
                 onValueChange={([v]) => setConcurrency(v)}
                 aria-label="Parallel workers"
               />
-              <span className="mono text-muted-foreground text-xs">
+              <span className="font-mono tabular-nums text-muted-foreground text-xs">
                 {maxWorkers}
               </span>
             </div>
@@ -152,7 +153,7 @@ function SettingsPage() {
                 onValueChange={([value]) => setDefaultQuality(value / 100)}
                 aria-label="Default quality"
               />
-              <output className="mono text-muted-foreground w-12 text-right text-xs">
+              <output className="font-mono tabular-nums text-muted-foreground w-12 text-right text-xs">
                 {Math.round(defaultQuality * 100)}%
               </output>
             </div>
