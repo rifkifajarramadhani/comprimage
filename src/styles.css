@@ -177,7 +177,7 @@ select {
   }
 
   [data-slot='wordmark'] > :first-child:not(.wordmark-name) span:last-child {
-    background: var(--brand-hover);
+    background: var(--mark-signal);
   }
 
   [data-slot='dropzone'][data-compact='false'] {

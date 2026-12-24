@@ -11,8 +11,8 @@ are a quiet inspector rail, and educational content follows the workflow instead
 of competing with it.
 
 - Product register: precise, trustworthy, and plain-spoken.
-- Color strategy: pale green-gray canvas, deep ink, white surfaces, and one
-  restrained leaf-green action color.
+- Color strategy: neutral graphite surfaces that do not tint how a photo is
+  judged, and one marine-blue action color taken from the logo's navy.
 - Typography: Jost Variable for interface and reading copy. JetBrains Mono
   Variable is reserved for dimensions, file sizes, and codec values. Both are
   self-hosted.
@@ -37,10 +37,23 @@ and `src/styles/designs/blocks.css` for Blocks.
 
 ### Color roles
 
-Quiet Studio uses `--canvas: #f7f8f5` and `--surface: #ffffff` in light mode,
-with `--canvas: #151a16` and `--surface: #1c241d` in dark mode. `--ink` carries
-primary text, `--body` supports reading copy, and `--brand` is reserved for
-active, focused, processing, successful, privacy, and primary-action states.
+| Role | Token | Light | Dark |
+| --- | --- | --- | --- |
+| Page | `--canvas` | `#f5f6f7` | `#131517` |
+| Panel | `--surface` | `#ffffff` | `#1a1d20` |
+| Text | `--ink` | `#14181c` | `#f3f5f7` |
+| Reading copy | `--body` | `#3b434b` | `#cdd3d9` |
+| Action | `--brand` | `#0f4f7c` | `#86bfe8` |
+| Selected fill | `--brand-soft` | `#e1ecf5` | `#1d3547` |
+| Logo square | `--mark-signal` | `#f2b632` | `#f2b632` |
+
+`--brand` is reserved for active, focused, processing, successful, privacy, and
+primary-action states. Success shares its hue, so always pair it with words or a
+sign. `--mark-signal` belongs to the wordmark alone. Text tokens keep at least
+4.5:1 on every surface, and `--line-strong` and `--focus` keep 3:1.
+
+When `--canvas` changes, update `themeColor` in `src/lib/design.ts` and the
+copied values in `public/404.html`.
 
 ### Geometry and spacing
 

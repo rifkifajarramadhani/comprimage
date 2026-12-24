@@ -11,7 +11,7 @@ export const DESIGNS = [
     id: 'terminal',
     label: 'Quiet Studio',
     /** theme-color meta content per register (matches the design's canvas). */
-    themeColor: { light: '#fdfcfc', dark: '#171514' },
+    themeColor: { light: '#f5f6f7', dark: '#131517' },
   },
   {
     id: 'blocks',

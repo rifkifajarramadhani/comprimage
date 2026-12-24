@@ -38,7 +38,7 @@ Comprimage should not resemble cluttered, ad-heavy file converters; intimidating
 
 ## Quiet Studio direction
 
-Quiet Studio is the default visual expression of the product. It treats the image and its result as the primary surface, then gives the controls a calm inspector rail beside it. The palette uses a pale green-gray canvas, deep ink, and a restrained leaf-green action color. Jost carries interface copy, while JetBrains Mono is reserved for dimensions, file sizes, and other technical values.
+Quiet Studio is the default visual expression of the product. It treats the image and its result as the primary surface, then gives the controls a calm inspector rail beside it. The palette uses neutral graphite surfaces, deep ink, and a restrained marine-blue action color drawn from the logo. Jost carries interface copy, while JetBrains Mono is reserved for dimensions, file sizes, and other technical values.
 
 The home page opens with one clear promise and the upload action. Tool pages keep the title and explanation short, place the upload or result surface first, and move long-form guidance below the workflow. The header exposes the core tools plus Help and Settings. About remains available in the footer for users who want the processing explanation.
 

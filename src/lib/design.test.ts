@@ -52,6 +52,6 @@ describe('applyDesign', () => {
     document.head.innerHTML = '<meta name="theme-color" content="">'
     applyDesign('terminal')
     applyTheme('dark')
-    expect(document.querySelector('meta')?.content).toBe('#171514')
+    expect(document.querySelector('meta')?.content).toBe('#131517')
   })
 })

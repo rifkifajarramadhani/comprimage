@@ -16,6 +16,16 @@ test.each(DESIGNS)(
   },
 )
 
+// theme-color cannot read a CSS variable, so the two copies can drift apart.
+test('Quiet Studio browser chrome matches its canvas', async () => {
+  const css = await readFile('src/styles/designs/terminal.css', 'utf8')
+  const [light, dark] = [...css.matchAll(/--canvas: (#[0-9a-f]{6});/g)].map(
+    ([, value]) => value,
+  )
+  const design = DESIGNS.find(({ id }) => id === 'terminal')
+  expect(design?.themeColor).toEqual({ light, dark })
+})
+
 test('the default design is registered', () => {
   expect(DESIGNS.map(({ id }) => id)).toContain(DEFAULT_DESIGN)
 })
