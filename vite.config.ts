@@ -14,6 +14,7 @@ const routes = [
   '/compress',
   '/convert',
   '/batch',
+  '/faq',
   '/about',
   '/settings',
 ]

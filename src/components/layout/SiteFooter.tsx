@@ -18,6 +18,12 @@ export function SiteFooter() {
             About
           </Link>
           <Link
+            to="/faq"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Help
+          </Link>
+          <Link
             to="/settings"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >

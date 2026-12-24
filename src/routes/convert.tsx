@@ -8,7 +8,6 @@ import { ToolWorkspace } from '#/components/ToolWorkspace.tsx'
 import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
-import type { FaqEntry } from '#/lib/seo.ts'
 
 const STEPS = [
   {
@@ -52,29 +51,6 @@ const FORMAT_NOTES = [
   },
 ]
 
-const FAQ: Array<FaqEntry> = [
-  {
-    question: 'Is AVIF better than WebP?',
-    answer:
-      'AVIF usually produces a smaller file at the same visual quality, with a clear advantage on smooth gradients and at aggressive compression levels. WebP encodes far faster and has slightly wider support, so it remains the safer default unless file size is your priority.',
-  },
-  {
-    question: 'Does converting an image reduce its quality?',
-    answer:
-      'Converting to a lossy format such as JPG, WebP, or AVIF re-encodes the image and discards some detail. Converting to PNG, or enabling the lossless switch on WebP, AVIF, or JPEG XL, preserves every pixel exactly.',
-  },
-  {
-    question: 'Can I convert a PNG to JPG and keep transparency?',
-    answer:
-      'No — JPG has no alpha channel, so transparent areas are flattened. If you need transparency in a smaller file, convert to WebP or AVIF instead; both support alpha and compress much better than PNG for photographic content.',
-  },
-  {
-    question: 'Are my files sent anywhere during conversion?',
-    answer:
-      'No. Every codec runs as WebAssembly inside your own browser tab. Your images are never uploaded, which is also why conversion works with no network connection once the page has loaded.',
-  },
-]
-
 export const Route = createFileRoute('/convert')({
   component: ConvertPage,
   head: () =>
@@ -84,7 +60,6 @@ export const Route = createFileRoute('/convert')({
       description:
         'Convert images between JPG, PNG, WebP, AVIF, and JPEG XL with local WebAssembly codecs. Your files are never uploaded.',
       breadcrumb: 'Convert formats',
-      faq: FAQ,
     }),
 })
 
@@ -123,7 +98,6 @@ function ConvertPage() {
           steps={STEPS}
           notes={FORMAT_NOTES}
           notesLabel="which format to choose"
-          faq={FAQ}
         />
       }
     />

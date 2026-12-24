@@ -14,6 +14,7 @@ const cases = [
     'compress',
     'convert',
     'batch',
+    'faq',
     'about',
     'settings',
   ].map((route) => [`/${route}`, 200, 'text/html']),

@@ -11,7 +11,6 @@ import { UpscaleControls } from '#/components/controls/UpscaleControls.tsx'
 import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
-import type { FaqEntry } from '#/lib/seo.ts'
 
 const STEPS = [
   {
@@ -47,29 +46,6 @@ const NOTES = [
   },
 ]
 
-const FAQ: Array<FaqEntry> = [
-  {
-    question: 'Are my images uploaded anywhere when I resize them?',
-    answer:
-      'No. Comprimage decodes, resizes, and re-encodes entirely inside your browser using WebAssembly. Your images are never transmitted to a server, and nothing is stored after you close the tab.',
-  },
-  {
-    question: 'Will resizing an image reduce its quality?',
-    answer:
-      'Making an image smaller discards pixels, but progressive downscaling keeps that loss invisible at normal viewing sizes by halving the image in stages instead of one destructive jump. Making an image larger cannot add detail that was never captured, so a big enlargement looks softer than a real high-resolution photo. That is why upscaling is off until you ask for it.',
-  },
-  {
-    question: 'How do I resize an image without stretching it?',
-    answer:
-      'Leave the aspect ratio lock enabled. You then set only one dimension — width, height, or longest edge — and the other is calculated from the original proportions, so the image is never distorted.',
-  },
-  {
-    question: 'What is the largest file I can resize?',
-    answer:
-      'Input files can be up to 50 MiB and 25 megapixels each. Resized output must also stay within 25 megapixels. These limits apply locally before allocating output canvases.',
-  },
-]
-
 export const Route = createFileRoute('/resize')({
   component: ResizePage,
   head: () =>
@@ -79,7 +55,6 @@ export const Route = createFileRoute('/resize')({
       description:
         'Resize images in your browser while preserving aspect ratio and preventing unwanted upscaling. Your files never leave your device.',
       breadcrumb: 'Resize images',
-      faq: FAQ,
     }),
 })
 
@@ -146,7 +121,6 @@ function ResizePage() {
           intro="Resizing changes how many pixels an image contains. Done carelessly it softens edges and introduces moiré; done in stages it stays sharp. Comprimage runs the careful version locally, so a resize costs you no privacy and no upload time."
           steps={STEPS}
           notes={NOTES}
-          faq={FAQ}
         />
       }
     />

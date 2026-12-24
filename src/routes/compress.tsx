@@ -8,7 +8,6 @@ import { ToolWorkspace } from '#/components/ToolWorkspace.tsx'
 import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
-import type { FaqEntry } from '#/lib/seo.ts'
 
 const STEPS = [
   {
@@ -44,29 +43,6 @@ const NOTES = [
   },
 ]
 
-const FAQ: Array<FaqEntry> = [
-  {
-    question: 'Does compressing an image here upload it to a server?',
-    answer:
-      'No. Every decode, comparison, and encode runs inside your browser through WebAssembly codecs. The image never leaves your device, so there is nothing to delete afterwards.',
-  },
-  {
-    question: 'What quality setting should I use?',
-    answer:
-      'For photographs, 75–85 is the usual sweet spot: the saving is large and the difference is invisible at normal viewing size. Below about 60 you will start to see blocking and colour banding in smooth gradients like skies.',
-  },
-  {
-    question: 'How much smaller will my image get?',
-    answer:
-      'It depends on the source. A photo straight from a camera or phone often drops by 60–80% with no visible change, while an image that has already been compressed once has much less left to give. The exact byte saving is shown before you download anything.',
-  },
-  {
-    question: 'Can I compress an image without any quality loss?',
-    answer:
-      'Yes. Choose PNG, or enable the lossless switch on WebP, AVIF, or JPEG XL. The output is pixel-identical to the input, and the saving comes purely from more efficient storage rather than discarded detail.',
-  },
-]
-
 export const Route = createFileRoute('/compress')({
   component: CompressPage,
   head: () =>
@@ -76,7 +52,6 @@ export const Route = createFileRoute('/compress')({
       description:
         'Reduce image file size with modern JPEG, WebP, AVIF, PNG, and JPEG XL codecs. Preview quality before saving; nothing is uploaded.',
       breadcrumb: 'Compress images',
-      faq: FAQ,
     }),
 })
 
@@ -114,7 +89,6 @@ function CompressPage() {
           intro="Compression trades detail you cannot see for bytes you do not have to send. The trick is knowing where that line sits, which is why Comprimage shows you the original and the result together before you commit to a download."
           steps={STEPS}
           notes={NOTES}
-          faq={FAQ}
         />
       }
     />

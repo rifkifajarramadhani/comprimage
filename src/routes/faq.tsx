@@ -1,0 +1,139 @@
+import { createFileRoute } from '@tanstack/react-router'
+import Search from 'lucide-react/icons/search'
+import { useMemo, useState } from 'react'
+import { Container } from '#/components/layout/Container.tsx'
+import { PageIntro } from '#/components/layout/PageIntro.tsx'
+import {
+  FAQ,
+  FAQ_CATEGORIES,
+  FAQ_ENTRIES,
+  type FaqCategory,
+} from '#/lib/faq.ts'
+import { createSeoHead } from '#/lib/seo.ts'
+
+export const Route = createFileRoute('/faq')({
+  component: FaqPage,
+  head: () => ({
+    ...createSeoHead({
+      path: '/faq',
+      title: 'FAQ and Help | Comprimage',
+      description:
+        'Find answers about local image processing, privacy, formats, compression, resizing, upscaling, and batch workflows in Comprimage.',
+      breadcrumb: 'FAQ and Help',
+      faq: FAQ_ENTRIES,
+    }),
+  }),
+})
+
+function FaqPage() {
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<FaqCategory | 'all'>('all')
+  const normalizedQuery = query.trim().toLowerCase()
+  const results = useMemo(
+    () =>
+      FAQ.filter((entry) => {
+        const matchesCategory =
+          category === 'all' || entry.category === category
+        const matchesQuery =
+          !normalizedQuery ||
+          `${entry.question} ${entry.answer}`
+            .toLowerCase()
+            .includes(normalizedQuery)
+        return matchesCategory && matchesQuery
+      }),
+    [category, normalizedQuery],
+  )
+
+  return (
+    <Container className="quiet-page py-12 sm:py-16">
+      <PageIntro
+        title="Questions, answered"
+        description="Find quick answers about processing images locally and get more from every Comprimage tool."
+        className="max-w-3xl"
+      />
+
+      <div className="faq-search surface mt-8 flex items-center gap-3 px-4">
+        <Search className="text-muted-foreground size-5 shrink-0" aria-hidden />
+        <label className="sr-only" htmlFor="faq-search">
+          Search help articles
+        </label>
+        <input
+          id="faq-search"
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search help articles"
+          className="text-foreground h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+        />
+      </div>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
+        <nav aria-label="FAQ categories" className="faq-categories">
+          <p className="terminal-label mb-3">Browse by topic</p>
+          <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+            <button
+              type="button"
+              className="faq-category"
+              data-active={category === 'all'}
+              onClick={() => setCategory('all')}
+            >
+              All questions
+            </button>
+            {FAQ_CATEGORIES.map((item) => (
+              <button
+                type="button"
+                className="faq-category"
+                data-active={category === item.id}
+                key={item.id}
+                onClick={() => setCategory(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <section aria-live="polite" aria-label="Frequently asked questions">
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 className="text-foreground text-2xl font-bold tracking-[-0.03em]">
+              {category === 'all'
+                ? 'All questions'
+                : FAQ_CATEGORIES.find((item) => item.id === category)?.label}
+            </h2>
+            <span className="text-muted-foreground mono text-xs">
+              {results.length} {results.length === 1 ? 'answer' : 'answers'}
+            </span>
+          </div>
+
+          {results.length > 0 ? (
+            <div className="faq-list border-border border-t">
+              {results.map(({ question, answer }) => (
+                <details
+                  key={question}
+                  className="faq-item border-border border-b"
+                >
+                  <summary className="text-foreground flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-semibold outline-none transition-colors marker:hidden hover:text-brand focus-visible:text-brand">
+                    <span>{question}</span>
+                    <span className="faq-chevron" aria-hidden />
+                  </summary>
+                  <p className="text-body-text max-w-3xl pb-5 pr-8 text-sm leading-7">
+                    {answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          ) : (
+            <div className="border-border bg-surface-subtle border p-6">
+              <h3 className="text-foreground font-semibold">
+                No answers found
+              </h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-6">
+                Try a shorter search or choose another topic.
+              </p>
+            </div>
+          )}
+        </section>
+      </div>
+    </Container>
+  )
+}

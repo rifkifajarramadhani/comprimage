@@ -17,7 +17,7 @@ interface SeoOptions {
   noIndex?: boolean
   /** Short label for this page in the breadcrumb trail; omit on the home page. */
   breadcrumb?: string
-  /** Must be the same array the page renders through <ToolGuide>. */
+  /** Questions rendered on the dedicated FAQ surface. */
   faq?: Array<FaqEntry>
 }
 

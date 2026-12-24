@@ -12,7 +12,6 @@ import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { UpscaleControls } from '#/components/controls/UpscaleControls.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
-import type { FaqEntry } from '#/lib/seo.ts'
 
 const STEPS = [
   {
@@ -48,29 +47,6 @@ const NOTES = [
   },
 ]
 
-const FAQ: Array<FaqEntry> = [
-  {
-    question: 'Does this upscaler use AI?',
-    answer:
-      'No. It uses fixed resampling algorithms, Lanczos for photos and hqx for pixel art. Nothing is invented, so faces, text, and textures stay faithful to your original.',
-  },
-  {
-    question: 'Are my images uploaded to be upscaled?',
-    answer:
-      'No. The enlargement runs inside your browser using WebAssembly. Your images are never sent to a server.',
-  },
-  {
-    question: 'How large can the upscaled image be?',
-    answer:
-      'Up to 25 megapixels. That allows 2× for images up to about 6.2 megapixels, 3× up to about 2.7, and 4× up to about 1.5. Sizes that would not fit are disabled.',
-  },
-  {
-    question: 'Why is the upscaled file bigger?',
-    answer:
-      'It holds more pixels. Doubling the width and height gives four times as many. Saving as WebP or AVIF keeps the file much smaller than PNG.',
-  },
-]
-
 export const Route = createFileRoute('/upscale')({
   component: UpscalePage,
   head: () =>
@@ -80,7 +56,6 @@ export const Route = createFileRoute('/upscale')({
       description:
         'Enlarge photos and pixel art 2×, 3×, or 4× in your browser. No AI and no invented detail, and your files never leave your device.',
       breadcrumb: 'Upscale images',
-      faq: FAQ,
     }),
 })
 
@@ -140,7 +115,6 @@ function UpscalePage() {
           intro="Upscaling adds pixels so an image can be shown or printed larger. AI tools guess at what those pixels should be. Comprimage calculates them from the pixels you already have, on your own device."
           steps={STEPS}
           notes={NOTES}
-          faq={FAQ}
         />
       }
     />

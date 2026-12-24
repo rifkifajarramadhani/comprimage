@@ -28,7 +28,6 @@ import { useDesign } from '#/hooks/use-design.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
 import { createSeoHead } from '#/lib/seo.ts'
-import type { FaqEntry } from '#/lib/seo.ts'
 
 const STEPS = [
   {
@@ -64,29 +63,6 @@ const NOTES = [
   },
 ]
 
-const FAQ: Array<FaqEntry> = [
-  {
-    question: 'How many images can I process at once?',
-    answer:
-      'Keep up to 50 images loaded at once, with a total of 100 megapixels. Each image must fit within 25 megapixels and 50 MiB. Imports read at most two images at a time. Remove images or clear the batch to make room for more.',
-  },
-  {
-    question: 'Are batch-processed images uploaded to a server?',
-    answer:
-      'No. Every image in the batch is decoded, re-encoded, and packaged into the ZIP entirely inside your browser. Nothing is transmitted, so there is no waiting behind other users. Local limits keep memory use bounded.',
-  },
-  {
-    question: 'Can I apply different settings to different images?',
-    answer:
-      'Batch mode deliberately applies one set of options to the whole group, which is what makes it fast and predictable. For per-image tuning, use the compress, resize, or convert tools individually.',
-  },
-  {
-    question: 'Why is my batch processing slowly?',
-    answer:
-      'AVIF and JPEG XL at high effort are computationally expensive, and very large source images take longer to decode. Try WebP, lower the effort setting, or raise the worker concurrency in Settings.',
-  },
-]
-
 export const Route = createFileRoute('/batch')({
   component: BatchPage,
   head: () =>
@@ -96,7 +72,6 @@ export const Route = createFileRoute('/batch')({
       description:
         'Compress or convert multiple images with one set of options, then download a ZIP. Every file is processed locally in your browser.',
       breadcrumb: 'Batch processing',
-      faq: FAQ,
     }),
 })
 
@@ -381,7 +356,6 @@ function BatchPage() {
         intro="Processing a folder one file at a time is the slowest part of preparing images for the web. Batch mode applies a single set of options across the whole set in parallel, then hands back one ZIP — without any of it leaving your machine."
         steps={STEPS}
         notes={NOTES}
-        faq={FAQ}
       />
     </Container>
   )

@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BatchRouteImport } from './routes/batch'
 import { Route as CompressRouteImport } from './routes/compress'
 import { Route as ConvertRouteImport } from './routes/convert'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ResizeRouteImport } from './routes/resize'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as UpscaleRouteImport } from './routes/upscale'
@@ -43,6 +44,11 @@ const ConvertRoute = ConvertRouteImport.update({
   path: '/convert',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResizeRoute = ResizeRouteImport.update({
   id: '/resize',
   path: '/resize',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/batch': typeof BatchRoute
   '/compress': typeof CompressRoute
   '/convert': typeof ConvertRoute
+  '/faq': typeof FaqRoute
   '/resize': typeof ResizeRoute
   '/settings': typeof SettingsRoute
   '/upscale': typeof UpscaleRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/batch': typeof BatchRoute
   '/compress': typeof CompressRoute
   '/convert': typeof ConvertRoute
+  '/faq': typeof FaqRoute
   '/resize': typeof ResizeRoute
   '/settings': typeof SettingsRoute
   '/upscale': typeof UpscaleRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/batch': typeof BatchRoute
   '/compress': typeof CompressRoute
   '/convert': typeof ConvertRoute
+  '/faq': typeof FaqRoute
   '/resize': typeof ResizeRoute
   '/settings': typeof SettingsRoute
   '/upscale': typeof UpscaleRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/batch'
     | '/compress'
     | '/convert'
+    | '/faq'
     | '/resize'
     | '/settings'
     | '/upscale'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/batch'
     | '/compress'
     | '/convert'
+    | '/faq'
     | '/resize'
     | '/settings'
     | '/upscale'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/batch'
     | '/compress'
     | '/convert'
+    | '/faq'
     | '/resize'
     | '/settings'
     | '/upscale'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   BatchRoute: typeof BatchRoute
   CompressRoute: typeof CompressRoute
   ConvertRoute: typeof ConvertRoute
+  FaqRoute: typeof FaqRoute
   ResizeRoute: typeof ResizeRoute
   SettingsRoute: typeof SettingsRoute
   UpscaleRoute: typeof UpscaleRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConvertRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resize': {
       id: '/resize'
       path: '/resize'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   BatchRoute: BatchRoute,
   CompressRoute: CompressRoute,
   ConvertRoute: ConvertRoute,
+  FaqRoute: FaqRoute,
   ResizeRoute: ResizeRoute,
   SettingsRoute: SettingsRoute,
   UpscaleRoute: UpscaleRoute,

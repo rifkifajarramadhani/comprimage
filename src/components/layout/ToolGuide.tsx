@@ -1,5 +1,6 @@
 import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
-import type { FaqEntry } from '#/lib/seo.ts'
+import { Link } from '@tanstack/react-router'
+import ArrowRight from 'lucide-react/icons/arrow-right'
 
 export interface GuideStep {
   title: string
@@ -20,14 +21,12 @@ export function ToolGuide({
   steps,
   notes,
   notesLabel = 'choosing settings',
-  faq,
 }: {
   heading: string
   intro: string
   steps: Array<GuideStep>
   notes?: Array<GuideStep>
   notesLabel?: string
-  faq: Array<FaqEntry>
 }) {
   return (
     <div className="border-border mt-14 flex flex-col gap-12 border-t pt-10 blocks:xl:grid blocks:xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] blocks:xl:gap-x-16">
@@ -75,22 +74,21 @@ export function ToolGuide({
         </section>
       )}
 
-      <section className="surface-subtle max-w-4xl p-5 sm:p-6 blocks:h-fit blocks:border-0 blocks:xl:col-start-2 blocks:xl:row-span-2 blocks:xl:row-start-1">
-        <h2 className="terminal-label">
-          <BracketLabel>common questions</BracketLabel>
-        </h2>
-        <dl className="mt-5 flex flex-col gap-5">
-          {faq.map(({ question, answer }) => (
-            <div key={question}>
-              <dt className="text-foreground text-sm font-semibold">
-                {question}
-              </dt>
-              <dd className="text-muted-foreground mt-2 text-sm leading-6">
-                {answer}
-              </dd>
-            </div>
-          ))}
-        </dl>
+      <section className="guide-help border-border flex max-w-4xl items-center justify-between gap-5 border-t pt-6">
+        <div>
+          <h2 className="text-foreground font-semibold">Have a question?</h2>
+          <p className="text-muted-foreground mt-1 text-sm leading-6">
+            Browse answers about privacy, quality, formats, and batch
+            processing.
+          </p>
+        </div>
+        <Link
+          to="/faq"
+          className="text-brand inline-flex shrink-0 items-center gap-2 text-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        >
+          Read the FAQ
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
       </section>
     </div>
   )
