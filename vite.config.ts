@@ -26,7 +26,6 @@ const config = defineConfig(({ command, isPreview }) => ({
   optimizeDeps: {
     exclude: [
       '@jsquash/jpeg',
-      '@jsquash/png',
       '@jsquash/oxipng',
       '@jsquash/webp',
       '@jsquash/avif',
