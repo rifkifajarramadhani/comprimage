@@ -46,10 +46,14 @@ export default function MobileNavigation({
               <DropdownMenu.Item key={to} asChild>
                 <Link
                   to={to}
-                  className="text-muted-foreground focus:bg-secondary focus:text-foreground flex h-11 items-center gap-3 rounded-sm px-3 text-sm outline-none"
+                  className="flex h-11 items-center gap-3 rounded-sm px-3 text-sm outline-none"
                   activeProps={{
                     className:
-                      'bg-brand-soft text-brand-ink flex h-11 items-center gap-3 rounded-sm px-3 text-sm font-semibold outline-none',
+                      'bg-brand-soft text-brand-ink font-semibold focus:ring-2 focus:ring-ring focus:ring-inset',
+                  }}
+                  inactiveProps={{
+                    className:
+                      'text-muted-foreground focus:bg-secondary focus:text-foreground',
                   }}
                 >
                   <Icon className="size-4" aria-hidden />
@@ -64,10 +68,14 @@ export default function MobileNavigation({
               <DropdownMenu.Item key={to} asChild>
                 <Link
                   to={to}
-                  className="text-muted-foreground focus:bg-secondary focus:text-foreground flex h-11 items-center gap-3 rounded-sm px-3 text-sm outline-none"
+                  className="flex h-11 items-center gap-3 rounded-sm px-3 text-sm outline-none"
                   activeProps={{
                     className:
-                      'bg-brand-soft text-brand-ink flex h-11 items-center gap-3 rounded-sm px-3 text-sm font-semibold outline-none',
+                      'bg-brand-soft text-brand-ink font-semibold focus:ring-2 focus:ring-ring focus:ring-inset',
+                  }}
+                  inactiveProps={{
+                    className:
+                      'text-muted-foreground focus:bg-secondary focus:text-foreground',
                   }}
                 >
                   <Icon className="size-4" aria-hidden />

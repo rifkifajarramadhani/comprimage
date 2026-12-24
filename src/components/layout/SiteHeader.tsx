@@ -19,10 +19,11 @@ function NavLink({
     <Link
       to={item.to}
       data-slot="nav-link"
-      className="text-muted-foreground hover:text-foreground relative flex h-14 items-center px-3 text-sm font-medium outline-none transition-colors isolate focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
-      activeProps={{
+      className="relative isolate flex h-14 items-center px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/30"
+      activeProps={{ className: 'text-brand font-semibold' }}
+      inactiveProps={{
         className:
-          'text-brand relative flex h-14 items-center px-3 text-sm font-semibold outline-none',
+          'text-muted-foreground font-medium hover:text-foreground focus-visible:text-foreground',
       }}
     >
       <span data-slot="nav-marker" aria-hidden />

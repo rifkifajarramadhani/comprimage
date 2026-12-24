@@ -99,11 +99,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
 button,
 input,
 textarea,
@@ -123,6 +118,12 @@ select {
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Kept in this layer so a link's own color and underline utilities win. */
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 
   h1,
