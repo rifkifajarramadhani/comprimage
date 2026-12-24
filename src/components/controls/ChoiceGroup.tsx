@@ -33,7 +33,10 @@ export function ChoiceGroup<T extends string>({
         className={cn(
           'grid',
           options.length === 2 ? 'grid-cols-2' : 'grid-cols-3',
-          joined ? 'choice-strip' : 'gap-2',
+          // One strip, one marker: it slides to the choice you make.
+          joined
+            ? 'relative isolate bg-surface-raised before:absolute before:inset-y-0 before:left-0 before:-z-1 before:w-[calc(100%/var(--count))] before:translate-x-[calc(max(var(--selected),0)*100%)] before:bg-info before:opacity-0 before:[transition:translate_260ms_var(--motion-ease),opacity_var(--motion-fast)_var(--motion-ease)] data-[selected=true]:before:opacity-100'
+            : 'gap-2',
         )}
         style={
           joined
@@ -48,7 +51,14 @@ export function ChoiceGroup<T extends string>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="choice"
+            className={cn(
+              'relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-1 text-sm font-medium whitespace-nowrap text-ink transition-colors duration-(--motion-fast) ease-arrive [--choice:var(--info)] hover:bg-brand-soft',
+              'has-checked:text-choice-ink has-focus-visible:z-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus',
+              'has-disabled:cursor-not-allowed has-disabled:text-muted-foreground has-disabled:opacity-65',
+              joined
+                ? 'has-checked:bg-transparent has-disabled:bg-transparent'
+                : 'bg-surface-raised has-checked:bg-(--choice) has-disabled:bg-surface-raised',
+            )}
             style={
               option.color
                 ? ({ '--choice': option.color } as CSSProperties)
@@ -57,14 +67,19 @@ export function ChoiceGroup<T extends string>({
           >
             <input
               type="radio"
-              className="sr-only"
+              className="peer sr-only"
               name={id}
               value={option.value}
               checked={value === option.value}
               disabled={option.disabled}
               onChange={() => onChange(option.value)}
             />
-            {option.color && <span className="choice-swatch" aria-hidden />}
+            {option.color && (
+              <span
+                className="size-3 bg-(--choice) peer-checked:bg-choice-ink"
+                aria-hidden
+              />
+            )}
             {option.label}
           </label>
         ))}

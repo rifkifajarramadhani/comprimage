@@ -12,6 +12,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Container } from '../components/layout/Container.tsx'
 import { SiteHeader } from '../components/layout/SiteHeader.tsx'
 import { SiteFooter } from '../components/layout/SiteFooter.tsx'
+import { CTA } from '../components/common/action.ts'
 import { AppInit } from '../components/AppInit.tsx'
 import {
   PageDescription,
@@ -25,6 +26,7 @@ import {
   DESIGN_STORAGE_KEY,
   DESIGNS,
 } from '../lib/design.ts'
+import { cn } from '../lib/utils.ts'
 import { THEME_PREF_ATTR, THEME_STORAGE_KEY } from '../lib/theme.ts'
 
 import appCss from '../styles.css?url'
@@ -84,11 +86,7 @@ function NotFoundPage() {
           That URL doesn&apos;t match anything here. Check the address or head
           back to the home page.
         </PageDescription>
-        <Link
-          to="/"
-          data-slot="cta"
-          className="border-primary text-brand hover:bg-brand-soft mt-8 inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold"
-        >
+        <Link to="/" className={cn(CTA, 'mt-8 h-11 px-5 hover:bg-brand-soft')}>
           <ArrowLeft className="size-4" aria-hidden />
           Back to home
         </Link>

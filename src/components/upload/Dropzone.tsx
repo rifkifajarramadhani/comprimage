@@ -13,6 +13,7 @@ import {
   releaseSourceImage,
 } from '#/lib/source.ts'
 import type { BatchUsage, ImportRejection } from '#/lib/source.ts'
+import { CTA } from '#/components/common/action.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { cn } from '#/lib/utils.ts'
 import { SectionLabel } from '#/components/common/Typography.tsx'
@@ -212,8 +213,10 @@ export function Dropzone({
               </p>
               {!isDragActive && (
                 <span
-                  data-slot="cta"
-                  className="border-primary text-brand group-hover:bg-brand-soft group-hover:text-brand-ink inline-flex h-10 items-center gap-2 rounded-sm border bg-background px-4 text-sm font-semibold transition-colors"
+                  className={cn(
+                    CTA,
+                    'h-10 bg-background px-4 group-hover:bg-brand-soft group-hover:text-brand-ink',
+                  )}
                 >
                   <FolderOpen className="size-4" aria-hidden />
                   Browse files

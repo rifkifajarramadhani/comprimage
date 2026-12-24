@@ -40,7 +40,7 @@ function Slider({
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          'relative grow overflow-hidden rounded-none bg-secondary data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1',
+          'relative grow overflow-hidden rounded-none bg-secondary data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1 blocks:bg-well blocks:data-[orientation=horizontal]:h-2',
         )}
       >
         <SliderPrimitive.Range
@@ -56,7 +56,7 @@ function Slider({
           key={index}
           // The thumb is the element with role="slider", so it carries the name.
           aria-label={ariaLabel}
-          className="block size-4 shrink-0 rounded-[2px] border border-primary bg-background ring-ring/25 transition-[box-shadow,background-color] hover:bg-brand-soft hover:ring-2 focus-visible:ring-2 terminal:focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+          className="block size-4 shrink-0 rounded-[2px] border border-primary bg-background ring-ring/25 transition-[box-shadow,background-color] hover:bg-brand-soft hover:ring-2 focus-visible:ring-2 terminal:focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 blocks:size-6 blocks:border-2 blocks:bg-surface"
         />
       ))}
     </SliderPrimitive.Root>

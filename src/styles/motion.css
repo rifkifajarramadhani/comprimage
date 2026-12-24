@@ -15,6 +15,23 @@
   --motion-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* --- Animations ---------------------------------------------------------- */
+
+/* Used as `animate-*` utilities, behind `motion-safe:` where the movement is
+   more than a fade. */
+@theme {
+  --animate-options-open: options-open var(--motion-deliberate)
+    var(--motion-ease);
+}
+
+/* Contents of a disclosure arrive from the line that was pressed. */
+@keyframes options-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
 /* --- Wordmark ------------------------------------------------------------ */
 
 /* Many become few: the white squares step back and the yellow one stays. */

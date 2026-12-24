@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import ArrowRight from 'lucide-react/icons/arrow-right'
 import type { ReactNode } from 'react'
+import { CTA } from '#/components/common/action.ts'
 import { Container } from '#/components/layout/Container.tsx'
 import { PageIntro } from '#/components/layout/PageIntro.tsx'
 import {
@@ -10,6 +11,7 @@ import {
   MAX_IMAGE_PIXELS,
 } from '#/lib/image-limits.ts'
 import { createSeoHead } from '#/lib/seo.ts'
+import { cn } from '#/lib/utils.ts'
 
 export const Route = createFileRoute('/about')({
   component: AboutPage,
@@ -133,8 +135,10 @@ function AboutPage() {
       <div className="mt-7 mb-12 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mb-16">
         <Link
           to="/compress"
-          data-slot="cta"
-          className="border-primary text-brand hover:bg-brand-soft inline-flex h-11 items-center gap-2 rounded-sm border px-5 text-sm font-semibold transition-colors terminal:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn(
+            CTA,
+            'h-11 px-5 hover:bg-brand-soft focus-visible:ring-2 focus-visible:ring-ring terminal:outline-none',
+          )}
         >
           Compress an image
           <ArrowRight className="size-4" aria-hidden />

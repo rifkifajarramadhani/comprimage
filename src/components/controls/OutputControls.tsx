@@ -80,12 +80,16 @@ export function OutputControls({
         onChange={(preset) => onChange(applyPreset(value, preset))}
         hint={quality.hint}
       />
-      <details className="more-options">
-        <summary>
+      <details className="group/more">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-medium [&::-webkit-details-marker]:hidden">
           More options
-          <ChevronDown className="size-5" aria-hidden />
+          <ChevronDown
+            className="size-5 transition-[rotate] duration-(--motion-standard) ease-arrive group-open/more:rotate-180"
+            aria-hidden
+          />
         </summary>
-        <div className="grid gap-5 pt-3">
+        {/* Nothing below it moves on wide screens, so the contents alone arrive. */}
+        <div className="grid gap-5 pt-3 motion-safe:group-open/more:animate-options-open">
           {extraOptions}
           <CompressControls value={value} onChange={onChange} />
         </div>
