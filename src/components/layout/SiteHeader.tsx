@@ -89,10 +89,7 @@ export function SiteHeader() {
               />
             ))}
           </span>
-          <span className="wordmark-name">
-            <span className="label-bracket">[</span>comprimage
-            <span className="label-bracket">]</span>
-          </span>
+          <span className="wordmark-name">comprimage</span>
         </Link>
 
         <nav

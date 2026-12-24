@@ -82,7 +82,7 @@ function ResizePage() {
       options={options}
       controls={
         <div className="grid gap-5">
-          <p className="terminal-label">[ resize ]</p>
+          <p className="terminal-label">Resize</p>
           <ResizeControls
             part={design === 'blocks' ? 'size' : 'all'}
             options={resize}
@@ -97,7 +97,7 @@ function ResizePage() {
             />
           )}
           <div className="border-border border-t" />
-          <p className="terminal-label">[ output ]</p>
+          <p className="terminal-label">Output</p>
           <OutputControls
             design={design}
             value={encode}

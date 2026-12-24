@@ -23,7 +23,6 @@ import { BatchList } from '#/components/batch/BatchList.tsx'
 import { OutputControls } from '#/components/controls/OutputControls.tsx'
 import { BatchSaving } from '#/components/statistics/BatchSaving.tsx'
 import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
-import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { useDesign } from '#/hooks/use-design.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { ToolGuide } from '#/components/layout/ToolGuide.tsx'
@@ -175,9 +174,7 @@ function BatchPage() {
             data-slot="batch-heading"
             className="flex items-center justify-between"
           >
-            <span className="terminal-label">
-              <BracketLabel>batch options</BracketLabel>
-            </span>
+            <span className="terminal-label">Batch options</span>
             {items.length > 0 && (
               <Button
                 variant="ghost"

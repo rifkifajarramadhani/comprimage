@@ -1,4 +1,3 @@
-import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { Link } from '@tanstack/react-router'
 import ArrowRight from 'lucide-react/icons/arrow-right'
 
@@ -20,7 +19,7 @@ export function ToolGuide({
   intro,
   steps,
   notes,
-  notesLabel = 'choosing settings',
+  notesLabel = 'Choosing settings',
 }: {
   heading: string
   intro: string
@@ -31,7 +30,7 @@ export function ToolGuide({
   return (
     <div className="border-border mt-14 flex flex-col gap-12 border-t pt-10 blocks:xl:grid blocks:xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] blocks:xl:gap-x-16">
       <section>
-        <p className="terminal-label">[ how it works ]</p>
+        <p className="terminal-label">How it works</p>
         <h2 className="text-foreground mt-4 text-xl font-bold tracking-[-0.03em]">
           {heading}
         </h2>
@@ -58,9 +57,7 @@ export function ToolGuide({
 
       {notes && notes.length > 0 && (
         <section>
-          <h2 className="terminal-label">
-            <BracketLabel>{notesLabel}</BracketLabel>
-          </h2>
+          <h2 className="terminal-label">{notesLabel}</h2>
           <div className="mt-6 grid max-w-4xl gap-7 sm:grid-cols-2">
             {notes.map((note) => (
               <article key={note.title}>

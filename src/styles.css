@@ -156,10 +156,6 @@ select {
    visual weight. These rules are scoped so Blocks remains an independent
    selectable design. */
 [data-design='terminal'] {
-  .wordmark-name .label-bracket {
-    display: none;
-  }
-
   [data-slot='wordmark'] {
     letter-spacing: -0.045em;
   }

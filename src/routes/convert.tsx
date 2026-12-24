@@ -80,7 +80,7 @@ function ConvertPage() {
       options={options}
       controls={
         <div className="grid gap-5">
-          <p className="terminal-label">[ output ]</p>
+          <p className="terminal-label">Output</p>
           <OutputControls
             design={design}
             value={encode}
@@ -96,7 +96,7 @@ function ConvertPage() {
           intro="Every image format makes a different trade between file size, fidelity, features, and how many browsers can open it. Picking the right one is usually worth more than any amount of quality-slider tuning."
           steps={STEPS}
           notes={FORMAT_NOTES}
-          notesLabel="which format to choose"
+          notesLabel="Which format to choose"
         />
       }
     />

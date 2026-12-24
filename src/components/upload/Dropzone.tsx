@@ -167,7 +167,7 @@ export function Dropzone({
         <input {...getInputProps()} aria-label="Upload image" />
         {!compact && (
           <span className="terminal-label absolute top-4 left-4 blocks:hidden">
-            [ input ]
+            Input
           </span>
         )}
         {!compact && (

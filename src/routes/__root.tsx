@@ -73,7 +73,7 @@ function NotFoundPage() {
         <span className="border-border text-muted-foreground flex size-14 items-center justify-center rounded-sm border">
           <ImageOff className="size-7" aria-hidden />
         </span>
-        <p className="terminal-label mt-6">[ error 404 ]</p>
+        <p className="terminal-label mt-6">Error 404</p>
         <h1 className="page-title mt-4">Page not found</h1>
         <p className="page-description mt-4">
           That URL doesn&apos;t match anything here. Check the address or head

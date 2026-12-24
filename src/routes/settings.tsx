@@ -9,7 +9,6 @@ import {
 import { DESIGNS } from '#/lib/design.ts'
 import { useSettingsStore } from '#/stores/settings-store.ts'
 import { Container } from '#/components/layout/Container.tsx'
-import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { PageIntro } from '#/components/layout/PageIntro.tsx'
 import { DesignSelect } from '#/components/controls/DesignSelect.tsx'
 import { FormatSelect } from '#/components/controls/FormatSelect.tsx'
@@ -40,7 +39,7 @@ function SettingSection({
   return (
     <section className="border-border border-b last:border-b-0">
       <h2 className="terminal-label border-border border-b px-4 py-3">
-        <BracketLabel>{title}</BracketLabel>
+        {title}
       </h2>
       <div className="min-w-0">{children}</div>
     </section>
@@ -102,14 +101,14 @@ function SettingsPage() {
       <div className="border-border overflow-hidden border blocks:bg-surface">
         {/* One design is not a choice; the picker appears with the second. */}
         {DESIGNS.length > 1 && (
-          <SettingSection title="appearance">
+          <SettingSection title="Appearance">
             <SettingRow label="Design">
               <DesignSelect value={design} onChange={setDesign} />
             </SettingRow>
           </SettingSection>
         )}
 
-        <SettingSection title="performance">
+        <SettingSection title="Performance">
           <SettingRow label="Parallel workers">
             <div className="flex items-center gap-4">
               <output
@@ -134,7 +133,7 @@ function SettingsPage() {
           </SettingRow>
         </SettingSection>
 
-        <SettingSection title="new image defaults">
+        <SettingSection title="New image defaults">
           <SettingRow label="Default output format">
             <FormatSelect
               value={defaultFormat}

@@ -10,7 +10,6 @@ import ImageUpscale from 'lucide-react/icons/image-upscale'
 import Maximize2 from 'lucide-react/icons/maximize-2'
 import Repeat2 from 'lucide-react/icons/repeat-2'
 import Sparkles from 'lucide-react/icons/sparkles'
-import { BracketLabel } from '#/components/layout/BracketLabel.tsx'
 import { Container } from '#/components/layout/Container.tsx'
 import { Dropzone } from '#/components/upload/Dropzone.tsx'
 import { SizeBlocks } from '#/components/statistics/SizeBlocks.tsx'
@@ -162,7 +161,7 @@ function Home() {
             aria-label="Choose an image tool"
             className="border-border lg:border-l lg:pl-8 blocks:border-0 blocks:pl-0"
           >
-            <p className="terminal-label mb-6">[ tools ]</p>
+            <p className="terminal-label mb-6">Tools</p>
             <div
               data-slot="tool-list"
               className="border-border divide-border divide-y border-y"
@@ -208,9 +207,7 @@ function Home() {
       <div data-slot="page-band" className="border-border border-y">
         <Container className="grid gap-10 py-10 lg:grid-cols-2 lg:gap-0">
           <section className="lg:border-border lg:border-r lg:pr-10">
-            <h2 className="terminal-label">
-              <BracketLabel>built for visible quality</BracketLabel>
-            </h2>
+            <h2 className="terminal-label">Built for visible quality</h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-3">
               {QUALITY_POINTS.map(({ icon: Icon, title, body }) => (
                 <article key={title} className="flex flex-col gap-3">
@@ -227,9 +224,7 @@ function Home() {
           </section>
 
           <section className="lg:pl-10">
-            <h2 className="terminal-label">
-              <BracketLabel>private by design</BracketLabel>
-            </h2>
+            <h2 className="terminal-label">Private by design</h2>
             <ol className="mt-6 grid gap-5 sm:grid-cols-4">
               {PRIVACY_STEPS.map(({ icon: Icon, title, body }, index) => (
                 <li key={title} className="relative flex gap-3 sm:flex-col">
@@ -259,7 +254,7 @@ function Home() {
       </div>
 
       <Container className="py-12 sm:py-16">
-        <p className="terminal-label">[ what you can do here ]</p>
+        <p className="terminal-label">What you can do here</p>
         <h2 className="text-foreground mt-4 text-xl font-bold tracking-[-0.03em]">
           A complete image toolkit that never uploads anything
         </h2>

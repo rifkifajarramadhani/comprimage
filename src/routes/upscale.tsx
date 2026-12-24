@@ -94,7 +94,7 @@ function UpscalePage() {
       options={options}
       controls={
         <div className="grid gap-5">
-          <p className="terminal-label">[ upscale ]</p>
+          <p className="terminal-label">Upscale</p>
           {source && (
             <UpscaleControls
               source={source}
@@ -104,7 +104,7 @@ function UpscalePage() {
             />
           )}
           <div className="border-border border-t" />
-          <p className="terminal-label">[ output ]</p>
+          <p className="terminal-label">Output</p>
           <OutputControls design={design} value={encode} onChange={setEncode} />
         </div>
       }

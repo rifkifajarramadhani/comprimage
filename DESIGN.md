@@ -192,6 +192,6 @@ flash them.
 ### Building for both designs
 
 - Prerendered markup must be the same in both designs and differ only through
-  CSS: the `blocks:` variant, `data-slot` hooks, and `BracketLabel`. Branching in
-  React there would flash the wrong design.
+  CSS: the `blocks:` variant and `data-slot` hooks. Branching in React there
+  would flash the wrong design.
 - `useDesign()` may choose a different component only once an image is loaded.

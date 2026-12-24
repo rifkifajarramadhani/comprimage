@@ -73,7 +73,7 @@ function CompressPage() {
       options={options}
       controls={
         <div className="grid gap-5">
-          <p className="terminal-label">[ output ]</p>
+          <p className="terminal-label">Output</p>
           <OutputControls
             design={design}
             value={encode}
