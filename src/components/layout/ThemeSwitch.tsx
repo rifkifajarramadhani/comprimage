@@ -13,19 +13,31 @@ const OPTIONS: Array<{
   value: ThemePreference
   label: string
   icon: typeof Monitor
+  /** How the icon turns when its theme is chosen. */
+  turn: string
 }> = [
-  { value: 'system', label: 'System theme', icon: Monitor },
-  { value: 'light', label: 'Light theme', icon: Sun },
-  { value: 'dark', label: 'Dark theme', icon: Moon },
+  { value: 'system', label: 'System theme', icon: Monitor, turn: '' },
+  {
+    value: 'light',
+    label: 'Light theme',
+    icon: Sun,
+    turn: 'motion-safe:in-data-[theme-pref=light]:rotate-90',
+  },
+  {
+    value: 'dark',
+    label: 'Dark theme',
+    icon: Moon,
+    turn: 'motion-safe:in-data-[theme-pref=dark]:-rotate-20',
+  },
 ]
 
 /**
  * Header control for the theme preference: a three-segment radiogroup for
  * system / light / dark.
  *
- * The active segment is painted by CSS keyed on the `data-theme-pref` attribute
- * that the no-FOUC script in __root.tsx sets before first paint (see
- * `.theme-switch` in styles.css) — every route is prerendered, so a
+ * The active segment is painted by the `theme-current` variant, which reads the
+ * `data-theme-pref` attribute that the no-FOUC script in __root.tsx sets before
+ * first paint (see styles.css) — every route is prerendered, so a
  * React-rendered active state would flash the build-time default until
  * hydration. React drives only selection and ARIA here.
  */
@@ -77,9 +89,9 @@ export function ThemeSwitch({ className }: { className?: string }) {
     <div
       role="radiogroup"
       aria-label="Theme"
-      className={cn('theme-switch', className)}
+      className={cn('inline-flex items-center rounded-md border', className)}
     >
-      {OPTIONS.map(({ value, label, icon: Icon }, index) => (
+      {OPTIONS.map(({ value, label, icon: Icon, turn }, index) => (
         <button
           key={value}
           ref={(node) => {
@@ -88,12 +100,24 @@ export function ThemeSwitch({ className }: { className?: string }) {
           type="button"
           role="radio"
           data-pref={value}
+          className={cn(
+            'relative inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-(--motion-fast) ease-arrive hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus md:size-9 blocks:max-[421px]:w-10',
+            // The marker is the underline the header uses for the current page.
+            'after:absolute after:inset-x-1.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-(--motion-fast) after:ease-arrive blocks:after:bg-signal',
+            'theme-current:text-brand theme-current:after:scale-x-100 blocks:theme-current:text-white',
+          )}
           aria-checked={selected === value}
           tabIndex={selected === value ? 0 : -1}
           onClick={(event) => select(value, event.currentTarget)}
           onKeyDown={(event) => onKeyDown(event, index)}
         >
-          <Icon className="size-4" aria-hidden />
+          <Icon
+            className={cn(
+              'size-4 motion-safe:transition-[rotate] motion-safe:duration-400 motion-safe:ease-arrive',
+              turn,
+            )}
+            aria-hidden
+          />
           <span className="sr-only">{label}</span>
         </button>
       ))}

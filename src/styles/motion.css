@@ -15,19 +15,22 @@
   --motion-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* --- Navigation ---------------------------------------------------------- */
+/* --- Wordmark ------------------------------------------------------------ */
 
-[data-slot='nav-marker'] {
-  position: absolute;
-  inset: auto 0.75rem 0;
-  z-index: -1;
-  height: 2px;
-  background: var(--primary);
-  transform-origin: left;
-  visibility: hidden;
+/* Many become few: the white squares step back and the yellow one stays. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-design='blocks']
+    [data-slot='wordmark']:is(:hover, :focus-visible)
+    [data-slot='mark']
+    > :not(:last-child) {
+    animation: mark-step 480ms var(--motion-ease);
+    animation-delay: calc(sibling-index() * 35ms);
+  }
+}
 
-  [aria-current='page'] > & {
-    visibility: visible;
+@keyframes mark-step {
+  40% {
+    scale: 0.4;
   }
 }
 
@@ -99,18 +102,6 @@
 
   .motion-refuse {
     animation: refuse 320ms var(--motion-ease);
-  }
-
-  .theme-switch [data-pref] svg {
-    transition: rotate 400ms var(--motion-ease);
-  }
-
-  :root[data-theme-pref='light'] .theme-switch [data-pref='light'] svg {
-    rotate: 90deg;
-  }
-
-  :root[data-theme-pref='dark'] .theme-switch [data-pref='dark'] svg {
-    rotate: -20deg;
   }
 }
 

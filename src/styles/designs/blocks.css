@@ -109,133 +109,16 @@
   --choice-ink: #0d1c27;
 }
 
+/* The header is navy in both registers. */
+[data-design='blocks'] [data-slot='site-header'] {
+  --foreground: #ffffff;
+  --muted-foreground: #dbe7ec;
+  --border: rgb(255 255 255 / 28%);
+  --secondary: rgb(255 255 255 / 14%);
+  --focus: var(--blocks-signal);
+}
+
 [data-design='blocks'] {
-  /* --- Header ------------------------------------------------------------ */
-
-  [data-slot='site-header'] {
-    --foreground: #ffffff;
-    --muted-foreground: #dbe7ec;
-    --border: rgb(255 255 255 / 28%);
-    --secondary: rgb(255 255 255 / 14%);
-    --focus: var(--blocks-signal);
-
-    height: 4rem;
-    border-bottom: 0;
-    color: #ffffff;
-    backdrop-filter: none;
-
-    > div {
-      height: 4rem;
-    }
-  }
-
-  [data-slot='wordmark'] {
-    gap: 0.75rem;
-    font-size: clamp(1.1875rem, 5vw, 1.5rem);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  /* Leave room for the theme switch and menu on small phones. */
-  @media (max-width: 420px) {
-    [data-slot='wordmark'] {
-      gap: 0.5rem;
-    }
-
-    [data-slot='site-header'] > div {
-      gap: 0.5rem;
-      padding-inline: 0.875rem;
-    }
-
-    [data-slot='site-header'] .theme-switch [data-pref] {
-      width: 2.5rem;
-    }
-  }
-
-  /* At 320px the name, theme switch and menu need the whole row. */
-  @media (max-width: 350px) {
-    [data-slot='wordmark'] > :first-child:not(.wordmark-name) {
-      display: none;
-    }
-  }
-
-  /* Many become few: the white squares step back and the yellow one stays. */
-  @media (prefers-reduced-motion: no-preference) {
-    [data-slot='wordmark']:is(:hover, :focus-visible)
-      > [aria-hidden]
-      > span:not(:last-child) {
-      animation: mark-step 480ms var(--motion-ease);
-      animation-delay: calc(sibling-index() * 35ms);
-    }
-  }
-
-  [data-slot='wordmark'] .wordmark-name {
-    display: inline-block;
-  }
-
-  [data-slot='wordmark'] .wordmark-name::first-letter {
-    text-transform: uppercase;
-  }
-
-  [data-slot='nav-link'] {
-    height: 3.125rem;
-    margin-top: 0.875rem;
-    padding: 0 1.25rem 0.125rem;
-    color: #ffffff;
-    font-weight: 500;
-  }
-
-  /* The full menu appears at 1024px, where it only fits with less padding. */
-  @media (max-width: 1151px) {
-    [data-slot='nav-link'] {
-      padding-inline: 0.75rem;
-    }
-  }
-
-  [data-slot='nav-link']:hover {
-    background: rgb(255 255 255 / 14%);
-  }
-
-  [data-slot='nav-link']:focus-visible {
-    outline-offset: -3px;
-    box-shadow: none;
-  }
-
-  [data-slot='nav-link'][aria-current='page'] {
-    background: transparent;
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  /* The tab itself, which slides to the tool you open. */
-  [data-slot='nav-marker'] {
-    inset: 0;
-    height: auto;
-    background: var(--canvas);
-  }
-
-  .theme-switch {
-    border-color: rgb(255 255 255 / 28%);
-  }
-
-  .theme-switch [data-pref] {
-    color: #dbe7ec;
-  }
-
-  .theme-switch [data-pref]:hover {
-    background: rgb(255 255 255 / 14%);
-    color: #ffffff;
-  }
-
-  .theme-switch [data-pref]::after {
-    background: var(--blocks-signal);
-  }
-
-  /* The shared rule marks the active segment with --brand; on navy it is white. */
-  .theme-switch {
-    --brand: #ffffff;
-  }
-
   /* --- Controls ---------------------------------------------------------- */
 
   [data-slot='button'][data-variant='default'],
@@ -1031,12 +914,6 @@
 @keyframes blocks-work {
   50% {
     opacity: 0.5;
-  }
-}
-
-@keyframes mark-step {
-  40% {
-    scale: 0.4;
   }
 }
 
