@@ -26,6 +26,9 @@ export const Route = createFileRoute('/faq')({
   }),
 })
 
+const CATEGORY =
+  'block w-full rounded-control px-[0.8rem] py-[0.7rem] text-left text-body-text transition-colors duration-(--motion-fast) ease-arrive hover:bg-brand-soft hover:text-brand-ink data-[active=true]:bg-brand-soft data-[active=true]:text-brand-ink'
+
 function FaqPage() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<FaqCategory | 'all'>('all')
@@ -53,7 +56,7 @@ function FaqPage() {
         className="max-w-3xl"
       />
 
-      <div className="faq-search surface mt-8 flex items-center gap-3 px-4">
+      <div className="mt-8 flex min-h-14 items-center gap-3 rounded-panel border bg-surface px-4 transition-[border-color,box-shadow] duration-(--motion-standard) ease-arrive terminal:focus-within:border-brand terminal:focus-within:ring-3 terminal:focus-within:ring-brand-soft">
         <Search className="text-muted-foreground size-5 shrink-0" aria-hidden />
         <label className="sr-only" htmlFor="faq-search">
           Search help articles
@@ -69,12 +72,12 @@ function FaqPage() {
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
-        <nav aria-label="FAQ categories" className="faq-categories">
+        <nav aria-label="FAQ categories">
           <SectionLabel className="mb-3">Browse by topic</SectionLabel>
           <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
             <button
               type="button"
-              className="faq-category"
+              className={CATEGORY}
               data-active={category === 'all'}
               onClick={() => setCategory('all')}
             >
@@ -83,7 +86,7 @@ function FaqPage() {
             {FAQ_CATEGORIES.map((item) => (
               <button
                 type="button"
-                className="faq-category"
+                className={CATEGORY}
                 data-active={category === item.id}
                 key={item.id}
                 onClick={() => setCategory(item.id)}
@@ -107,17 +110,21 @@ function FaqPage() {
           </div>
 
           {results.length > 0 ? (
-            <div className="faq-list border-border border-t">
+            <div className="border-t">
               {results.map(({ question, answer }) => (
                 <details
                   key={question}
-                  className="faq-item border-border border-b"
+                  data-slot="faq-item"
+                  className="group border-b"
                 >
                   <summary className="text-foreground flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-semibold terminal:outline-none transition-colors marker:hidden hover:text-brand focus-visible:text-brand">
                     <span>{question}</span>
-                    <span className="faq-chevron" aria-hidden />
+                    <span
+                      className="size-[0.55rem] shrink-0 transform-[rotate(45deg)_translateY(-0.15rem)] border-r-[1.5px] border-b-[1.5px] border-current transition-transform duration-(--motion-standard) ease-arrive group-open:transform-[rotate(225deg)_translate(-0.1rem,-0.1rem)]"
+                      aria-hidden
+                    />
                   </summary>
-                  <div className="faq-answer">
+                  <div className="min-h-0 overflow-hidden">
                     <p className="text-body-text max-w-3xl pb-5 pr-8 text-sm leading-7">
                       {answer}
                     </p>

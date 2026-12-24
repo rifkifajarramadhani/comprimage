@@ -81,11 +81,3 @@
   --primary-foreground: #0d1b26;
   --destructive-foreground: #2a0f0d;
 }
-
-[data-design='terminal'] {
-  /* The image opens where it was dropped. */
-  [data-slot='dropzone'][data-compact='false'],
-  [data-slot='compare-view'] {
-    view-transition-name: photo;
-  }
-}
