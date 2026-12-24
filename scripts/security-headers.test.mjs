@@ -47,6 +47,9 @@ test('scans nested HTML and error pages, deduplicates hashes and supports report
       'add_header Cross-Origin-Opener-Policy "same-origin" always;',
     )
     expect(headers).toContain(
+      'add_header Cross-Origin-Embedder-Policy "require-corp" always;',
+    )
+    expect(headers).toContain(
       'add_header Cross-Origin-Resource-Policy "same-origin" always;',
     )
     expect(headers).toContain('add_header Permissions-Policy "')

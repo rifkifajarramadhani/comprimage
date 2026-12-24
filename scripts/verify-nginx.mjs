@@ -56,6 +56,7 @@ for (const [path, status, type] of cases) {
       ['x-content-type-options', 'nosniff'],
       ['referrer-policy', 'strict-origin-when-cross-origin'],
       ['cross-origin-opener-policy', 'same-origin'],
+      ['cross-origin-embedder-policy', 'require-corp'],
       ['cross-origin-resource-policy', 'same-origin'],
       ['permissions-policy', 'camera=()'],
       ['x-permitted-cross-domain-policies', 'none'],
